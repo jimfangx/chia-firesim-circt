@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<project xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.scalatestplus</groupId>
+    <artifactId>scalacheck-1-15_2.13</artifactId>
+    <packaging>bundle</packaging>
+    <description>scalacheck-1.15</description>
+    <url>https://github.com/scalatest/scalatestplus-scalacheck</url>
+    <version>3.2.11.0</version>
+    <licenses>
+        <license>
+            <name>Apache-2.0</name>
+            <url>http://www.apache.org/licenses/LICENSE-2.0</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <name>scalacheck-1.15</name>
+    <organization>
+        <name>org.scalatestplus</name>
+        <url>https://github.com/scalatest/scalatestplus-scalacheck</url>
+    </organization>
+    <developers>
+        <developer>
+            <id>bvenners</id>
+            <name>Bill Venners</name>
+            <url>https://github.com/bvenners</url>
+            <email>bill@artima.com</email>
+        </developer>
+        <developer>
+            <id>cheeseng</id>
+            <name>Chua Chee Seng</name>
+            <url>https://github.com/cheeseng</url>
+            <email>cheeseng@amaseng.com</email>
+        </developer>
+    </developers>
+    <scm>
+        <url>https://github.com/scalatest/scalatestplus-scalacheck</url>
+        <connection>scm:git:git@github.com:scalatest/scalatestplus-scalacheck.git</connection>
+        <developerConnection> scm:git:git@github.com:scalatest/scalatestplus-scalacheck.git </developerConnection>
+    </scm>
+    <dependencies>
+        <dependency>
+            <groupId>org.scala-lang</groupId>
+            <artifactId>scala-library</artifactId>
+            <version>2.13.6</version>
+        </dependency>
+        <dependency>
+            <groupId>org.scalatest</groupId>
+            <artifactId>scalatest-core_2.13</artifactId>
+            <version>3.2.11</version>
+        </dependency>
+        <dependency>
+            <groupId>org.scalacheck</groupId>
+            <artifactId>scalacheck_2.13</artifactId>
+            <version>1.15.4</version>
+        </dependency>
+        <!-- scoped dependency "org.scalatest" % "scalatest-shouldmatchers_2.13" % "3.2.11" % "test" has been omitted -->
+        <!-- scoped dependency "org.scalatest" % "scalatest-funspec_2.13" % "3.2.11" % "test" has been omitted -->
+        <!-- scoped dependency "org.scalatest" % "scalatest-funsuite_2.13" % "3.2.11" % "test" has been omitted -->
+    </dependencies>
+</project>
