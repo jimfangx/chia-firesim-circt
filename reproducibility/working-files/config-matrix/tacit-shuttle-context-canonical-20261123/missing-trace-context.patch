@@ -1,0 +1,11 @@
+--- a/generators/shuttle/src/main/scala/exu/Core.scala
++++ b/generators/shuttle/src/main/scala/exu/Core.scala
+@@ -1210,7 +1210,7 @@
+       trace_ingress.io.in.interrupt := csr.io.trace(i).interrupt && csr.io.trace(i).exception
+       trace_ingress.io.in.exception := !csr.io.trace(i).interrupt && csr.io.trace(i).exception
+       trace_ingress.io.in.trap_return := csr.io.trap_return
+-
++      io.trace_core_ingress.get.ctx := csr.io.ptbr.asid
+       io.trace_core_ingress.get.group(i) <> trace_ingress.io.out
+       io.trace_core_ingress.get.priv := csr.io.trace(i).priv 
+       io.trace_core_ingress.get.tval := csr.io.tval

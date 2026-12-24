@@ -1,0 +1,212 @@
+--- a/sims/firesim/sim/goldengate-circt/lib/Support/SimulatorRTL.cpp
++++ b/sims/firesim/sim/goldengate-circt/lib/Support/SimulatorRTL.cpp
+@@ -1227,21 +1227,27 @@
+     llvm::json::Array paths;
+     llvm::StringSet<> active;
+     bool invalidHierarchy = false;
+-    std::function<void(hw::HWModuleOp, std::string)> visit =
+-        [&](hw::HWModuleOp mod, std::string path) {
++    std::function<void(hw::HWModuleOp, std::string, bool)> visit =
++        [&](hw::HWModuleOp mod, std::string path, bool supportedPath) {
+       if (!active.insert(mod.getName()).second) { invalidHierarchy = true; return; }
+-      if (mod == parent) paths.push_back(path);
++      // ExportVerilog can represent non-plain instance names elsewhere in
++      // the design (for example channels named after target cover labels).
++      // They do not affect this memory's hierarchical paths. Reject only
++      // when an unsupported name actually occurs on its ancestry.
++      if (mod == parent) {
++        if (supportedPath) paths.push_back(path);
++        else invalidHierarchy = true;
++      }
+       for (auto instance : mod.getOps<hw::InstanceOp>()) {
+         auto child = dyn_cast_or_null<hw::HWModuleOp>(symbols.lookup(instance.getModuleName()));
+         if (!child) continue;
+-        if (!plainVerilogIdentifier(instance.getInstanceName())) {
+-          invalidHierarchy = true; continue;
+-        }
+-        visit(child, path + "." + instance.getInstanceName().str());
++        visit(child, path + "." + instance.getInstanceName().str(),
++              supportedPath && plainVerilogIdentifier(instance.getInstanceName()));
+       }
+       active.erase(mod.getName());
+     };
+-    visit(top, hw::getVerilogModuleName(top).str());
++    visit(top, hw::getVerilogModuleName(top).str(),
++          plainVerilogIdentifier(hw::getVerilogModuleName(top)));
+     if (invalidHierarchy || paths.empty())
+       return reject("native memory origin hierarchy is cyclic, unsupported or unreachable");
+     llvm::json::Array fields;
+--- a/sims/firesim/sim/goldengate-circt/test/Support/SimulatorRTLTest.cpp
++++ b/sims/firesim/sim/goldengate-circt/test/Support/SimulatorRTLTest.cpp
+@@ -1218,6 +1218,88 @@
+                                                      error, secondJSON)) &&
+                   read(secondJSON) == read(originJSON),
+               "origin sidecar depends on output directory or file name");
++      if (depth == 128) {
++        // Real cover labels contain spaces. Their generated Printf channels
++        // need not lie on any path to the FASED memory being described.
++        // Preserve those names and hardware; validate only origin ancestry.
++        auto observer = parseSourceString<ModuleOp>(R"mlir(module {
++          firrtl.circuit "Observer" {
++            firrtl.module @Observer(in %clock: !firrtl.clock) {
++              %count = firrtl.reg %clock : !firrtl.clock, !firrtl.uint<8>
++              %one = firrtl.constant 1 : !firrtl.uint<8>
++              %next = firrtl.add %count, %one : (!firrtl.uint<8>, !firrtl.uint<8>) -> !firrtl.uint<9>
++              %low = firrtl.bits %next 7 to 0 : (!firrtl.uint<9>) -> !firrtl.uint<8>
++              firrtl.connect %count, %low : !firrtl.uint<8>, !firrtl.uint<8>
++            }
++          }
++        })mlir", &context);
++        require(bool(observer), "cover observer fixture parse");
++        OwningOpRef<ModuleOp> withObserver = cast<ModuleOp>(originFixture->clone());
++        auto c = *withObserver->getOps<CircuitOp>().begin();
++        auto top = *c.getOps<FModuleOp>().begin();
++        auto observerCircuit = *observer->getOps<CircuitOp>().begin();
++        auto observerModule = *observerCircuit.getOps<FModuleOp>().begin();
++        observerModule->moveBefore(c.getBodyBlock(), c.getBodyBlock()->end());
++        OpBuilder builder(top.getBodyBlock(), top.getBodyBlock()->end());
++        auto instance = builder.create<InstanceOp>(loc, observerModule,
++            "PipeChannel_COVER at least one push");
++        builder.create<StrictConnectOp>(loc, instance.getResult(0), top.getArgument(0));
++        auto observerBefore = dump(*withObserver);
++        auto observerPath = originPath + ".cover.sv";
++        auto observerJSON = observerPath + ".json";
++        auto observerResult = goldengate::emitSimulatorRTL(*withObserver, "", observerPath,
++                                                           error, observerJSON);
++        require(succeeded(observerResult), error);
++        auto coverDescription = llvm::json::parse(read(observerJSON));
++        require(coverDescription && observerBefore == dump(*withObserver) &&
++                    read(observerPath).find("PipeChannel_COVER") != std::string::npos,
++                "unrelated cover instance was removed or source IR changed");
++        auto *coverRecords = coverDescription->getAsObject()->getArray("memories");
++        require(coverRecords && coverRecords->size() == 1 &&
++                    (*coverRecords)[0].getAsObject()->getArray("instance_paths")->size() == 1 &&
++                    (*(*coverRecords)[0].getAsObject()->getArray("instance_paths"))[0].getAsString() ==
++                        "OriginTest",
++                "unrelated cover name changed the native memory path");
++
++        // Keep the path contract strict when the unsupported name really is
++        // an ancestor of this memory, including atomic output publication.
++        OwningOpRef<ModuleOp> wrapped = cast<ModuleOp>(originFixture->clone());
++        auto wrappedCircuit = *wrapped->getOps<CircuitOp>().begin();
++        auto wrappedTop = *wrappedCircuit.getOps<FModuleOp>().begin();
++        auto memoryParent = cast<FModuleOp>(wrappedTop->clone());
++        SymbolTable::setSymbolName(memoryParent, "MemoryParent");
++        wrappedCircuit.getBodyBlock()->push_back(memoryParent);
++        wrappedTop.getBodyBlock()->clear();
++        builder.setInsertionPointToEnd(wrappedTop.getBodyBlock());
++        auto memoryInstance = builder.create<InstanceOp>(loc, memoryParent, "memory_path");
++        for (unsigned i = 0; i < wrappedTop.getNumPorts(); ++i) {
++          Value outer = wrappedTop.getArgument(i), inner = memoryInstance.getResult(i);
++          builder.create<StrictConnectOp>(loc, i == 5 ? outer : inner,
++                                               i == 5 ? inner : outer);
++        }
++        auto wrappedPath = originPath + ".wrapped.sv";
++        auto wrappedJSON = wrappedPath + ".json";
++        auto wrappedBefore = dump(*wrapped);
++        auto wrappedResult = goldengate::emitSimulatorRTL(*wrapped, "", wrappedPath,
++                                                          error, wrappedJSON);
++        require(succeeded(wrappedResult), error);
++        auto wrappedDescription = llvm::json::parse(read(wrappedJSON));
++        require(wrappedDescription && wrappedBefore == dump(*wrapped) &&
++                    (*(*wrappedDescription->getAsObject()->getArray("memories"))[0]
++                          .getAsObject()->getArray("instance_paths"))[0].getAsString() ==
++                        "OriginTest.memory_path",
++                "nested memory instance path was lost");
++        auto goodWrappedRTL = read(wrappedPath), goodWrappedJSON = read(wrappedJSON);
++        memoryInstance->setAttr("name", builder.getStringAttr("memory path"));
++        auto badWrappedBefore = dump(*wrapped);
++        auto badWrappedResult = goldengate::emitSimulatorRTL(*wrapped, "", wrappedPath,
++                                                             error, wrappedJSON);
++        require(failed(badWrappedResult) &&
++                    error.find("native memory origin hierarchy") != std::string::npos &&
++                    badWrappedBefore == dump(*wrapped) &&
++                    read(wrappedPath) == goodWrappedRTL && read(wrappedJSON) == goodWrappedJSON,
++                "unsupported memory ancestry was accepted or changed published outputs");
++      }
+       // The three WithAutoILA profiles run this exact production stage even
+       // when no probes are selected. Its ground payload ports must retain the
+       // same checked packing and native capture origin as the aggregate form.
+--- a/automation/config_matrix/debug_rob_observers.py
++++ b/automation/config_matrix/debug_rob_observers.py
+@@ -4,10 +4,13 @@
+ The original Chipyard cover annotations require explicit module selection.
+ Enabling AutoCounter alone does not activate them. This creates an immutable
+ child inventory and annotation-only cached elaborations for the real original
+-TLFIFOFixer cover events. It does not create substitute hardware or counters.
++TLFIFOFixer cover events. Duplicate labels receive their original event reference
++as a suffix: the SFC AutoCounter widget also requires distinct MMIO names. Every
++event, expression, clock, reset and description is preserved.
+ """
+ import argparse
+ import copy
++from collections import Counter
+ import json
+ import math
+ from pathlib import Path
+@@ -37,9 +40,10 @@
+     derived['parent_inventory'] = {'path': str(parent), 'sha256': matrix.digest(parent)}
+     derived['source_counter_selection'] = {
+         'module': SELECTED_MODULE, 'annotation_class': CLASS,
++        'duplicate_label_policy': 'Append the original event reference to every colliding label.',
+         'scope': 'Original reachable target cover events only. Hardware unchanged; '
+                  'counter and assertion activation require native product audits.'}
+-    derived['scope'] += ' Explicit selection of original reachable TLFIFOFixer cover events; no hardware or event-expression edits.'
++    derived['scope'] += ' Explicit selection of all original reachable TLFIFOFixer cover events; duplicate display labels disambiguated by original event reference; no hardware or event-expression edits.'
+     derived['planned_rows'] = sum(t['eligibility'] != 'excluded' for t in derived['targets']) * len(
+         derived['platforms']) * math.prod(len(v) for v in derived['axes'].values())
+     targets = {r['target'] for r in audit['rows']}
+@@ -64,7 +68,25 @@
+         assert selected and all(a.get('coverGenerated') for a in selected)
+         selector = {'class': CLASS, 'target': '~' + circuit + '|' + SELECTED_MODULE}
+         assert selector not in annotations
+-        updated = annotations + [selector]
++        updated = copy.deepcopy(annotations)
++        label_counts = Counter(a['label'] for a in selected)
++        label_changes = []
++        selected_targets = {a['target'] for a in selected}
++        for before, after in zip(annotations, updated):
++            if before.get('target') in selected_targets and before.get('class') == 'midas.targetutils.AutoCounterFirrtlAnnotation':
++                if label_counts[before['label']] > 1:
++                    after['label'] = before['label'] + '__' + before['target'].split('>', 1)[1]
++                    label_changes.append({'target': before['target'], 'before': before['label'],
++                                          'after': after['label']})
++                assert {k: v for k, v in before.items() if k != 'label'} == {
++                    k: v for k, v in after.items() if k != 'label'}
++            else:
++                assert before == after
++        selected_after = [a for a in updated if a.get('class') == 'midas.targetutils.AutoCounterFirrtlAnnotation'
++                          and a.get('target') in selected_targets]
++        assert len(selected_after) == len(selected)
++        assert len({a['label'] for a in selected_after}) == len(selected_after)
++        updated.append(selector)
+         start = original.index(':%[[') + 3
+         embedded, end = json.JSONDecoder().raw_decode(original[start:])
+         assert embedded == annotations and original[start + end] == ']'
+@@ -87,12 +109,15 @@
+             'original_receipt_sha256': matrix.digest(source / 'result.json'),
+             'original_products': before_products, 'added_annotation': selector,
+             'all_module_bodies_byte_identical': True,
+-            'original_counter_annotations_retained': True}
++            'original_event_targets_expressions_clocks_resets_descriptions_retained': True,
++            'duplicate_label_changes': label_changes}
+         matrix.write_json(dest / 'result.json', receipt)
+         prepared.append({'target': name, 'input_dir': str(dest), 'original_input_dir': str(source),
+                          'original_module_body_sha256': __import__('hashlib').sha256(original[body:].encode()).hexdigest(),
+                          'selected_original_event_count': len(selected),
+                          'selected_original_event_annotations': selected,
++                         'selected_event_annotations': selected_after,
++                         'duplicate_label_changes': label_changes,
+                          'overlay_receipt_sha256': matrix.digest(dest / 'result.json')})
+     assert len(prepared) == 5
+     assert all(matrix.digest(p) == h for p, h in pins.items())
+@@ -101,7 +126,8 @@
+         'status': 'passed_annotation_only_original_event_selection', 'input_sha256': pins,
+         'inventory_sha256': matrix.digest(output / 'inventory.json'), 'targets': prepared,
+         'scope': 'Original reachable cover module selection. Exact original module bodies '
+-                 'and all existing annotations retained. Disabled hardware identity and '
++                 'and all existing event targets, expressions, clocks, resets, descriptions retained. '
++                 'Only duplicate labels gain their original event reference as suffix. Disabled hardware identity and '
+                  'actual CSV/Printf/assertion activation remain native checks.',
+         'full_matrix_complete': False})
+     return derived

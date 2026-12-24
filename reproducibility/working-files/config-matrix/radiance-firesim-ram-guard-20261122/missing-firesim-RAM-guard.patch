@@ -1,0 +1,18 @@
+--- a/generators/radiance/src/main/resources/vsrc/vortex/hw/rtl/libs/VX_dp_ram.sv
++++ b/generators/radiance/src/main/resources/vsrc/vortex/hw/rtl/libs/VX_dp_ram.sv
+@@ -339,6 +339,7 @@
+             //         .W0_en(write)
+             //     );
+             // end else if (DATAW == 32 && SIZE == 64) begin // register file
++            `ifndef FIRESIM
+             if (DATAW == 32 && SIZE == 64) begin // register file
+                 rf_bank ram (
+                     .R0_addr(raddr),
+@@ -351,6 +352,7 @@
+                     .W0_en(write)
+                 );
+             end else
++            `endif
+             if (OUT_REG != 0) begin
+                 reg [DATAW-1:0] ram [SIZE-1:0];
+                 reg [DATAW-1:0] rdata_r;

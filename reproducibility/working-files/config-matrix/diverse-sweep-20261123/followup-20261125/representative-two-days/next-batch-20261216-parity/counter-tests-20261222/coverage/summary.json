@@ -1,0 +1,93 @@
+{
+  "added_pairs": {
+    "counter-tests-20261222": 3,
+    "gap-tests-20261218": 53
+  },
+  "adjusted": {
+    "all_six": 188,
+    "all_ten": 152,
+    "any_board": 212,
+    "by_board": {
+      "corigin": 188,
+      "f1": 199,
+      "f2": 212,
+      "nitefury": 162,
+      "u200": 209,
+      "u250": 209,
+      "u280": 209,
+      "v80": 199,
+      "vcu118": 188,
+      "vitis": 177
+    },
+    "missing": [
+      "chipyard.FlatChipTopChipLikeRocketConfig",
+      "chipyard.MultiLinkSymmetricChipletRocketConfig",
+      "chipyard.MultiNoCConfig",
+      "chipyard.RadianceBaseConfig",
+      "chipyard.RadianceNoCacheConfig",
+      "chipyard.RadianceNoCoalConfig",
+      "chipyard.RocketCoreChipletConfig",
+      "chipyard.SymmetricChipletRocketConfig",
+      "chipyard.TutorialNoCConfig",
+      "chipyard.TutorialStarterConfig",
+      "chipyard.VexiiRiscvConfig",
+      "firechip.chip.FireSimRadianceClusterSynConfig"
+    ],
+    "pairs": 1215
+  },
+  "as_of_utc": "2026-12-22 17:32:18",
+  "candidates": 224,
+  "december_successful_cases": 15438,
+  "historical": {
+    "all_six": 188,
+    "all_ten": 152,
+    "any_board": 212,
+    "by_board": {
+      "corigin": 188,
+      "f1": 199,
+      "f2": 212,
+      "nitefury": 162,
+      "u200": 209,
+      "u250": 211,
+      "u280": 209,
+      "v80": 199,
+      "vcu118": 188,
+      "vitis": 177
+    },
+    "missing": [
+      "chipyard.FlatChipTopChipLikeRocketConfig",
+      "chipyard.MultiLinkSymmetricChipletRocketConfig",
+      "chipyard.MultiNoCConfig",
+      "chipyard.RadianceBaseConfig",
+      "chipyard.RadianceNoCacheConfig",
+      "chipyard.RadianceNoCoalConfig",
+      "chipyard.RocketCoreChipletConfig",
+      "chipyard.SymmetricChipletRocketConfig",
+      "chipyard.TutorialNoCConfig",
+      "chipyard.TutorialStarterConfig",
+      "chipyard.VexiiRiscvConfig",
+      "firechip.chip.FireSimRadianceClusterSynConfig"
+    ],
+    "pairs": 1217
+  },
+  "latest_passes": {
+    "corigin": 13,
+    "f2": 17,
+    "u200": 14,
+    "u250": 9,
+    "u280": 14,
+    "vcu118": 13
+  },
+  "notes": [
+    "Includes adapted targets across compiler versions and the EmptyChipTop smoke test.",
+    "Two historical U250 tethered harnesses lack observable DUT bridges and need retesting.",
+    "Connected chiplet tests do not count for standalone variants."
+  ],
+  "six_outcomes": {
+    "adapted clock tested on F2 only": 13,
+    "blocked at elaboration": 72,
+    "over capacity": 42,
+    "pass": 1215,
+    "retest harness": 2
+  }
+}

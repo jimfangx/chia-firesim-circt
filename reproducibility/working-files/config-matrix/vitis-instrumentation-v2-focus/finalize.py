@@ -1,0 +1,16 @@
+from pathlib import Path
+import json,hashlib,shutil,datetime
+r=Path.cwd();w=r/'.local/config-matrix/vitis-instrumentation-v2-focus';read=lambda p:json.loads(Path(p).read_text());sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();image='49eeaa2e4a916bb946c94da0436c71113318b8ec0d5294f3fc75230783578254';runs=read(w/'focus-runs.json');assert len(runs)==7 and all(x['returncode']==0 for x in runs);abi=read(w/'collateral-verification.json');assert abi['passed'] and abi['case_count']==11
+paths=set()
+for case in abi['cases']:
+ assert case['compiler_sha256']==image and case['returncode']==0;receipt=Path(case['receipt']);assert sha(receipt)==case['receipt_sha256'];row=read(receipt);assert row['status']=='compiled';paths.add(receipt);d=receipt.parent/'candidate'
+ for n,h in {**row['products'],**case['output_annotations']}.items():assert sha(d/n)==h;paths.add(d/n)
+ for p,h in case['runtime_header_sha256'].items():assert sha(p)==h;paths.add(Path(p))
+assert sum(c['print_hosts']>0 for c in abi['cases'])==2;assert sum(c['assertion_hosts']>0 for c in abi['cases'])==1;assert sum(c['csv_hosts'] for c in abi['cases'])==0
+report=r/'.local/config-matrix/vitis-instrumentation-v2-combined-coverage-20261120/coverage.json';coverage=read(report);assert coverage['compiler_sha256']==image and coverage['counts']['compiled']==16 and not coverage['excluded_evidence'] and all(x['status']=='compiled' for x in coverage['evidence']);paths.add(report)
+parent=read(r/'.local/config-matrix/vitis-instrumentation-v2/verification.json');assert parent['passed'] and sha(parent['source_executable_archive'])==parent['source_executable_archive_sha256'];epoch=w/'epochs'/image;epoch.mkdir(parents=True,exist_ok=False);files=[]
+paths.update(p for p in w.rglob('*') if p.is_file() and 'epochs' not in p.relative_to(w).parts)
+for p in sorted(paths):
+ relative=p.relative_to(r) if p.is_relative_to(r) else Path('__external__')/p.relative_to('/');q=epoch/'files'/relative;q.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(p,q);h=sha(p);assert sha(q)==h;files.append({'original':str(p),'snapshot':str(q),'sha256':h,'bytes':p.stat().st_size})
+archive=epoch/'manifest.json';archive.write_text(json.dumps({'files':files,'parent_archive':parent['source_executable_archive'],'parent_archive_sha256':parent['source_executable_archive_sha256']},indent=2)+'\n')
+proof={'passed':True,'compiler_sha256':image,'compiler_promoted':False,'scope':'Eleven selected current-frontend Vitis memory/instrumentation/ILA-flag/target cells and actual runtime SDK/collateral checks. Together with the separate assertion/CSV checkpoint, sixteen distinct exact-image Vitis cells pass. Empty CSV/ILA flags do not qualify actual nonempty instrumentation support.','feature_sweep_cells':11,'combined_distinct_compiled_cells':16,'actual_sdk_cases':11,'actual_print_cases':2,'actual_assertion_cases':1,'actual_csv_cases':0,'actual_nonempty_ila_cases':0,'source_executable_archive':str(archive),'source_executable_archive_sha256':sha(archive),'full_matrix_complete':False,'completed_utc':datetime.datetime.now(datetime.timezone.utc).isoformat()};(w/'verification.json').write_text(json.dumps(proof,indent=2)+'\n');print('Frozen previous candidate broader feature sweep:11 SDK cases,16 distinct combined cells;',len(files),'snapshots',flush=True)

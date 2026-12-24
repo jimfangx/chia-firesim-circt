@@ -1,0 +1,300 @@
+target,platform,passed_elsewhere,november_baseline,historical_diagnostic,source
+chipyard.ChipLikeRocketConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/ac315a26deb75b634f32fba9257e78e1bd17cdca3b6e6de1dd61a22561dcc119/result.json
+chipyard.ChipLikeRocketConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/aa0d280a17d84afd6c1db5181e2a0d3ccf54531d77334e2130fb994267df821b/result.json
+chipyard.ChipLikeRocketConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/d7ca47539979785fcde19a03eedcbc5cc7718ea54e8f622fef4d5ac2489d90bb/result.json
+chipyard.ChipLikeRocketConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/26ebb300196356c898f73ee90ee14294a5eacd7de4ab3bf1a5ebbf8e81f698f4/result.json
+chipyard.ChipLikeRocketConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/4409bed970d7a7030ff8dc5f308535dbb3bd941ca4788593632263ff9a7431c3/result.json
+chipyard.ChipLikeRocketConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/15635c8ada1b903634b1b6c6b82d10c362a4375181eeb6241539f460f1ff772a/result.json
+chipyard.Cloned64MegaBoomV4Config,f2,yes,compile_failed,,current-source-baseline-20261120/rows/d8f02c33aa977d0ab0100e8da0be490d08bc1adf148d1c8a93921089d43ba7e2/result.json
+chipyard.FlatChipTopChipLikeRocketConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/0053b1e886240ffb815e0c49a3f55960bd4a17d401d79006b7c19fff814e04c2/result.json
+chipyard.FlatChipTopChipLikeRocketConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/6209c6a19fee241f703033647ec9d204ee15fcc5f9fb3fa0f1ac80ea4f87c515/result.json
+chipyard.FlatChipTopChipLikeRocketConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/85a14ee2091cdb0d5bbfbd6f83661dc1db65cce1ab2a5024fc170c51434b3965/result.json
+chipyard.FlatChipTopChipLikeRocketConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/7bab43c6f03713bcb6146ee778c38baf9c8a6e7bebd3b7e8bbdbb565b06c6e77/result.json
+chipyard.FlatChipTopChipLikeRocketConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/685aece0b2d60353de0fd934a050eaee95b6972e1cbd72b17af69570afdb5d49/result.json
+chipyard.FlatChipTopChipLikeRocketConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/b87fc19440a5ade5d06308a91e400734fdbb8aeefdc6a4a95c71265b054fb8ec/result.json
+chipyard.LargeSPIFlashROMRocketConfig,corigin,yes,elaboration_failed,,current-source-baseline-20261120/rows/e2aed283b828e72778e19358267a1c0e603df3e6ca296d4e3e7c9967560a2ed3/result.json
+chipyard.LargeSPIFlashROMRocketConfig,u200,yes,elaboration_failed,,current-source-baseline-20261120/rows/dcb10ef2ec484dd2a1f63435d40309b4251cb4f65a346cf323c702ac7db52641/result.json
+chipyard.LargeSPIFlashROMRocketConfig,u250,yes,elaboration_failed,,current-source-baseline-20261120/rows/86786187d44466c3be0b31c878371c5fdccc3d7cecc1f6a5d3e8bc40ac3a690d/result.json
+chipyard.LargeSPIFlashROMRocketConfig,u280,yes,elaboration_failed,,current-source-baseline-20261120/rows/b4ef0330373bc25d52ca5f5adbf859e9de775b420c608fc45842256bfadb424f/result.json
+chipyard.LargeSPIFlashROMRocketConfig,vcu118,yes,elaboration_failed,,current-source-baseline-20261120/rows/0a3d811ab4011b30bb75a98bbb674e9923b73d102e733bd19ffbfa7df1c745e9/result.json
+chipyard.MultiLinkSymmetricChipletRocketConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/34963173115535d836ade7b914bf4feaed734d6877a935470e7fa3cc98e9adde/result.json
+chipyard.MultiLinkSymmetricChipletRocketConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/43fe5bcee29f69d8cca114117afbbe5b81bd86eb9dfe27a209a568db83a08c62/result.json
+chipyard.MultiLinkSymmetricChipletRocketConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/96feda71e44b0c26ace67bb68c5bf9e35e148867a9c302299ead03f1357c35e9/result.json
+chipyard.MultiLinkSymmetricChipletRocketConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/8e5ba4f746eb5f8f7e891a1679b856d9f32d083dfb711687482c5db91adf58c0/result.json
+chipyard.MultiLinkSymmetricChipletRocketConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/bba966d34cff6cf1003511a1be0f7dc9befc45cff554bbc8886dc683b06f341d/result.json
+chipyard.MultiLinkSymmetricChipletRocketConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/af6c529ef2270fb421a539e16e0e2581ecb99827d85855ef8b3647ff66cfed6d/result.json
+chipyard.MultiNoCConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/f8e9d93b673f9ae56fdf8ab1ec2d3c57b4c73a12534237ce35d27bf836493c19/result.json
+chipyard.MultiNoCConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/fb3002bff6e0438c60e28742fa0f0302e5e7b5b98f4975d54c85bd9651d2ee64/result.json
+chipyard.MultiNoCConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/cf8565418908c9b130e04dbfa0de8cf038ec75a46b7946a00a4e66701cbfadb6/result.json
+chipyard.MultiNoCConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/886dceb6bf49d56d7b35c08f360efdbeae87c9a905a20c6d21242c52406c70a5/result.json
+chipyard.MultiNoCConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/f0325123299ee21ad690cfbb1ed4ff2032802bcfbd23c782638ef7eef3348014/result.json
+chipyard.MultiNoCConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/aac6acf8a2ad3c26d989482bd91d9803ed1ac8cc3c0426af16c80ca64dd164aa/result.json
+chipyard.Radiance4CFP16ClusterSynConfig,corigin,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/bc51716a57dc85560a302fd2760c264842fda1d068efa8aa18824a3dd12cab20/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/31feccacd22927a741a4f95196366d9710be4f41584869abcd90423edcabe271/result.json
+chipyard.Radiance8B8WFP16ClusterConfig,corigin,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0662988d10914816ca57ecea7bed97670ac56882a793aafcb7ea254a7de83ed7/FireSim.fir"":2605459:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/df3edc8f8ee343e643088dbbe3fe1c97940870c6642664eabc71d71f87041a56/result.json
+chipyard.Radiance8B8WFP16ClusterConfig,u200,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0662988d10914816ca57ecea7bed97670ac56882a793aafcb7ea254a7de83ed7/FireSim.fir"":2605459:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/14ee6ea09093d22b9123a672ab43d9a6a479311daaf64820a825e3848053f66e/result.json
+chipyard.Radiance8B8WFP16ClusterConfig,u280,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0662988d10914816ca57ecea7bed97670ac56882a793aafcb7ea254a7de83ed7/FireSim.fir"":2605459:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/e28a895caa86a22f6dd935986e436268d995ffcf594acb790d40618dbd90e84d/result.json
+chipyard.Radiance8B8WFP16ClusterConfig,vcu118,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0662988d10914816ca57ecea7bed97670ac56882a793aafcb7ea254a7de83ed7/FireSim.fir"":2605459:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/c5d1605218c332953734d15023b8a8ac9b16376f018ec23b6c0504cfd7a96536/result.json
+chipyard.RadianceBaseConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/39387889228611932ca93f3135b2ab871cec725ea05ea3e81722e5c559098c5f/result.json
+chipyard.RadianceBaseConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/fff0067300725dcd4873635fe06e0b3d050d976924188898bbee15b7bb70b392/result.json
+chipyard.RadianceBaseConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/cbc9ee376f81ac97986a8a5134ebfada69a4ba8d0b539060ec860d980f3dfdaa/result.json
+chipyard.RadianceBaseConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/470d5795140631de0272af079bf9533760dc3f8a6b5364d2fdff7aedaddadd20/result.json
+chipyard.RadianceBaseConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/f37fbaa2761cc8ad81a2861fe91e3c889482ae23f306770e4df5c388ac8347ac/result.json
+chipyard.RadianceBaseConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/a7025569a318adde6f38b4abd0e674c49b9d6865a1ba7e9519db889809cee8b3/result.json
+chipyard.RadianceBigLittleClusterConfig,f2,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/ba79d7b1cdec375d7d6c389d7ca67790db0c3fa26272659f39b0353a1fd8981a/FireSim.fir"":774538:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/b7a09db78bd094c16f4b3e6220674dccfec977d7d7fd3cd563dafeaf7d82d603/result.json
+chipyard.RadianceBigLittleClusterSynConfig,f2,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/93090839623efd847bf50b23dbfcdb5f4a17346378719a61c1dbefd8b64bcd82/FireSim.fir"":774538:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/9a5d46785f2f216613c1555fcbc3538219798e49ec253988b5c8e91f9c26152c/result.json
+chipyard.RadianceClusterSmem16KConfig,corigin,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0b26589eb56ff096ae79b11262053ddd1559ba2ccd30c1f80c8cbdfde6a2ffe5/FireSim.fir"":1063451:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/beae9d71974d966d05b29ce91537e7c11e1b77a435b4c0f4a141b689e02d24cd/result.json
+chipyard.RadianceClusterSmem16KConfig,u200,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0b26589eb56ff096ae79b11262053ddd1559ba2ccd30c1f80c8cbdfde6a2ffe5/FireSim.fir"":1063451:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/029286d0ad0cc6987f1ece305516edd0378e7d2feff8a6cb88587f38058e157b/result.json
+chipyard.RadianceClusterSmem16KConfig,u280,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0b26589eb56ff096ae79b11262053ddd1559ba2ccd30c1f80c8cbdfde6a2ffe5/FireSim.fir"":1063451:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/08c3a06b3de675215214dd8b11d0f4cebf9b58df2bb143bc2516ae97658a5c62/result.json
+chipyard.RadianceClusterSmem16KConfig,vcu118,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0b26589eb56ff096ae79b11262053ddd1559ba2ccd30c1f80c8cbdfde6a2ffe5/FireSim.fir"":1063451:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/272e2498dee4aa86c18d48d8f70b797d74573d35ec1273aa570a908b794ad308/result.json
+chipyard.RadianceClusterSynConfig,corigin,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/94640a8fa79e86d3010639075307b56543333f578527fb3e05a745dbc70bff1d/FireSim.fir"":1079579:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/d35c105b059a05b0aefab1c0e2771b2f0a32a48e60782e637f56babb33ea22b0/result.json
+chipyard.RadianceClusterSynConfig,u200,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/94640a8fa79e86d3010639075307b56543333f578527fb3e05a745dbc70bff1d/FireSim.fir"":1079579:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/f7d5bade8fbec394e95f17bfcc8c51ce6f678750d5301248c1d3768603b0836e/result.json
+chipyard.RadianceClusterSynConfig,u280,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/94640a8fa79e86d3010639075307b56543333f578527fb3e05a745dbc70bff1d/FireSim.fir"":1079579:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/9eaa87b576441f4881498f1886e882777d70a62da1c7b2d600e4c0a4690de58b/result.json
+chipyard.RadianceClusterSynConfig,vcu118,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/94640a8fa79e86d3010639075307b56543333f578527fb3e05a745dbc70bff1d/FireSim.fir"":1079579:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/514d29261ea80aeb4b2f68f6de871598b9ba5c414fd66f22a6fb869f5d84b3ab/result.json
+chipyard.RadianceFP16ClusterSynConfig,corigin,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/eb2ac4b0571fa6e64193cc5ed12ea57545f6e502fcd65551f395c267dc3767cb/FireSim.fir"":2570431:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/0ef33400da5749bad12744bbcd62f86e98c1a32d9aa17bb559a3e131f4a2c5f5/result.json
+chipyard.RadianceFP16ClusterSynConfig,u200,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/eb2ac4b0571fa6e64193cc5ed12ea57545f6e502fcd65551f395c267dc3767cb/FireSim.fir"":2570431:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/3eb28b278b4c0d0f2aeb9954ecfcdbd319f4c6be47318600d8c670421e38e52f/result.json
+chipyard.RadianceFP16ClusterSynConfig,u280,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/eb2ac4b0571fa6e64193cc5ed12ea57545f6e502fcd65551f395c267dc3767cb/FireSim.fir"":2570431:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/244093695ee32c6488b48478d4fd54427f78ff2ab6ff21e51aaf12a8ac40507d/result.json
+chipyard.RadianceFP16ClusterSynConfig,vcu118,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/eb2ac4b0571fa6e64193cc5ed12ea57545f6e502fcd65551f395c267dc3767cb/FireSim.fir"":2570431:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/9941f8c21c4fd4494b161d40500208ce3df01d86c75750b5a474d37ccec1e391/result.json
+chipyard.RadianceNoCacheConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/d510820a9ca7e6bbb490f0afd5df8e654305ba3f2151dcc86d26be98dc1df2ab/result.json
+chipyard.RadianceNoCacheConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/03465601220491acd7f0619b2dbd8ce475ec1d1552de6ce0b665782cd87ae8ed/result.json
+chipyard.RadianceNoCacheConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/2b6f52aafdb9f37c22e4ceb02135742e6a6ad8befcef487b5f3b698c0501b233/result.json
+chipyard.RadianceNoCacheConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/eea6c0ad01e6753e5f9605147b44f2d9149e7d8a54a3e7856b8fa684739ce63e/result.json
+chipyard.RadianceNoCacheConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/ca37b7e93f9706d40e1b52c292d80a1692ec09df8d4ca2920899432a348b62b5/result.json
+chipyard.RadianceNoCacheConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/a5e9e08512fd6904353a3e9e7179415840e32d256c5d588e496b0414ff4e1963/result.json
+chipyard.RadianceNoCoalConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/defbe1f986c382b9e6eb00b2c7308829997240be878f78ebe465b16bb20b97d7/result.json
+chipyard.RadianceNoCoalConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/e663df8eac086c87cd48da99166f6c36bc1f0fb69aba502780bacb8136aee587/result.json
+chipyard.RadianceNoCoalConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/4cbb119f0dfb7c415d134d44538c4d950e1400efbd3bc6fb7f3af804b8362e87/result.json
+chipyard.RadianceNoCoalConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/61090729182e0baa4c1ee5283f4b71c0fae4d03cd62b30de5d95413b08c3abb9/result.json
+chipyard.RadianceNoCoalConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/7f203bf55e63748ac91f1330c85858c086b5b970473940b7dabc81d1e5499242/result.json
+chipyard.RadianceNoCoalConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/4dc7d2c0d9da6a051e919e4af18c01c473b54f2b77302635304ea5c2ddf71e30/result.json
+chipyard.RadianceTwoClustersSmem16KConfig,f2,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/61e30a8245b80e503a398fc89c773b53303ca6c51bafdfc04a4a30a99c43b169/FireSim.fir"":916657:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/084f63ea8af78d8e1c0a7fe2f5e5753bc473d94d30e179d22e26e71e51c621cd/result.json
+chipyard.RocketCoreChipletConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/8ff41ef769c74dfb31959c56e49ebdf346c9f942c8d8606279638d0b250da90f/result.json
+chipyard.RocketCoreChipletConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/795aa548a5c655cbc25243049579c9cb9cc40bad844fdf6d78e14857448c5bfe/result.json
+chipyard.RocketCoreChipletConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/15b5030244ceb9d530d0cb5531425fe4e46cf4ef72696685b432936f5e2b9d2f/result.json
+chipyard.RocketCoreChipletConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/49f17637e1a8f17e48438063afd0627b9f4cb3f8c9b266e3676c38c6478d3548/result.json
+chipyard.RocketCoreChipletConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/a6d9d4ddb92e74f45dacb054d35f81cc3555b119d05d5ddaee09aa68065c52f1/result.json
+chipyard.RocketCoreChipletConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/f42633767f0797e63e8211a5364433026ebaa58ef2ffbb2819892fdf256454ed/result.json
+chipyard.SymmetricChipletRocketConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/b6c4816fba363a2945564fe226c1a93945b07d9ab10074a8419e1ad2aa6ceba6/result.json
+chipyard.SymmetricChipletRocketConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/1dcfe8acb86c424761d6f277220c3fcaf53f719b1e1d14a5a5070b0d9d5dce72/result.json
+chipyard.SymmetricChipletRocketConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/a5bb7d485c3970c57a9e967a2332bbace526b227dd7f5034743deea966bbb346/result.json
+chipyard.SymmetricChipletRocketConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/b71f7a88a3939c7a8b90afc5ea28af99f446aa3d6520d5bf93cbc6bd92069c42/result.json
+chipyard.SymmetricChipletRocketConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/f74ffecd49ade284d118491a5a6a9a2da8667efe677980eba522c75bfade55df/result.json
+chipyard.SymmetricChipletRocketConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/15b6a539e5069474742c8d6e21e29e578e7d3a6a04f1383b811c3e0658527bd7/result.json
+chipyard.TetheredChipLikeRocketConfig,corigin,yes,elaboration_failed,,current-source-baseline-20261120/rows/5a5fd535ff01ea628ca06e6bfcec8f8a8fc5f28bdf95150f5954420c36004ac6/result.json
+chipyard.TetheredChipLikeRocketConfig,f2,yes,elaboration_failed,,current-source-baseline-20261120/rows/6e4a06fd876372e1d3a99ac16c470d7126438e4d10c5182e180ad76e7ef918d1/result.json
+chipyard.TetheredChipLikeRocketConfig,u200,yes,elaboration_failed,,current-source-baseline-20261120/rows/00219aa1ad1e96d228d366d4ee8358c16d9860b8369f7f23a91f14218b7bbe3d/result.json
+chipyard.TetheredChipLikeRocketConfig,u280,yes,elaboration_failed,,current-source-baseline-20261120/rows/5ed573b840152f9e8ebe30452b1beb7bbe8957e79b67f8a9b6ab2d7aa1a1aad7/result.json
+chipyard.TetheredChipLikeRocketConfig,vcu118,yes,elaboration_failed,,current-source-baseline-20261120/rows/071004fe6d638acc9f4a46d4169bbeab88bdf3dc38b34c05073c707f8426a7c5/result.json
+chipyard.TutorialNoCConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/ebdfa0f99adf15416445f518e06fac2750ce37039c0f4145d180543097fa5846/result.json
+chipyard.TutorialNoCConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/9197bbbf9d950d6efe2cede5c135bf1c7e621db98f3f3763c40d1572da76c4dc/result.json
+chipyard.TutorialNoCConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/ed409ac8adee543ccd073f1cc2dcc24f2bf91966eb63f5aff9714778bbdd3144/result.json
+chipyard.TutorialNoCConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/a23ba31d2c643388f28ff57347325283e0a81f69e33b8972363d7f92de5cac63/result.json
+chipyard.TutorialNoCConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/a565d746d35d70ed47fa968e8d2490abd673ee3f2455ba60bdb8c04bc8e6088c/result.json
+chipyard.TutorialNoCConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/2c65f5e3a2b31123b1f33dd76c11051444246873424f428e7581171af42290a9/result.json
+chipyard.TutorialStarterConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/073ffe137185da8cbc7c020ed3c310e0cb9bac0e4c8bf356905bedfe80ce59ec/result.json
+chipyard.TutorialStarterConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/09dac3411bc35b2d39d1f174ce8ac443d17956e38fbeb8f3c965814f047169fa/result.json
+chipyard.TutorialStarterConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/8b3cef8984161c53d32f0e4a4e62bb5b9046a30d7e1e4a825746a687810b0052/result.json
+chipyard.TutorialStarterConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/b523491e63e4d934c4fd9d54062304c626e8353414f838903dfc01defe3292bd/result.json
+chipyard.TutorialStarterConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/bdc2d086337ef3508e936b9c88ae384204891b7845f5ebc7b942ee6e29275bad/result.json
+chipyard.TutorialStarterConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/f2b70694e774ba77b2ed896329d59975fec8a82204a54e32d45a2092faa2d6ab/result.json
+chipyard.V4096Ara2LaneShuttleConfig,corigin,yes,compile_failed,"goldengate-circt: FAME data selection: FAME output tracerv_tiletrace_trace_retiredinsns_0_tval has unresolved combinational dependencies: port=tracerv_tiletrace_trace_retiredinsns_0_tval cause=AraShuttleUnit:external AraBlackbox
+",current-source-baseline-20261120/rows/7974391f51e86803bf284b298f7d979ce1c795395c0d24ed563c523ec6821232/result.json
+chipyard.V4096Ara2LaneShuttleConfig,u200,yes,compile_failed,"goldengate-circt: FAME data selection: FAME output tracerv_tiletrace_trace_retiredinsns_0_tval has unresolved combinational dependencies: port=tracerv_tiletrace_trace_retiredinsns_0_tval cause=AraShuttleUnit:external AraBlackbox
+",current-source-baseline-20261120/rows/5599bfbe8b3999912b6d245f1f4e76fee00df120be8e3a1307c1559304701e66/result.json
+chipyard.V4096Ara2LaneShuttleConfig,u250,yes,compile_failed,"goldengate-circt: FAME data selection: FAME output tracerv_tiletrace_trace_retiredinsns_0_tval has unresolved combinational dependencies: port=tracerv_tiletrace_trace_retiredinsns_0_tval cause=AraShuttleUnit:external AraBlackbox
+",current-source-baseline-20261120/rows/d5e1c3badf646b475a2447c1176e01b65fa75864652bad0602dcfba289f2abd7/result.json
+chipyard.V4096Ara2LaneShuttleConfig,u280,yes,compile_failed,"goldengate-circt: FAME data selection: FAME output tracerv_tiletrace_trace_retiredinsns_0_tval has unresolved combinational dependencies: port=tracerv_tiletrace_trace_retiredinsns_0_tval cause=AraShuttleUnit:external AraBlackbox
+",current-source-baseline-20261120/rows/ee738ec12791b3d3ec4b1670640d7b399aa21b6a9754338029a3addee0ff249b/result.json
+chipyard.V4096Ara2LaneShuttleConfig,vcu118,yes,compile_failed,"goldengate-circt: FAME data selection: FAME output tracerv_tiletrace_trace_retiredinsns_0_tval has unresolved combinational dependencies: port=tracerv_tiletrace_trace_retiredinsns_0_tval cause=AraShuttleUnit:external AraBlackbox
+",current-source-baseline-20261120/rows/87cd46a2bb27ff24bbb3e5ef0aaaaf45d2557ba82ffb7dfb7b81b5384a7b30fe/result.json
+chipyard.VerilatorCITetheredChipLikeRocketConfig,corigin,yes,elaboration_failed,,current-source-baseline-20261120/rows/cacb1c1455dc04878cfd02d19ecd2f0fd92ee4028f6724be644c580a66724769/result.json
+chipyard.VerilatorCITetheredChipLikeRocketConfig,f2,yes,elaboration_failed,,current-source-baseline-20261120/rows/975768abdee7893cb3e7b961857e28b30c892619982772a16c84ee4be9fa4420/result.json
+chipyard.VerilatorCITetheredChipLikeRocketConfig,u200,yes,elaboration_failed,,current-source-baseline-20261120/rows/4b7031bd62fe62cc158317b7e8758f131a17912a06d23a6221593ee056d51ddb/result.json
+chipyard.VerilatorCITetheredChipLikeRocketConfig,u280,yes,elaboration_failed,,current-source-baseline-20261120/rows/06fbdb56f667aa333e1ba8987876b2c7b0ffc54ec0b7d8a1c17fd8e8661eb608/result.json
+chipyard.VerilatorCITetheredChipLikeRocketConfig,vcu118,yes,elaboration_failed,,current-source-baseline-20261120/rows/c16b99cb69237a53b2e14f4a46a964b1c484ecf297ec0b7101db181b91295591/result.json
+chipyard.VexiiRiscvConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/c7ba0d4cd702360fc074ab158614199b53c35af59a18c24ac2a8f544d91a5faa/result.json
+chipyard.VexiiRiscvConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/c4201dd2b9b1e056cb23d70a3330eddf2f4044d8f7adba2c5e60f09dfa0aea30/result.json
+chipyard.VexiiRiscvConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/bd57ad2cad892f2ec8b3ef401952a69a7949c66606689663fe437d456623c375/result.json
+chipyard.VexiiRiscvConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/100345dadff61bd6cd2a4729ce2f57b095cbf64f0b48f14b7cd32a2571e2374a/result.json
+chipyard.VexiiRiscvConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/5858ad6af7d9f4a5cf56751b41b6c7964ab3e8f30be63a7f43b78adfca75114f/result.json
+chipyard.VexiiRiscvConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/54a558d997c80f0e90662eea78b6f705ed8325c93cbfe4afc0fc84c0731c1408/result.json
+chipyard.VirgoFP16Config,f2,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/e338f01a38ec47656efc4866d4111d50516102e5b55449518686f1f0e999ccd4/FireSim.fir"":2570431:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/dd2463c151dc807411fdeb85a8c3f71735e58f05a199e7dcb403c12652c8cdf2/result.json
+chipyard.VirgoFP16SynConfig,f2,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/748d002ca9c4d6fb9eaa535317b4b358ecbd3b76e04d6b2a524628129b98ee1f/FireSim.fir"":2570431:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/27fff17333c60ec084ef969030f1587e3e87d9ff632e63456de00736544575ad/result.json
+chipyard.VirgoFlashConfig,f2,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/77614f639e6a2a1ef14ce7a7c5c837cbf3d7bd8bba237000142cc31650be9c72/FireSim.fir"":1079579:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/0bd081411393ee807cd9aa620ea7aa1cf593a2d0c2f70996c93f8d23c1841f67/result.json
+chipyard.VirgoHopperConfig,corigin,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/a5c77f24692b7b4d312d8f94f75ce0881d359b65334117da8f7d64b7b1135c98/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/c5be0c4ae0a3d60114b6b9192301167b0d3e58fe2757211c6cf6fa02938d894a/result.json
+chipyard.VirgoHopperConfig,u200,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/a5c77f24692b7b4d312d8f94f75ce0881d359b65334117da8f7d64b7b1135c98/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/33014e7d0f850b358ea5125d3e0263f6f18b8f2d25dcedef97306b6ff49827b1/result.json
+chipyard.VirgoHopperConfig,u250,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/a5c77f24692b7b4d312d8f94f75ce0881d359b65334117da8f7d64b7b1135c98/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/08b1ff691f2ea232ab3374a776235365c3f04fe950243a86c664a12a24629447/result.json
+chipyard.VirgoHopperConfig,u280,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/a5c77f24692b7b4d312d8f94f75ce0881d359b65334117da8f7d64b7b1135c98/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/ff7fc8c273e19ec4b6d660c7f42b5e4e54eabe1d65c502330c9e446fb2a2fc16/result.json
+chipyard.VirgoHopperConfig,vcu118,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/a5c77f24692b7b4d312d8f94f75ce0881d359b65334117da8f7d64b7b1135c98/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/fb082591480e8865da04a94e5fce5ef899823235eccac4b2097f9bac9711e504/result.json
+chipyard.VirgoHopperSynConfig,f2,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/514104bb7789ba19df4f5029735708a621dc7f14aea27afa074868f41f14f160/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/59a1253439a6d00bda19adecf002ef1442dceef63bde0c1d5125c603b8a35308/result.json
+chipyard.VirgoHopperSynConfig,u200,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/514104bb7789ba19df4f5029735708a621dc7f14aea27afa074868f41f14f160/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/33c21f15145e231252205b881c6ff1c56fe8c676e35d2c1610ad8f7a0f821de7/result.json
+chipyard.VirgoHopperSynConfig,u250,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/514104bb7789ba19df4f5029735708a621dc7f14aea27afa074868f41f14f160/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/20bdae9825fcf361001e817f613f6cc777adfcc725c2111f051bf5cb57143d3d/result.json
+chipyard.VirgoHopperSynConfig,u280,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/514104bb7789ba19df4f5029735708a621dc7f14aea27afa074868f41f14f160/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/b8eb315a03825f983a1ecd9eaf07642b5539810068bd0eb3fc62f8705d26a77b/result.json
+chipyard.VirgoHopperSynConfig,vcu118,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/514104bb7789ba19df4f5029735708a621dc7f14aea27afa074868f41f14f160/FireSim.fir"":2321416:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/17798c4b6130a8e016dd8cda2ee8e66ec4564ee958f4175280707ea2a5913e24/result.json
+chipyard.VirgoSynConfig,f2,yes,compile_failed,"loc(""/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/ca4ec2857515a8463296103c2eab371b37caeaa5b02274a4eda818fbeec411a7/FireSim.fir"":1079579:5): error: 'firrtl.strictconnect' op failed to verify that operands must be structurally equivalent
+goldengate-circt: FAME input normalization: CIRCT LowerTypes failed
+",current-source-baseline-20261120/rows/6bae794cb25a3ee3fd35108e75e4dbb0050d6b5c1089fab1288591e9665e81b5/result.json
+firechip.chip.FireSim16LargeBoomV3Config,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/2d9bb863c8b9ea234f7692a154c467f833371c2e10da2d8269a5ef1c5b5c1b13/result.json
+firechip.chip.FireSim16LargeBoomV3Config,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/0baca6aca74f4cd05160aee83f0b910cd755fc8cdca94b0ec696f2b13cfb59d8/result.json
+firechip.chip.FireSimCIRCTInstrumentedRocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/6faefbe428d7c7f22de62a2d054b2295448ff6c5de0568356a744acb3d91c2fe/result.json
+firechip.chip.FireSimCIRCTInstrumentedRocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/e193b9de4717e4c092f6fcb81f1b491243f601a8c31bdf83ea3edc036a614982/result.json
+firechip.chip.FireSimCIRCTMulticlockRocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/aaadfda55842ea439cd47fa14ee975005a1ba7338d270ba8d8b35df6521a5303/result.json
+firechip.chip.FireSimCIRCTMulticlockRocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/535dd2a08eb2b97a45048f65e05e27a8105db39b7f12398a9f391dabe020983e/result.json
+firechip.chip.FireSimCIRCTThreadedQuadRocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/bdf1d55bf68ff2a665e2434bbb7f53ac0a160fdf24284ab512335911814d60fc/result.json
+firechip.chip.FireSimCIRCTThreadedQuadRocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/2e8e4e2f1cafc3450a376015a63d1eb70e181342cdcc1549cf3ab087c8dadeaf/result.json
+firechip.chip.FireSimCVA6Config,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/052a07c3ef176dc400da6d8f14a5ec7f2076afa4c41462522faad8d812856177/result.json
+firechip.chip.FireSimCVA6Config,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/0ab7140366134f350ce243adb0bbd2d1c26bd00aa9eeac7d7e749025cf4f3bf3/result.json
+firechip.chip.FireSimDmiRocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/1bf83ced9e6197acf5426355d5ba3fd26434791eaf6e80d8ff074845bacb8554/result.json
+firechip.chip.FireSimDmiRocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/2cf40aa36e5620b6ddd722ab6b9a019472544df2cf626b7983da0b13add15a20/result.json
+firechip.chip.FireSimGENV256D128ShuttleConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/90fbd62423acabf9c173362f7a78a28600f34b2a16d54e8a38f61e11fa4bfd1f/result.json
+firechip.chip.FireSimGENV256D128ShuttleConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/e1db836137159f6779680249e3aec49a2fcbeacde3aa1297701641f4ad24ff7e/result.json
+firechip.chip.FireSimGemminiRocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/dac6dd5efcf9524b3b1a3dfb8d40d7493bc5d50f53da9caa855282bebefb3e4f/result.json
+firechip.chip.FireSimGemminiRocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/991915b8197825db0a477f9f6e344ec501fd9bcbfbf7b61eb78bf490c4304305/result.json
+firechip.chip.FireSimLargeBoomAndRocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/9c4a03c6002098498f2de1136b97aa749f9a7c903341455b52aa8108df734a65/result.json
+firechip.chip.FireSimLargeBoomAndRocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/9ae2d3f6d10631295a927821cb4ec47d7d37b157cbe035320d75c37688807512/result.json
+firechip.chip.FireSimLargeBoomConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/46d2b8db3750f7071a3dea96c8816bd46ec2cce31594c0f8a99c791e81411b74/result.json
+firechip.chip.FireSimLargeBoomConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/c7a8291a2b0953489abeb2a3d28dc9053ebd11847449d01fc71415a385351b42/result.json
+firechip.chip.FireSimLargeBoomCospikeConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/2cb46e5fcfbc637aa5b4b6d5913c4a14d46e59587c132639299623b1e0af4bff/result.json
+firechip.chip.FireSimLargeBoomCospikeConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/a47257feacb5b17ac66319414134eb2931fb2eddc88cd5d5bcc0c78ca9a17546/result.json
+firechip.chip.FireSimLargeBoomSV39CospikeConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/2b67137c78042c02df19d213ad1744b3a957baaeca0b566c7f8ad649061031af/result.json
+firechip.chip.FireSimLargeBoomSV39CospikeConfig,u200,yes,compile_failed,"goldengate-circt: FPGA top shell: unrecognized diagnostic output: FireSim_cosim_tiletrace_reset_source
+",current-source-baseline-20261120/rows/62a4d5f555391bee82b5ecf098586ceb6557af3cb6708d5697123a5e239739db/result.json
+firechip.chip.FireSimLargeBoomSV39CospikeConfig,u280,yes,compile_failed,"goldengate-circt: FPGA top shell: unrecognized diagnostic output: FireSim_cosim_tiletrace_reset_source
+",current-source-baseline-20261120/rows/e696ab0f219a004987b23ad91d66f6f735b8b203ba120ca05a8f4707d0556034/result.json
+firechip.chip.FireSimLargeBoomSV39CospikeConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/a257810df0fc28bda16c49974db6b5ee1a8612e9863cfaf87bf6b7b9bf529564/result.json
+firechip.chip.FireSimLeanGemminiPrintfRocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/6a799b434f158a8c92cf0bc8d25bee7ed4a4d5604c2148f0abf374cf57064287/result.json
+firechip.chip.FireSimLeanGemminiPrintfRocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/9ebea5bfc9f59233785f7fbd4135a00325815e3d8265a5588953ee5b66473e73/result.json
+firechip.chip.FireSimLeanGemminiRocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/31670a437bac47b1b6eb98c998b07a3203d247b626faae5471b1f225dffb8bf9/result.json
+firechip.chip.FireSimLeanGemminiRocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/45540fafbe9b3241a265f18ac4a2218b80bdd539589ddf6da527f1c7ce7ad368/result.json
+firechip.chip.FireSimLeanGemminiRocketMMIOOnlyConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/a264ad655d6cda31e3945d20bc94852db9a2711649c571f4315f6dae8e983522/result.json
+firechip.chip.FireSimLeanGemminiRocketMMIOOnlyConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/cb4ff5451e6593de0e2be34d4a951bb14e281d5ca8b56e606d2368ce1b0d0b01/result.json
+firechip.chip.FireSimQuadRocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/dfd20106c45e07cfc91531eae124ddbbe0f0c15bce5f002d419736207f436bfc/result.json
+firechip.chip.FireSimQuadRocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/502c0639f0883470bdcef7f02f0870773f831aceae64388911534386d6d73fa9/result.json
+firechip.chip.FireSimQuadRocketSbusRingNoCConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/f3670bf9e3b66d63fa7b216a046f58d2c672323c739f0736e501b7364e4278ce/result.json
+firechip.chip.FireSimQuadRocketSbusRingNoCConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/f469b8b6953e9c93e082f75f8552443b50bf1dfdb7c8f6b143133e67e6cbe9a8/result.json
+firechip.chip.FireSimREFV256D128RocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/ba6cf8b43d6eea5a78fe1b2cb27fae835c03e34491853761626cdd2ac43a70c7/result.json
+firechip.chip.FireSimREFV256D128RocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/615d94421029f370b3a86438821dfcf55abf27b3b28f24843bd9e4b11e7a6dc5/result.json
+firechip.chip.FireSimRadianceClusterSynConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/7276e2cb7585de507de711961841747c9f79d184b5e03d0906f57581af3d2eab/result.json
+firechip.chip.FireSimRadianceClusterSynConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/d42d2b9cb7cb418c3415760ae19672eafa0482d264561c8c7acf8e993fa4fc6a/result.json
+firechip.chip.FireSimRadianceClusterSynConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/385af57f70b40cd9c32fbcf204323d5212f80c2e64079ea22929604304c60c7c/result.json
+firechip.chip.FireSimRadianceClusterSynConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/b16b35805866b660e3af486d0955a29c6494827ab2a04543ea022128408fe341/result.json
+firechip.chip.FireSimRadianceClusterSynConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/0b6a81a4665d79edbd89766e332220c52249bbf8128e5c1293dc210681bf4906/result.json
+firechip.chip.FireSimRadianceClusterSynConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/c5e3d137ffb96ca3640d7e67bc3783ab4980d5c4465a1199a5eb899c0eab1bcf/result.json
+firechip.chip.FireSimRocketConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/5552b8d5b24a6fe69315b14e03a5c88dcc612521fd9286da95248e570f7e92d4/result.json
+firechip.chip.FireSimRocketConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/b52e41678045d30d91e8d19165e87bef962ea1db3bab94c9b13c335eb821189b/result.json
+firechip.chip.FireSimRocketMMIOOnlyConfig,corigin,yes,capacity,"goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/e793245ada14e0d6e035bd902ab16a90a3b3c271ffe3147b25013eb2e79840f7/result.json
+firechip.chip.FireSimRocketMMIOOnlyConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/abb4ea8c5fe01e0252ae57dbc9702f6a442e21dd4268d9dad15fc9840845fa1a/result.json
+firechip.chip.FireSimSmallSystemConfig,corigin,no,elaboration_failed,,current-source-baseline-20261120/rows/03103aa8c35a36983fda797fce18143323ad5f9c93470984482b8c55268ec71b/result.json
+firechip.chip.FireSimSmallSystemConfig,f2,no,elaboration_failed,,current-source-baseline-20261120/rows/c36818acb7b9b34b1ef05e6a9dd5498d597a3fe9aff04845dbf08cdef98df6eb/result.json
+firechip.chip.FireSimSmallSystemConfig,u200,no,elaboration_failed,,current-source-baseline-20261120/rows/e09dea08c3c715c8f5a1f231b4551efbcc9c274a5527c3a400a213394dd61ce5/result.json
+firechip.chip.FireSimSmallSystemConfig,u250,no,elaboration_failed,,current-source-baseline-20261120/rows/565adcb87adfe01f3f30966780fcc897556759aabde927f8fa32bb8ea791f5bd/result.json
+firechip.chip.FireSimSmallSystemConfig,u280,no,elaboration_failed,,current-source-baseline-20261120/rows/e41d371662f2239a996153f101390604468c7254bd0f51b8754cbe6743a4e800/result.json
+firechip.chip.FireSimSmallSystemConfig,vcu118,no,elaboration_failed,,current-source-baseline-20261120/rows/e31ccc5e886140384fe72f449c66b5e8f2a152124c07a90cf427ac7a411e12bd/result.json
+firechip.chip.Native64MegaBoomFAME5AuditConfig,corigin,yes,compile_failed,,current-source-baseline-20261120/rows/d29a58712f0d539d2f73b8a7510c01c7dec9996c074f4606883bbda61b7af221/result.json
+firechip.chip.Native64MegaBoomFAME5AuditConfig,vcu118,yes,capacity,"goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity
+",current-source-baseline-20261120/rows/2670a890bafb0fe4bcc145b9da05eb611b59e5f581e021f6746852abb59013e4/result.json

@@ -1,0 +1,130 @@
+target,platform,reason
+chipyard.ChipLikeRocketConfig,u200,adapted clock tested on F2 only
+chipyard.ChipLikeRocketConfig,u250,adapted clock tested on F2 only
+chipyard.ChipLikeRocketConfig,u280,adapted clock tested on F2 only
+chipyard.ChipLikeRocketConfig,vcu118,adapted clock tested on F2 only
+chipyard.ChipLikeRocketConfig,corigin,adapted clock tested on F2 only
+chipyard.FlatChipTopChipLikeRocketConfig,u200,blocked at elaboration
+chipyard.FlatChipTopChipLikeRocketConfig,u250,blocked at elaboration
+chipyard.FlatChipTopChipLikeRocketConfig,u280,blocked at elaboration
+chipyard.FlatChipTopChipLikeRocketConfig,vcu118,blocked at elaboration
+chipyard.FlatChipTopChipLikeRocketConfig,corigin,blocked at elaboration
+chipyard.FlatChipTopChipLikeRocketConfig,f2,blocked at elaboration
+chipyard.MultiLinkSymmetricChipletRocketConfig,u200,blocked at elaboration
+chipyard.MultiLinkSymmetricChipletRocketConfig,u250,blocked at elaboration
+chipyard.MultiLinkSymmetricChipletRocketConfig,u280,blocked at elaboration
+chipyard.MultiLinkSymmetricChipletRocketConfig,vcu118,blocked at elaboration
+chipyard.MultiLinkSymmetricChipletRocketConfig,corigin,blocked at elaboration
+chipyard.MultiLinkSymmetricChipletRocketConfig,f2,blocked at elaboration
+chipyard.MultiNoCConfig,u200,blocked at elaboration
+chipyard.MultiNoCConfig,u250,blocked at elaboration
+chipyard.MultiNoCConfig,u280,blocked at elaboration
+chipyard.MultiNoCConfig,vcu118,blocked at elaboration
+chipyard.MultiNoCConfig,corigin,blocked at elaboration
+chipyard.MultiNoCConfig,f2,blocked at elaboration
+chipyard.RadianceBaseConfig,u200,blocked at elaboration
+chipyard.RadianceBaseConfig,u250,blocked at elaboration
+chipyard.RadianceBaseConfig,u280,blocked at elaboration
+chipyard.RadianceBaseConfig,vcu118,blocked at elaboration
+chipyard.RadianceBaseConfig,corigin,blocked at elaboration
+chipyard.RadianceBaseConfig,f2,blocked at elaboration
+chipyard.RadianceNoCacheConfig,u200,blocked at elaboration
+chipyard.RadianceNoCacheConfig,u250,blocked at elaboration
+chipyard.RadianceNoCacheConfig,u280,blocked at elaboration
+chipyard.RadianceNoCacheConfig,vcu118,blocked at elaboration
+chipyard.RadianceNoCacheConfig,corigin,blocked at elaboration
+chipyard.RadianceNoCacheConfig,f2,blocked at elaboration
+chipyard.RadianceNoCoalConfig,u200,blocked at elaboration
+chipyard.RadianceNoCoalConfig,u250,blocked at elaboration
+chipyard.RadianceNoCoalConfig,u280,blocked at elaboration
+chipyard.RadianceNoCoalConfig,vcu118,blocked at elaboration
+chipyard.RadianceNoCoalConfig,corigin,blocked at elaboration
+chipyard.RadianceNoCoalConfig,f2,blocked at elaboration
+chipyard.RocketCoreChipletConfig,u200,blocked at elaboration
+chipyard.RocketCoreChipletConfig,u250,blocked at elaboration
+chipyard.RocketCoreChipletConfig,u280,blocked at elaboration
+chipyard.RocketCoreChipletConfig,vcu118,blocked at elaboration
+chipyard.RocketCoreChipletConfig,corigin,blocked at elaboration
+chipyard.RocketCoreChipletConfig,f2,blocked at elaboration
+chipyard.SymmetricChipletRocketConfig,u200,blocked at elaboration
+chipyard.SymmetricChipletRocketConfig,u250,blocked at elaboration
+chipyard.SymmetricChipletRocketConfig,u280,blocked at elaboration
+chipyard.SymmetricChipletRocketConfig,vcu118,blocked at elaboration
+chipyard.SymmetricChipletRocketConfig,corigin,blocked at elaboration
+chipyard.SymmetricChipletRocketConfig,f2,blocked at elaboration
+chipyard.TetheredChipLikeRocketConfig,u200,adapted clock tested on F2 only
+chipyard.TetheredChipLikeRocketConfig,u250,retest harness
+chipyard.TetheredChipLikeRocketConfig,u280,adapted clock tested on F2 only
+chipyard.TetheredChipLikeRocketConfig,vcu118,adapted clock tested on F2 only
+chipyard.TetheredChipLikeRocketConfig,corigin,adapted clock tested on F2 only
+chipyard.TutorialNoCConfig,u200,blocked at elaboration
+chipyard.TutorialNoCConfig,u250,blocked at elaboration
+chipyard.TutorialNoCConfig,u280,blocked at elaboration
+chipyard.TutorialNoCConfig,vcu118,blocked at elaboration
+chipyard.TutorialNoCConfig,corigin,blocked at elaboration
+chipyard.TutorialNoCConfig,f2,blocked at elaboration
+chipyard.TutorialStarterConfig,u200,blocked at elaboration
+chipyard.TutorialStarterConfig,u250,blocked at elaboration
+chipyard.TutorialStarterConfig,u280,blocked at elaboration
+chipyard.TutorialStarterConfig,vcu118,blocked at elaboration
+chipyard.TutorialStarterConfig,corigin,blocked at elaboration
+chipyard.TutorialStarterConfig,f2,blocked at elaboration
+chipyard.VerilatorCITetheredChipLikeRocketConfig,u200,adapted clock tested on F2 only
+chipyard.VerilatorCITetheredChipLikeRocketConfig,u250,retest harness
+chipyard.VerilatorCITetheredChipLikeRocketConfig,u280,adapted clock tested on F2 only
+chipyard.VerilatorCITetheredChipLikeRocketConfig,vcu118,adapted clock tested on F2 only
+chipyard.VerilatorCITetheredChipLikeRocketConfig,corigin,adapted clock tested on F2 only
+chipyard.VexiiRiscvConfig,u200,blocked at elaboration
+chipyard.VexiiRiscvConfig,u250,blocked at elaboration
+chipyard.VexiiRiscvConfig,u280,blocked at elaboration
+chipyard.VexiiRiscvConfig,vcu118,blocked at elaboration
+chipyard.VexiiRiscvConfig,corigin,blocked at elaboration
+chipyard.VexiiRiscvConfig,f2,blocked at elaboration
+firechip.chip.FireSim16LargeBoomV3Config,vcu118,over capacity
+firechip.chip.FireSim16LargeBoomV3Config,corigin,over capacity
+firechip.chip.FireSimCIRCTInstrumentedRocketConfig,vcu118,over capacity
+firechip.chip.FireSimCIRCTInstrumentedRocketConfig,corigin,over capacity
+firechip.chip.FireSimCIRCTMulticlockRocketConfig,vcu118,over capacity
+firechip.chip.FireSimCIRCTMulticlockRocketConfig,corigin,over capacity
+firechip.chip.FireSimCIRCTThreadedQuadRocketConfig,vcu118,over capacity
+firechip.chip.FireSimCIRCTThreadedQuadRocketConfig,corigin,over capacity
+firechip.chip.FireSimCVA6Config,vcu118,over capacity
+firechip.chip.FireSimCVA6Config,corigin,over capacity
+firechip.chip.FireSimDmiRocketConfig,vcu118,over capacity
+firechip.chip.FireSimDmiRocketConfig,corigin,over capacity
+firechip.chip.FireSimGENV256D128ShuttleConfig,vcu118,over capacity
+firechip.chip.FireSimGENV256D128ShuttleConfig,corigin,over capacity
+firechip.chip.FireSimGemminiRocketConfig,vcu118,over capacity
+firechip.chip.FireSimGemminiRocketConfig,corigin,over capacity
+firechip.chip.FireSimLargeBoomAndRocketConfig,vcu118,over capacity
+firechip.chip.FireSimLargeBoomAndRocketConfig,corigin,over capacity
+firechip.chip.FireSimLargeBoomConfig,vcu118,over capacity
+firechip.chip.FireSimLargeBoomConfig,corigin,over capacity
+firechip.chip.FireSimLargeBoomCospikeConfig,vcu118,over capacity
+firechip.chip.FireSimLargeBoomCospikeConfig,corigin,over capacity
+firechip.chip.FireSimLargeBoomSV39CospikeConfig,vcu118,over capacity
+firechip.chip.FireSimLargeBoomSV39CospikeConfig,corigin,over capacity
+firechip.chip.FireSimLeanGemminiPrintfRocketConfig,vcu118,over capacity
+firechip.chip.FireSimLeanGemminiPrintfRocketConfig,corigin,over capacity
+firechip.chip.FireSimLeanGemminiRocketConfig,vcu118,over capacity
+firechip.chip.FireSimLeanGemminiRocketConfig,corigin,over capacity
+firechip.chip.FireSimLeanGemminiRocketMMIOOnlyConfig,vcu118,over capacity
+firechip.chip.FireSimLeanGemminiRocketMMIOOnlyConfig,corigin,over capacity
+firechip.chip.FireSimQuadRocketConfig,vcu118,over capacity
+firechip.chip.FireSimQuadRocketConfig,corigin,over capacity
+firechip.chip.FireSimQuadRocketSbusRingNoCConfig,vcu118,over capacity
+firechip.chip.FireSimQuadRocketSbusRingNoCConfig,corigin,over capacity
+firechip.chip.FireSimREFV256D128RocketConfig,vcu118,over capacity
+firechip.chip.FireSimREFV256D128RocketConfig,corigin,over capacity
+firechip.chip.FireSimRadianceClusterSynConfig,u200,blocked at elaboration
+firechip.chip.FireSimRadianceClusterSynConfig,u250,blocked at elaboration
+firechip.chip.FireSimRadianceClusterSynConfig,u280,blocked at elaboration
+firechip.chip.FireSimRadianceClusterSynConfig,vcu118,blocked at elaboration
+firechip.chip.FireSimRadianceClusterSynConfig,corigin,blocked at elaboration
+firechip.chip.FireSimRadianceClusterSynConfig,f2,blocked at elaboration
+firechip.chip.FireSimRocketConfig,vcu118,over capacity
+firechip.chip.FireSimRocketConfig,corigin,over capacity
+firechip.chip.FireSimRocketMMIOOnlyConfig,vcu118,over capacity
+firechip.chip.FireSimRocketMMIOOnlyConfig,corigin,over capacity
+firechip.chip.Native64MegaBoomFAME5AuditConfig,vcu118,over capacity
+firechip.chip.Native64MegaBoomFAME5AuditConfig,corigin,over capacity

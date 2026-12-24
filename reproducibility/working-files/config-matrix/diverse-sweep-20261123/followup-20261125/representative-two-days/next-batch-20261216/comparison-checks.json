@@ -1,0 +1,106 @@
+{
+  "banked_groups": 55,
+  "counter_groups": 31,
+  "llc_groups": 388,
+  "llc_on_off_groups": 333,
+  "manifest_sha256": "4840dcac0889fc2e5d0987b564d392889e6fdc39a717f4a0d7a585b4d276ae05",
+  "new_target_names": [
+    "chipyard.BoomV3TraceGenConfig",
+    "chipyard.BroadcastCoherenceRocketConfig",
+    "chipyard.ClusteredRocketConfig",
+    "chipyard.DSPV512D128ShuttleConfig",
+    "chipyard.DualRocketConfig",
+    "chipyard.DualSmallBoomV4Config",
+    "chipyard.FFTRocketConfig",
+    "chipyard.FPGemminiRocketConfig",
+    "chipyard.GENV1024D128ShuttleConfig",
+    "chipyard.GemminiShuttleConfig",
+    "chipyard.I2CRocketConfig",
+    "chipyard.L1ScratchpadRocketConfig",
+    "chipyard.LargeBoomAndRocketConfig",
+    "chipyard.MINV256D64RocketConfig",
+    "chipyard.MbusScratchpadOnlyRocketConfig",
+    "chipyard.MemtraceCoreConfig",
+    "chipyard.MultiTSI2RocketConfig",
+    "chipyard.MultiUART2RocketConfig",
+    "chipyard.NoCoresConfig",
+    "chipyard.NonBlockingTraceGenL2Config",
+    "chipyard.PrefetchingRocketConfig",
+    "chipyard.QuadRocketSbusRingNoCConfig",
+    "chipyard.REFV256D128M64RocketConfig",
+    "chipyard.RadianceEmulatorConfig",
+    "chipyard.RadianceFuzzerConfig",
+    "chipyard.SbusBypassRocketConfig",
+    "chipyard.SbusScratchpadRocketConfig",
+    "chipyard.Sodor3StageSinglePortConfig",
+    "chipyard.SodorUCodeConfig",
+    "chipyard.StreamingFIRRocketConfig",
+    "chipyard.TinyRocketConfig",
+    "chipyard.TraceGenConfig",
+    "chipyard.TripleChipletConfig",
+    "constellation.test.AXI4TestConfig01",
+    "constellation.test.AXI4TestConfig03",
+    "constellation.test.EvalTestConfig03",
+    "constellation.test.EvalTestConfig04",
+    "constellation.test.TLTestConfigBiRingCL",
+    "constellation.test.TLTestConfigBypassGD",
+    "constellation.test.TLTestConfigCrossbarGD",
+    "constellation.test.TLTestConfigMeshGD",
+    "constellation.test.TestConfigBypassCL",
+    "constellation.test.TestConfigUniRingGD",
+    "firechip.chip.FireSimCVA6Config",
+    "firechip.chip.FireSimDmiRocketConfig",
+    "firechip.chip.FireSimRocketMMIOOnly4GiBDRAMConfig",
+    "freechips.rocketchip.system.DefaultFP16Config",
+    "freechips.rocketchip.system.DualChannelBenchmarkConfig",
+    "freechips.rocketchip.system.HypervisorConfig",
+    "freechips.rocketchip.system.MemPortOnlyConfig",
+    "freechips.rocketchip.system.OctoChannelBenchmarkConfig",
+    "freechips.rocketchip.unittest.ECCUnitTestConfig",
+    "freechips.rocketchip.unittest.PLRUUnitTestConfig",
+    "freechips.rocketchip.unittest.PowerQueueTestConfig",
+    "freechips.rocketchip.unittest.ScatterGatherTestConfig"
+  ],
+  "platforms_with_all_three_timing_families": 10,
+  "prior_queue_overlaps": 0,
+  "prior_queues": {
+    "backfill.jsonl": {
+      "rows": 2485,
+      "sha256": "7ee4619612deba1dec23ef9c9c6c9bb275a8173bea6364d95772994c0272ecf2"
+    },
+    "cases.jsonl": {
+      "rows": 1911,
+      "sha256": "78fe898b2e9128516ad26fa6a82b1f9ba25188e3c270114038819be3f25d4dd7"
+    },
+    "next-batch-20261203/cases.jsonl": {
+      "rows": 2485,
+      "sha256": "4eeaf7f8287554a32484caf8ea588e45e0cf028804d3c13d71c5bac1bf3a4a28"
+    },
+    "next-batch-20261206/cases.jsonl": {
+      "rows": 4322,
+      "sha256": "b697c9dacd9590dbae085e4c8c8b0ff1e91e91471e20bdb74832bd064da53fb0"
+    },
+    "next-batch-20261209/cases.jsonl": {
+      "rows": 4513,
+      "sha256": "5fc78fd20df7c488c9386988a8690922b9316bccbc917812b0a39dd152b7f664"
+    },
+    "next-batch-20261212/cases.jsonl": {
+      "rows": 1369,
+      "sha256": "f4948dcf8b306bff7ae3d879e32b821153a3348affc002832cb5659220ea2631"
+    },
+    "next-batch-20261212/initial-cases.jsonl": {
+      "rows": 2035,
+      "sha256": "025e6a85c51dd4b05c4fc01346ce5a7ea1f3ec050b4527a315951ef75a979709"
+    },
+    "next-batch-20261213/cases.jsonl": {
+      "rows": 1258,
+      "sha256": "7b1f45715c2d63df7f77dc008bc2d21f900300e81add51f18c736fd55a16ed55"
+    }
+  },
+  "returning_target_names": [
+    "chipyard.LeanGemminiPrintfRocketConfig",
+    "firechip.chip.FireSimCIRCTInstrumentedRocketConfig",
+    "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig",
+    "firechip.chip.FireSimLeanGemminiPrintfRocketConfig"
+  ]
+}

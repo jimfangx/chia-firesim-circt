@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
-# The parent fork carries the exact IceNet changes used by the NIC representatives.
+# Apply the generator fixes from this Chipyard revision to initialized modules.
 set -euo pipefail
-port_repo=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
-port_icenet="$port_repo/generators/icenet"
-port_patch="$port_repo/patches/icenet/multiple-nic-and-loopback.patch"
-port_expected=61d2925b9d57df189ab8d801eb81185040251249
-test -e "$port_icenet/.git" || { echo 'Initialize generators/icenet first.' >&2; exit 1; }
-test "$(git -C "$port_icenet" rev-parse HEAD)" = "$port_expected" || {
-  echo 'IceNet revision differs from the pinned patch base; refusing to modify it.' >&2; exit 1;
+repo=$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)
+apply_generator_patch() {
+    local parent=$1 module=$2 patch=$3 expected
+    local checkout="$parent/$module"
+    [[ -e "$checkout/.git" ]] || return 0
+    expected=$(git -C "$parent" rev-parse "HEAD:$module")
+    if [[ "$(git -C "$checkout" rev-parse HEAD)" != "$expected" ]]; then
+        echo "$checkout differs from the pinned patch base $expected." >&2
+        return 1
+    fi
+    if ! git -C "$checkout" apply --reverse --check "$repo/$patch" 2>/dev/null; then
+        git -C "$checkout" apply "$repo/$patch"
+        echo "Applied $patch"
+    fi
 }
-if git -C "$port_icenet" apply --reverse --check "$port_patch" 2>/dev/null; then
-  echo 'FireSim CIRCT IceNet patch already applied.'
-else
-  git -C "$port_icenet" apply --check "$port_patch"
-  git -C "$port_icenet" apply "$port_patch"
-  echo 'Applied FireSim CIRCT IceNet patch.'
-fi
+
+for module in boom icenet radiance shuttle testchipip vexiiriscv; do
+    apply_generator_patch "$repo" "generators/$module" "$module.patch"
+done
+apply_generator_patch "$repo/generators/radiance" src/main/resources/vsrc/vortex vortex.patch

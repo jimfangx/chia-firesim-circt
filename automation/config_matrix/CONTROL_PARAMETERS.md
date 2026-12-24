@@ -36,6 +36,21 @@ bits and can legitimately reject designs with many TracerV or counter widgets;
 an explicit wider source configuration must be selected for those designs.
 Changing the width does not remove bridges or reduce the target's core count.
 
+For `freechips.rocketchip.system.OctoChannelBenchmarkConfig` on Vitis, use
+`--axis 'control_address_bits=ctrlbits=13'` for both
+`FRFCFS64GBQuadRankLLC4MB` and `FRFCFS64GBQuadRankBankedLLC4MB` with
+`WithSynthAsserts` and `WithMultiCycleRamModels`. Each of the nine FASED
+models has 68 four-byte registers. Each bank rounds up to 512 bytes, so the
+models alone take 4,608 bytes. The full control map needs 4,856 bytes.
+The 12-bit default exposes only 4,096 bytes. Keep the width fixed at 13
+bits across this cache comparison, including the generated AXI4-Lite
+ports and control clock converter.
+
+When the combined regions exceed the selected width, the allocator reports
+the total rounded bytes and the minimum address width, if supported. Record
+the wider setting as a separate matrix case. Keep the original failure as
+evidence of the platform limit.
+
 An inventory's planned row count is a declaration, not a test result. Native
 compilation, actual SDK checks, source-hardware comparisons, and behavioral
 tests have separate receipts. Numeric constructor values outside these finite

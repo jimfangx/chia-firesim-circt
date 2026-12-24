@@ -1,0 +1,81 @@
+{
+  "duplicate_counts": {},
+  "duplicate_rows": 0,
+  "duplicates": [],
+  "empty_files": [
+    "fpga-managed-shell/remaining-baseline-terminal.json",
+    "large64-3c7-Vitis13-continuation-20261123/verification.json",
+    "vitis-multi-fased-crossbar/current-baseline-terminal.json"
+  ],
+  "executed_records_by_format": {
+    ".csv": 1867,
+    ".json": 13954,
+    ".jsonl": 13786
+  },
+  "executed_records_by_target": {
+    "chipyard.GCDAXI4BlackBoxRocketConfig": 175,
+    "chipyard.IbexConfig": 566,
+    "chipyard.MempressRocketConfig": 218,
+    "chipyard.MultiTSI4RocketConfig": 282,
+    "chipyard.MultiUART4RocketConfig": 185,
+    "chipyard.QuadChannelRocketConfig": 727,
+    "chipyard.RadianceFP16ClusterConfig": 141,
+    "chipyard.SmallBoomV4Config": 2396,
+    "chipyard.SmallNVDLARocketConfig": 142,
+    "chipyard.SmallSPIFlashRocketConfig": 10069,
+    "chipyard.Sodor5StageConfig": 142,
+    "chipyard.TacitRocketConfig": 7005,
+    "chipyard.TacitShuttleConfig": 6900,
+    "chipyard.V4096Ara2LaneRocketConfig": 151,
+    "chipyard.V8192Ara4LaneShuttleConfig": 128,
+    "chipyard.VirgoConfig": 146,
+    "constellation.test.TLTestConfigBiRingGD": 40,
+    "constellation.test.TestConfig61": 56,
+    "firechip.chip.FireSimCIRCTMulticlockRocketConfig": 108,
+    "radiance.unittest.TensorUnitTestConfig": 30
+  },
+  "files_scanned": {
+    ".csv": 1,
+    ".json": 37063,
+    ".jsonl": 77
+  },
+  "input_aliases": [
+    [
+      "chipyard.RadianceClusterConfig",
+      "chipyard.VirgoConfig"
+    ]
+  ],
+  "key_counts": {
+    "executed_effective": 11555,
+    "executed_raw": 15211,
+    "planned_effective": 9450
+  },
+  "manifest_sha256": "f4948dcf8b306bff7ae3d879e32b821153a3348affc002832cb5659220ea2631",
+  "no_ila_probes": [
+    "chipyard.GCDAXI4BlackBoxRocketConfig",
+    "chipyard.IbexConfig",
+    "chipyard.MempressRocketConfig",
+    "chipyard.MultiTSI4RocketConfig",
+    "chipyard.MultiUART4RocketConfig",
+    "chipyard.QuadChannelRocketConfig",
+    "chipyard.RadianceFP16ClusterConfig",
+    "chipyard.SmallBoomV4Config",
+    "chipyard.SmallNVDLARocketConfig",
+    "chipyard.SmallSPIFlashRocketConfig",
+    "chipyard.Sodor5StageConfig",
+    "chipyard.TacitRocketConfig",
+    "chipyard.TacitShuttleConfig",
+    "chipyard.V4096Ara2LaneRocketConfig",
+    "chipyard.V8192Ara4LaneShuttleConfig",
+    "chipyard.VirgoConfig",
+    "constellation.test.TLTestConfigBiRingGD",
+    "constellation.test.TestConfig61",
+    "firechip.chip.FireSimCIRCTMulticlockRocketConfig",
+    "radiance.unittest.TensorUnitTestConfig"
+  ],
+  "parse_errors": [],
+  "pending_plan_matches": [],
+  "pending_plan_overlaps": 0,
+  "row_count": 1369,
+  "unparsed_platform_profiles": {}
+}

@@ -1,0 +1,64 @@
+{
+  "main_batch_compile_results": {
+    "verified_artifacts": 1909,
+    "capacity_incompatible": 2,
+    "pending_product_audits": 0,
+    "new_product_audit_failures": 0
+  },
+  "scope": "CIRCT compilation and emitted product checks before Vivado",
+  "original_ledger": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/ledger.jsonl",
+  "product_audits": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/failure-recovery-20261202/pending-product-audit.jsonl",
+  "case_resolutions": [
+    {
+      "index": 45,
+      "target": "chipyard.dmiCospikeCheckpointingRocketConfig",
+      "platform": "v80",
+      "resolution": "compiled_with_source_backed_debugrob",
+      "original_failure_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/case-00045.log",
+      "replacement_inventory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/failure-recovery-20261202/inventory.json",
+      "replacement_receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/failure-recovery-20261202/dmi-adapted/rows/d2f729fe40b0fdb439148f378403238e70702f6b76aa28aeddae3d7c515b0bdc/result.json",
+      "hardware_fidelity": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/failure-recovery-20261202/dmi-hardware-fidelity/verification.json",
+      "source_backend_contract": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/failure-recovery-20261202/dmi-backend-contract/generation.json",
+      "backfill_replacements": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/failure-recovery-20261202/dmi-backfill-replacements.jsonl"
+    },
+    {
+      "index": 59,
+      "target": "chipyard.VirgoHopperConfig",
+      "platform": "nitefury",
+      "resolution": "source_platform_capacity_incompatible",
+      "target_requested_bytes": 2147483648,
+      "platform_capacity_bytes": 1073741824,
+      "original_failure_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/case-00059.log",
+      "capacity_proof": "/scratch/jfx/fsim-circt/.local/config-matrix/radiance-nitefury-capacity-current-source-v2-20261123/verification.json",
+      "compatible_platform": "f2",
+      "compatible_platform_replay": {
+        "status": "compiled",
+        "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/failure-recovery-20261202/virgo-59-f2-result.json",
+        "compiler_sha256": "6355bf8ad13618cb7ded79f448d377846dbefd64f1d52964a9595941c2eedc35",
+        "elapsed_seconds": 579.23
+      }
+    },
+    {
+      "index": 60,
+      "target": "chipyard.VirgoConfig",
+      "platform": "nitefury",
+      "resolution": "source_platform_capacity_incompatible",
+      "target_requested_bytes": 2147483648,
+      "platform_capacity_bytes": 1073741824,
+      "original_failure_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/case-00060.log",
+      "capacity_proof": "/scratch/jfx/fsim-circt/.local/config-matrix/radiance-nitefury-capacity-current-source-v2-20261123/verification.json",
+      "compatible_platform": "f2",
+      "compatible_platform_replay": {
+        "status": "compiled",
+        "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/failure-recovery-20261202/virgo-60-f2-result.json",
+        "compiler_sha256": "6355bf8ad13618cb7ded79f448d377846dbefd64f1d52964a9595941c2eedc35",
+        "elapsed_seconds": 614.09
+      },
+      "earlier_f2_verification": {
+        "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/virgo-current-source-20261123/rows/93ce830f2e5aed1057b83ff466bce24816dc3fc96f084041ea94c942b9d8fede/result.json",
+        "artifact_audit": "/scratch/jfx/fsim-circt/.local/config-matrix/virgo-current-source-20261123/product-verification.json",
+        "compiler_sha256": "e99cc14134d7e0c890e545ac71e538a1eb37dda4d3da45a7365a8c0768fa76f6"
+      }
+    }
+  ]
+}

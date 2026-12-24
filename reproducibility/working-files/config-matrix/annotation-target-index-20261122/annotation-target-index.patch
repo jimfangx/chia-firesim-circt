@@ -1,0 +1,580 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -2596,6 +2596,17 @@
+   target_link_libraries(goldengate-cpu-stream-multi-read-test PRIVATE
+     CIRCTFIRRTL CIRCTHW MLIRParser MLIRIR MLIRSupport LLVMSupport)
+   add_test(NAME goldengate-cpu-stream-multi-read COMMAND goldengate-cpu-stream-multi-read-test)
++  add_executable(goldengate-annotation-target-index-test
++    test/Analysis/AnnotationTargetIndexTest.cpp
++    lib/Analysis/ChannelAnalysis.cpp lib/Analysis/ModelAnalysis.cpp
++    lib/Analysis/HierarchyAnalysis.cpp lib/Support/TargetUtils.cpp)
++  target_compile_features(goldengate-annotation-target-index-test PRIVATE cxx_std_17)
++  target_compile_options(goldengate-annotation-target-index-test PRIVATE -fno-rtti)
++  target_include_directories(goldengate-annotation-target-index-test PRIVATE
++    include ${CIRCT_INCLUDE_DIRS} ${LLVM_INCLUDE_DIRS} ${MLIR_INCLUDE_DIRS})
++  target_link_libraries(goldengate-annotation-target-index-test PRIVATE
++    CIRCTFIRRTL CIRCTHW CIRCTSupport MLIRParser MLIRIR MLIRSupport LLVMSupport)
++  add_test(NAME goldengate-annotation-target-index COMMAND goldengate-annotation-target-index-test)
+   add_executable(goldengate-fame-output-selection-test
+     test/Analysis/FAMEOutputSelectionTest.cpp
+     lib/Analysis/FAMEOutputSelection.cpp lib/Analysis/FAMEPortAnalysis.cpp
+--- a/tools/goldengate.cpp
++++ b/tools/goldengate.cpp
+@@ -12,6 +12,7 @@
+ #include "goldengate/CPUStreamWrite.h"
+ #include "goldengate/CPUStreamRead.h"
+ #include "goldengate/AnnotationClasses.h"
++#include "goldengate/AnnotationTargetIndex.h"
+ #include "goldengate/LabelSRAMModels.h"
+ #include "goldengate/SRAMModelChannels.h"
+ #include "goldengate/RAMModelAdapter.h"
+@@ -2856,6 +2857,11 @@
+       auto dataAnnotations =
+           circuit->getAttrOfType<mlir::ArrayAttr>("rawAnnotations");
+       std::optional<goldengate::GGChannelConnection> dataChannel;
++      llvm::SmallVector<goldengate::ModelPortGroup> dataGroups;
++      {
++      // This index covers only the read-only annotation batch. Rebuild it
++      // after every channel rewrite so port positions always reflect the IR.
++      goldengate::AnnotationTargetIndex targets(circuit);
+       for (auto attr : dataAnnotations) {
+         Annotation annotation(attr);
+         if (!annotation.isClass(goldengate::AnnotationClasses::ChannelConnection))
+@@ -2864,7 +2870,7 @@
+         if (!name || name.getValue() != selectedInput.globalName)
+           continue;
+         auto candidate = goldengate::analyzeChannelConnection(
+-            circuit, annotation, error);
++            circuit, annotation, error, &targets);
+         if (!candidate)
+           return fail("FAME data channel: " + error);
+         if (dataChannel || candidate->kind != selectedInput.kind ||
+@@ -2876,16 +2882,16 @@
+       if (!dataChannel)
+         return fail("selected FAME input channel is missing: " +
+                     selectedInput.globalName);
+-      llvm::SmallVector<goldengate::ModelPortGroup> dataGroups;
+       for (auto attr : dataAnnotations) {
+         Annotation annotation(attr);
+         if (!annotation.isClass(goldengate::AnnotationClasses::ChannelPorts))
+           continue;
+         auto group = goldengate::analyzeModelPortGroup(circuit, annotation,
+-                                                       error);
++                                                       error, &targets);
+         if (!group)
+           return fail("FAME data model ports: " + error);
+         dataGroups.push_back(std::move(*group));
++      }
+       }
+       auto dataBindings = goldengate::bindChannelToModels(
+           *dataChannel, *dataHierarchy, dataGroups, error);
+@@ -3117,23 +3123,26 @@
+           circuit->getAttrOfType<mlir::ArrayAttr>("rawAnnotations");
+       std::optional<goldengate::GGChannelConnection> outputChannel;
+       llvm::SmallVector<goldengate::ModelPortGroup> outputGroups;
++      {
++      goldengate::AnnotationTargetIndex targets(circuit);
+       for (auto attr : outputAnnotations) {
+         Annotation annotation(attr);
+         if (annotation.isClass(goldengate::AnnotationClasses::ChannelConnection)) {
+           auto name = annotation.getMember<mlir::StringAttr>("globalName");
+           if (name && name.getValue() == outputName) {
+             outputChannel = goldengate::analyzeChannelConnection(
+-                circuit, annotation, error);
++                circuit, annotation, error, &targets);
+             if (!outputChannel)
+               return fail("FAME output channel: " + error);
+           }
+         } else if (annotation.isClass(goldengate::AnnotationClasses::ChannelPorts)) {
+           auto group = goldengate::analyzeModelPortGroup(circuit, annotation,
+-                                                        error);
++                                                        error, &targets);
+           if (!group)
+             return fail("FAME output model ports: " + error);
+           outputGroups.push_back(std::move(*group));
+         }
++      }
+       }
+       if (!outputChannel || outputChannel->kind != expectedKind ||
+           outputChannel->sources.size() != expectedFields)
+--- a/include/goldengate/AnnotationTargetIndex.h
++++ b/include/goldengate/AnnotationTargetIndex.h
+@@ -0,0 +1,25 @@
++// See LICENSE for license details.
++#pragma once
++
++#include "goldengate/TargetUtils.h"
++#include <memory>
++
++namespace goldengate {
++// Resolve many local targets while the circuit's modules and port signatures
++// are unchanged. Destroy this index before mutating IR; rebuild after each
++// channel rewrite. No resolved SSA values or port indices survive that scope.
++// Parsing, aggregate field selection and errors match resolveAnnotationTarget.
++class AnnotationTargetIndex {
++public:
++  explicit AnnotationTargetIndex(circt::firrtl::CircuitOp circuit);
++  ~AnnotationTargetIndex();
++  AnnotationTargetIndex(const AnnotationTargetIndex &) = delete;
++  AnnotationTargetIndex &operator=(const AnnotationTargetIndex &) = delete;
++
++  std::optional<GGTarget> resolve(llvm::StringRef spelling, std::string &error);
++
++private:
++  struct Impl;
++  std::unique_ptr<Impl> impl;
++};
++} // namespace goldengate
+--- a/include/goldengate/ModelAnalysis.h
++++ b/include/goldengate/ModelAnalysis.h
+@@ -55,7 +55,8 @@
+ std::optional<ModelPortGroup>
+ analyzeModelPortGroup(circt::firrtl::CircuitOp circuit,
+                       circt::firrtl::Annotation annotation,
+-                      std::string &error);
++                      std::string &error,
++                      AnnotationTargetIndex *targets = nullptr);
+ 
+ // Join a global channel to local model ports through FIRRTL SSA connections.
+ // This deliberately compares port identities: reverse decoupled and target
+--- a/include/goldengate/ChannelAnalysis.h
++++ b/include/goldengate/ChannelAnalysis.h
+@@ -11,6 +11,7 @@
+ #include <vector>
+ 
+ namespace goldengate {
++class AnnotationTargetIndex;
+ enum class ChannelKind { Pipe, DecoupledForward, DecoupledReverse, TargetClock };
+ 
+ struct RationalClockInfo {
+@@ -36,7 +37,8 @@
+ std::optional<GGChannelConnection>
+ analyzeChannelConnection(circt::firrtl::CircuitOp circuit,
+                          circt::firrtl::Annotation annotation,
+-                         std::string &error);
++                         std::string &error,
++                         AnnotationTargetIndex *targets = nullptr);
+ 
+ // A forward channel's ready reference must resolve to the matching reverse
+ // channel endpoint. Check this after all connection annotations are resolved.
+--- a/test/Analysis/AnnotationTargetIndexTest.cpp
++++ b/test/Analysis/AnnotationTargetIndexTest.cpp
+@@ -0,0 +1,167 @@
++// See LICENSE for license details.
++#include "goldengate/AnnotationTargetIndex.h"
++#include "goldengate/AnnotationClasses.h"
++#include "goldengate/ModelAnalysis.h"
++#include "mlir/IR/Builders.h"
++#include "mlir/IR/BuiltinOps.h"
++#include "mlir/Parser/Parser.h"
++#include "llvm/Support/raw_ostream.h"
++#include <chrono>
++#include <stdexcept>
++
++using namespace mlir;
++using namespace circt::firrtl;
++using namespace goldengate;
++namespace {
++void require(bool ok, const std::string &message) {
++  if (!ok) throw std::runtime_error(message);
++}
++bool equal(const GGTarget &a, const GGTarget &b) {
++  return a.circuit == b.circuit && a.module == b.module && a.port == b.port &&
++         a.fieldID == b.fieldID && a.groundPortName == b.groundPortName;
++}
++void compare(CircuitOp circuit, AnnotationTargetIndex &index, StringRef name) {
++  std::string oldError = "retained diagnostic", newError = oldError;
++  auto old = resolveAnnotationTarget(circuit, name, oldError);
++  auto now = index.resolve(name, newError);
++  require(bool(old) == bool(now) && oldError == newError &&
++              (!old || equal(*old, *now)),
++          "indexed resolution differs for " + name.str());
++}
++void run(MLIRContext &context) {
++  auto root = parseSourceString<ModuleOp>(R"mlir(module {
++    firrtl.circuit "Top" {
++      firrtl.module @Top(in %clock: !firrtl.clock, in %valid: !firrtl.uint<1>,
++          in %ready: !firrtl.uint<1>,
++          in %io: !firrtl.bundle<a: uint<8>, rows: vector<bundle<x: uint<3>>, 2>>,
++          out %data: !firrtl.uint<8>) {}
++      firrtl.extmodule private @External(in input: !firrtl.uint<1>)
++    }
++  })mlir", &context);
++  require(bool(root), "target index fixture parse failed");
++  auto circuit = *root->getOps<CircuitOp>().begin();
++  auto top = *circuit.getOps<FModuleOp>().begin();
++  OpBuilder b(&context);
++  auto before = top.getNumPorts();
++  {
++    AnnotationTargetIndex index(circuit);
++    for (StringRef name : {
++             "~Top|Top", "~Top|Top>clock", "~Top|Top>io", "~Top|Top>io.a",
++             "~Top|Top>io.rows[1].x", "~Top|Top>io.rows.0.x",
++             "~Top|External>input", "Top|Top>data", "~Other|Top>data",
++             "~Top", "~Top|", "~Top|Missing>data", "~Top|Top>missing",
++             "~Top|Top/child:Child>data", "~Top|Top>data>extra",
++             "~Top|Top>io.", "~Top|Top>io.bad", "~Top|Top>io.rows[2].x",
++             "~Top|Top>io.rows[-1].x", "~Top|Top>io.rows[1",
++             "~Top|Top>io.rows[0]extra", "~Top|Top>data.x"})
++      compare(circuit, index, name);
++    // Consumers must retain field IDs, direction and clock identities too.
++    auto strings = [&](ArrayRef<StringRef> names) {
++      SmallVector<Attribute> values;
++      for (auto name : names) values.push_back(b.getStringAttr(name));
++      return b.getArrayAttr(values);
++    };
++    for (StringRef endpoint : {"~Top|Top>io.a", "~Top|Top>io.rows[1].x",
++                               "~Top|Top>missing", "~Top|Top"}) {
++      Annotation group(b.getDictionaryAttr({
++          b.getNamedAttr("class", b.getStringAttr(AnnotationClasses::ChannelPorts)),
++          b.getNamedAttr("localName", b.getStringAttr("local")),
++          b.getNamedAttr("ports", strings({endpoint})),
++          b.getNamedAttr("clockPort", b.getStringAttr("~Top|Top>clock"))}));
++      std::string a, z;
++      auto old = analyzeModelPortGroup(circuit, group, a);
++      auto now = analyzeModelPortGroup(circuit, group, z, &index);
++      require(bool(old) == bool(now) && a == z &&
++                  (!old || (old->name == now->name && old->module == now->module &&
++                            old->direction == now->direction &&
++                            old->ports == now->ports && old->clockPort == now->clockPort)),
++              "indexed group analysis differs");
++      Annotation channel(b.getDictionaryAttr({
++          b.getNamedAttr("class", b.getStringAttr(AnnotationClasses::ChannelConnection)),
++          b.getNamedAttr("globalName", b.getStringAttr("global")),
++          b.getNamedAttr("clock", b.getStringAttr("~Top|Top>clock")),
++          b.getNamedAttr("sources", strings({endpoint, "~Top|Top>valid"})),
++          b.getNamedAttr("channelInfo", b.getDictionaryAttr({
++              b.getNamedAttr("class", b.getStringAttr(AnnotationClasses::DecoupledForwardChannel)),
++              b.getNamedAttr("readySink", b.getStringAttr("~Top|Top>ready")),
++              b.getNamedAttr("validSource", b.getStringAttr("~Top|Top>valid"))}))}));
++      a.clear(); z.clear();
++      auto oldChannel = analyzeChannelConnection(circuit, channel, a);
++      auto nowChannel = analyzeChannelConnection(circuit, channel, z, &index);
++      require(bool(oldChannel) == bool(nowChannel) && a == z,
++              "indexed channel success/diagnostic differs");
++      if (oldChannel) {
++        require(oldChannel->name == nowChannel->name &&
++                    oldChannel->kind == nowChannel->kind &&
++                    equal(*oldChannel->clock, *nowChannel->clock) &&
++                    oldChannel->sources.size() == nowChannel->sources.size() &&
++                    oldChannel->sinks.size() == nowChannel->sinks.size() &&
++                    oldChannel->handshake.size() == nowChannel->handshake.size(),
++                "indexed channel metadata differs");
++        for (unsigned i = 0; i < oldChannel->sources.size(); ++i)
++          require(equal(oldChannel->sources[i], nowChannel->sources[i]),
++                  "indexed channel endpoint differs");
++        for (const auto &[name, target] : oldChannel->handshake)
++          require(equal(target, nowChannel->handshake.at(name)),
++                  "indexed channel handshake differs");
++      }
++    }
++  } // No lookup index survives the port mutation below.
++  top.insertPorts({{0, PortInfo(b.getStringAttr("inserted"),
++                               UIntType::get(&context, 1), Direction::In)}});
++  require(top.getNumPorts() == before + 1, "port insertion failed");
++  {
++    AnnotationTargetIndex index(circuit);
++    compare(circuit, index, "~Top|Top>clock");
++    compare(circuit, index, "~Top|Top>inserted");
++    std::string error;
++    require(index.resolve("~Top|Top>clock", error)->port == 1,
++            "rebuilt index retained the old port position");
++  }
++
++  // Diagnostic microbenchmark: verify every result, but impose no timing
++  // threshold. Whole-target output equality is validated separately.
++  SmallVector<std::pair<unsigned, PortInfo>> ports;
++  std::vector<std::string> targets;
++  for (unsigned i = 0; i < 2048; ++i) {
++    auto name = "payload" + std::to_string(i);
++    ports.emplace_back(top.getNumPorts(), PortInfo(b.getStringAttr(name),
++                         UIntType::get(&context, 8), Direction::In));
++    targets.push_back("~Top|Top>" + name);
++  }
++  top.insertPorts(ports);
++  auto benchmark = [&](AnnotationTargetIndex *index) {
++    auto start = std::chrono::steady_clock::now();
++    uint64_t checksum = 0;
++    for (unsigned round = 0; round < 8; ++round)
++      for (unsigned i = 0; i < targets.size(); ++i) {
++        std::string error;
++        auto target = index ? index->resolve(targets[i], error)
++                            : resolveAnnotationTarget(circuit, targets[i], error);
++        require(target && error.empty() && target->port == before + 1 + i,
++                "large indexed/linear port lookup is incorrect");
++        checksum += *target->port;
++      }
++    return std::make_pair(checksum,
++        std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count());
++  };
++  auto linear = benchmark(nullptr);
++  AnnotationTargetIndex index(circuit);
++  auto indexed = benchmark(&index);
++  require(linear.first == indexed.first, "lookup checksums differ");
++  llvm::outs() << "16384 lookups across 2048 added ports: checksum=" << linear.first
++               << " linear_seconds=" << linear.second
++               << " indexed_seconds=" << indexed.second << '\n';
++}
++} // namespace
++int main() {
++  try {
++    MLIRContext context;
++    context.loadDialect<FIRRTLDialect>();
++    run(context);
++    return 0;
++  } catch (const std::exception &error) {
++    llvm::errs() << error.what() << '\n';
++    return 1;
++  }
++}
+--- a/lib/Analysis/ModelAnalysis.cpp
++++ b/lib/Analysis/ModelAnalysis.cpp
+@@ -1,5 +1,6 @@
+ // See LICENSE for license details.
+ #include "goldengate/ModelAnalysis.h"
++#include "goldengate/AnnotationTargetIndex.h"
+ #include "goldengate/AnnotationClasses.h"
+ #include "llvm/ADT/DenseMap.h"
+ #include <algorithm>
+@@ -10,7 +11,8 @@
+ 
+ std::optional<goldengate::ModelPortGroup>
+ goldengate::analyzeModelPortGroup(CircuitOp circuit, Annotation annotation,
+-                                 std::string &error) {
++                                 std::string &error,
++                                 AnnotationTargetIndex *targets) {
+   auto name = annotation.getMember<mlir::StringAttr>("localName");
+   auto portTargets = annotation.getMember<mlir::ArrayAttr>("ports");
+   if (!name || !portTargets || portTargets.empty()) {
+@@ -27,7 +29,8 @@
+       error = "channel port target is not a string";
+       return std::nullopt;
+     }
+-    auto target = resolveAnnotationTarget(circuit, spelling.getValue(), error);
++    auto target = targets ? targets->resolve(spelling.getValue(), error)
++                          : resolveAnnotationTarget(circuit, spelling.getValue(), error);
+     if (!target || !target->port) {
+       if (error.empty()) error = "channel target is not a module port";
+       return std::nullopt;
+@@ -47,7 +50,8 @@
+   }
+   group.direction = *direction;
+   if (auto clock = annotation.getMember<mlir::StringAttr>("clockPort")) {
+-    auto target = resolveAnnotationTarget(circuit, clock.getValue(), error);
++    auto target = targets ? targets->resolve(clock.getValue(), error)
++                          : resolveAnnotationTarget(circuit, clock.getValue(), error);
+     if (!target || !target->port || target->module != group.module) {
+       if (error.empty()) error = "invalid channel clock port target";
+       return std::nullopt;
+@@ -238,17 +242,18 @@
+   auto impl = std::make_unique<Impl>();
+   impl->circuit = circuit;
+   impl->hierarchy = std::move(*hierarchy);
++  AnnotationTargetIndex targets(circuit);
+   for (auto attr : raw) {
+     Annotation annotation(attr);
+     if (!annotation.isClass(AnnotationClasses::ChannelPorts)) continue;
+-    auto group = analyzeModelPortGroup(circuit, annotation, error);
++    auto group = analyzeModelPortGroup(circuit, annotation, error, &targets);
+     if (!group) return nullptr;
+     impl->groups.push_back(std::move(*group));
+   }
+   for (auto attr : raw) {
+     Annotation annotation(attr);
+     if (!annotation.isClass(AnnotationClasses::ChannelConnection)) continue;
+-    auto channel = analyzeChannelConnection(circuit, annotation, error);
++    auto channel = analyzeChannelConnection(circuit, annotation, error, &targets);
+     if (!channel) return nullptr;
+     impl->channels.push_back(std::move(*channel));
+   }
+--- a/lib/Analysis/ChannelAnalysis.cpp
++++ b/lib/Analysis/ChannelAnalysis.cpp
+@@ -1,5 +1,6 @@
+ // See LICENSE for license details.
+ #include "goldengate/ChannelAnalysis.h"
++#include "goldengate/AnnotationTargetIndex.h"
+ #include "goldengate/AnnotationClasses.h"
+ #include <algorithm>
+ #include <vector>
+@@ -7,12 +8,14 @@
+ using namespace circt::firrtl;
+ 
+ static std::optional<goldengate::GGTarget>
+-resolvePort(CircuitOp circuit, mlir::StringAttr spelling, std::string &error) {
++resolvePort(CircuitOp circuit, mlir::StringAttr spelling, std::string &error,
++            goldengate::AnnotationTargetIndex *targets) {
+   if (!spelling) {
+     error = "missing port reference";
+     return std::nullopt;
+   }
+-  auto target = goldengate::resolveAnnotationTarget(circuit,
++  auto target = targets ? targets->resolve(spelling.getValue(), error)
++                        : goldengate::resolveAnnotationTarget(circuit,
+                                                      spelling.getValue(), error);
+   if (target && !target->port) {
+     error = "expected a port reference";
+@@ -23,7 +26,8 @@
+ 
+ std::optional<goldengate::GGChannelConnection>
+ goldengate::analyzeChannelConnection(CircuitOp circuit, Annotation annotation,
+-                                     std::string &error) {
++                                     std::string &error,
++                                     AnnotationTargetIndex *targets) {
+   auto name = annotation.getMember<mlir::StringAttr>("globalName");
+   auto info = annotation.getMember<mlir::DictionaryAttr>("channelInfo");
+   if (!name || !info) {
+@@ -51,7 +55,7 @@
+     for (llvm::StringRef field : {"readySink", "validSource", "readySource",
+                                   "validSink"}) {
+       if (auto value = info.getAs<mlir::StringAttr>(field)) {
+-        auto target = resolvePort(circuit, value, error);
++        auto target = resolvePort(circuit, value, error, targets);
+         if (!target)
+           return std::nullopt;
+         result.handshake.emplace(field.str(), *target);
+@@ -92,7 +96,7 @@
+   }
+ 
+   if (auto clock = annotation.getMember<mlir::StringAttr>("clock")) {
+-    result.clock = resolvePort(circuit, clock, error);
++    result.clock = resolvePort(circuit, clock, error, targets);
+     if (!result.clock)
+       return std::nullopt;
+   }
+@@ -100,7 +104,7 @@
+     if (auto endpoints = annotation.getMember<mlir::ArrayAttr>(field)) {
+       for (auto attr : endpoints) {
+         auto spelling = mlir::dyn_cast<mlir::StringAttr>(attr);
+-        auto target = resolvePort(circuit, spelling, error);
++        auto target = resolvePort(circuit, spelling, error, targets);
+         if (!target)
+           return std::nullopt;
+         if (llvm::StringRef(field) == "sources")
+--- a/lib/Support/TargetUtils.cpp
++++ b/lib/Support/TargetUtils.cpp
+@@ -1,6 +1,10 @@
+ // See LICENSE for license details.
+ #include "goldengate/TargetUtils.h"
++#include "goldengate/AnnotationTargetIndex.h"
+ #include "goldengate/HierarchicalTargets.h"
++#include "llvm/ADT/DenseMap.h"
++#include "llvm/ADT/STLFunctionalExtras.h"
++#include "llvm/ADT/StringMap.h"
+ 
+ using namespace circt::firrtl;
+ 
+@@ -65,9 +69,10 @@
+ }
+ } // namespace
+ 
+-std::optional<goldengate::GGTarget>
+-goldengate::resolveAnnotationTarget(CircuitOp circuit, llvm::StringRef spelling,
+-                                    std::string &error) {
++static std::optional<goldengate::GGTarget> resolveAnnotationTargetImpl(
++    CircuitOp circuit, llvm::StringRef spelling, std::string &error,
++    llvm::function_ref<FModuleLike(llvm::StringRef)> findModule,
++    llvm::function_ref<std::optional<unsigned>(FModuleLike, llvm::StringRef)> findPort) {
+   if (!spelling.consume_front("~")) {
+     error = "target must begin with '~'";
+     return std::nullopt;
+@@ -84,27 +89,18 @@
+     error = "hierarchical targets are not supported yet";
+     return std::nullopt;
+   }
+-  FModuleLike module;
+-  for (auto &op : circuit.getBodyBlock()->getOperations()) {
+-    auto candidate = mlir::dyn_cast<FModuleLike>(&op);
+-    if (candidate && candidate.getModuleName() == moduleAndPort.first) {
+-      module = candidate;
+-      break;
+-    }
+-  }
++  auto module = findModule(moduleAndPort.first);
+   if (!module) {
+     error = "target module does not exist: " + moduleAndPort.first.str();
+     return std::nullopt;
+   }
+   if (moduleAndPort.second.empty())
+-    return GGTarget{circuit, module, std::nullopt};
++    return goldengate::GGTarget{circuit, module, std::nullopt};
+   llvm::StringRef portAndPath = moduleAndPort.second;
+   auto firstField = portAndPath.find_first_of(".[");
+   llvm::StringRef portName = portAndPath.take_front(firstField);
+-  for (unsigned i = 0, n = module.getNumPorts(); i != n; ++i) {
+-    if (module.getPortName(i) != portName)
+-      continue;
+-    auto type = mlir::dyn_cast<FIRRTLBaseType>(module.getPortType(i));
++  if (auto port = findPort(module, portName)) {
++    auto type = mlir::dyn_cast<FIRRTLBaseType>(module.getPortType(*port));
+     if (!type) {
+       error = "target port is not a FIRRTL base type: " + portName.str();
+       return std::nullopt;
+@@ -114,10 +110,67 @@
+     if (!selectField(type, portAndPath.drop_front(portName.size()), fieldID,
+                      groundName, error))
+       return std::nullopt;
+-    return GGTarget{circuit, module, i, fieldID, std::move(groundName)};
++    return goldengate::GGTarget{circuit, module, *port, fieldID, std::move(groundName)};
+   }
+   error = "target port does not exist: " + portName.str();
+   return std::nullopt;
++}
++
++std::optional<goldengate::GGTarget>
++goldengate::resolveAnnotationTarget(CircuitOp circuit, llvm::StringRef spelling,
++                                    std::string &error) {
++  return resolveAnnotationTargetImpl(circuit, spelling, error,
++      [&](llvm::StringRef name) -> FModuleLike {
++        for (auto &op : circuit.getBodyBlock()->getOperations())
++          if (auto module = mlir::dyn_cast<FModuleLike>(&op);
++              module && module.getModuleName() == name)
++            return module;
++        return {};
++      },
++      [](FModuleLike module, llvm::StringRef name) -> std::optional<unsigned> {
++        for (unsigned i = 0, n = module.getNumPorts(); i != n; ++i)
++          if (module.getPortName(i) == name)
++            return i;
++        return std::nullopt;
++      });
++}
++
++struct goldengate::AnnotationTargetIndex::Impl {
++  CircuitOp circuit;
++  llvm::StringMap<FModuleLike> modules;
++  llvm::DenseMap<mlir::Operation *, llvm::StringMap<unsigned>> ports;
++};
++
++goldengate::AnnotationTargetIndex::AnnotationTargetIndex(CircuitOp circuit)
++    : impl(std::make_unique<Impl>()) {
++  impl->circuit = circuit;
++  for (auto &op : circuit.getBodyBlock()->getOperations())
++    if (auto module = mlir::dyn_cast<FModuleLike>(&op))
++      // Match the legacy resolver's first-declaration semantics, including
++      // malformed input inspected before a separate symbol verifier rejects it.
++      impl->modules.try_emplace(module.getModuleName(), module);
++}
++
++goldengate::AnnotationTargetIndex::~AnnotationTargetIndex() = default;
++
++std::optional<goldengate::GGTarget>
++goldengate::AnnotationTargetIndex::resolve(llvm::StringRef spelling,
++                                          std::string &error) {
++  return resolveAnnotationTargetImpl(impl->circuit, spelling, error,
++      [&](llvm::StringRef name) -> FModuleLike {
++        auto found = impl->modules.find(name);
++        return found == impl->modules.end() ? FModuleLike() : found->second;
++      },
++      [&](FModuleLike module, llvm::StringRef name) -> std::optional<unsigned> {
++        auto inserted = impl->ports.try_emplace(module.getOperation());
++        auto &ports = inserted.first->second;
++        if (inserted.second)
++          for (unsigned i = 0, n = module.getNumPorts(); i != n; ++i)
++            ports.try_emplace(module.getPortName(i), i);
++        auto found = ports.find(name);
++        return found == ports.end() ? std::nullopt
++                                    : std::optional<unsigned>(found->second);
++      });
+ }
+ 
+ mlir::Operation *goldengate::resolveInternalAnnotationTarget(

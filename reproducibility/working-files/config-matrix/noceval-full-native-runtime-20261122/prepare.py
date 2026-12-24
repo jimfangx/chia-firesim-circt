@@ -1,0 +1,15 @@
+from pathlib import Path
+import json,sys,hashlib,re
+root=Path('/scratch/jfx/fsim-circt');out=Path(__file__).resolve().parent;sys.path.insert(0,str(root/'automation/config_matrix'));from noceval_backend import generate;from source_backend_sdk import copy_sdk
+load=lambda p:json.loads(Path(p).read_text());D=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();native=root/'.local/config-matrix/noceval-native-first-v2-20261122';assert load(native/'verification.json')['status']=='passed_first_native_SDK_resources_metadata' and load(native/'source-fidelity/verification.json')['status']=='passed'
+f=next(native.glob('rows/*/result.json'));row=load(f);source=Path(row['input_dir']);candidate=f.parent/'candidate';meta=next(source.glob('*.noceval-host.json'));generate(meta,source/'FireSim.anno.json',out/'backend');copy_sdk(out/'sdk');generated=out/'generated';generated.mkdir();
+for p in candidate.iterdir():
+ if p.suffix in ['.h','.vh']: (generated/p.name).write_bytes(p.read_bytes())
+# The original GroundTest genHeader is empty. This test adds the existing SDK
+# driver explicitly, binding only after checking the actual native bank/route.
+sv=(candidate/'FireSim-generated.sv').read_text();top=re.search(r'^module FPGATop\(.*?(?=^endmodule)',sv,re.M|re.S)[0];assert re.search(r'GGGroundTestMCRFile crFile_2 \(',top);assert re.search(r'\.nasti_ar_valid\s*\(_controlReadDispatch_slave_4_ar_valid\)',top);decoder=re.search(r'^module GGControlAddressDecode\(.*?(?=^endmodule)',sv,re.M|re.S)[0];assert "_GEN_10 > 33'hB7 & _GEN_10 < 33'hBC" in decoder;assert re.search(r'assign ar_target = _GEN_19 \? 3\'h4',decoder)
+(out/'groundtest-binding.h').write_text('#pragma once\nconstexpr unsigned source_groundtest_success_address=184;\n')
+# The synthesized F2 boundary uses actual BUFGCE primitives; model their
+# glitch-free enable latch, rather than changing or bypassing target clocks.
+(out/'primitives.sv').write_text('module BUFGCE #(parameter CE_TYPE="SYNC",parameter IS_CE_INVERTED=1\'b0,parameter IS_I_INVERTED=1\'b0)(input I,CE,output O);reg enabled;wire clk=I^IS_I_INVERTED;always_latch if(!clk)enabled=CE^IS_CE_INVERTED;assign O=clk&enabled;endmodule\nmodule AbstractClockGate(input I,CE,output O);reg enabled;always_latch if(!I)enabled=CE;assign O=I&enabled;endmodule\n')
+record={'status':'prepared','candidate':str(candidate),'source':str(source),'input_sha256':{str(p):D(p) for p in [Path(__file__),f,meta,native/'verification.json',native/'source-fidelity/verification.json',candidate/'FireSim-generated.sv',candidate/'FireSim-generated.const.h',out/'primitives.sv',out/'groundtest-binding.h']},'scope':'Actual complete emitted NoCEval00 F2 FPGATop, source-backed host model and canonical SDK bridge drivers. GroundTest software driver explicitly bound to the validated actual native MMIO bank; original genHeader remains empty. No synthetic NoC or bitstream/FPGA claim.','full_matrix_complete':False};(out/'fixture.json').write_text(json.dumps(record,indent=2)+'\n');print('Complete native F2 NoCEval00 fixture prepared',flush=True)

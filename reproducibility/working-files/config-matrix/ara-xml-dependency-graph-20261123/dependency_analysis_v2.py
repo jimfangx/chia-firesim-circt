@@ -1,0 +1,246 @@
+"""Conservative current-input dependencies of a complete flattened SV XML netlist.
+
+No source or hardware is replaced. Procedure-wide read sets deliberately retain
+extra paths across branches, loops, dynamic selects and overlapping writes.
+Clocked storage cuts require an independent, monotone proof of clock provenance.
+"""
+from collections import Counter, defaultdict, deque
+import xml.etree.ElementTree as ET
+
+class DependencyError(ValueError):
+    pass
+
+def require(test, message):
+    if not test:
+        raise DependencyError(message)
+
+# No foreign calls, hidden procedural writes, unresolved hardware instances or
+# unsupported AST nodes can be silently interpreted as a constant.
+SCHEMA = set('verilator_xml files file module_files cells cell netlist module var instance const typedef initarray inititem topscope scope varscope assignalias varref always assign or sel sentree senitem assigndly cond logand if begin concat extend redor while gt mul add shiftl case caseitem not neq and comment lt lts extends arraysel gte replicate gts eqwild redand sub lte exprstmt insiderange jumpblock jumpgo display sformatf time scopename text stop jumplabel initial div divs clog2 muls rand xor redxor shiftr shiftrs negate ltes logor contassign powsu gtes package typetable basicdtype voiddtype refdtype unpackarraydtype range packarraydtype structdtype memberdtype enumdtype enumitem uniondtype paramtypedtype eq'.split())
+
+def extract(path):
+    variables, aliases, processes, types, constants = {}, [], [], {}, set()
+    stack, modules, packages, instances = [], [], set(), []
+    counts, assignments = Counter(), Counter()
+    def refs(e):
+        return {v.get('name') for v in e.iter('varref')}
+    def destinations(e):
+        if e.tag == 'varref':
+            return {e.get('name')}
+        if e.tag in ('sel', 'arraysel'):
+            return destinations(e[0])
+        if e.tag == 'concat':
+            return set().union(*(destinations(c) for c in e))
+        raise DependencyError('unsupported assignment destination: ' + e.tag)
+    def address_reads(e):
+        if e.tag == 'varref':
+            return set()
+        if e.tag in ('sel', 'arraysel'):
+            return address_reads(e[0]) | set().union(*(refs(c) for c in list(e)[1:]))
+        if e.tag == 'concat':
+            return set().union(*(address_reads(c) for c in e))
+        raise DependencyError('unsupported assignment address: ' + e.tag)
+    def semantic_reads(e):
+        if e.tag in ('assign', 'assigndly', 'contassign'):
+            require(len(e) == 2, 'invalid assignment arity')
+            return refs(e[0]) | address_reads(e[1])
+        if e.tag == 'varref':
+            return {e.get('name')}
+        return set().union(*(semantic_reads(c) for c in e))
+    def process(e):
+        clocks = []
+        if e.tag == 'always':
+            trees = e.findall('sentree')
+            require(len(trees) <= 1, 'multiple sensitivity trees')
+            for tree in trees:
+                for event in tree:
+                    require(event.tag == 'senitem' and event.get('edgeType') in ('POS', 'NEG')
+                            and len(event) == 1 and event[0].tag == 'varref',
+                            'unsupported sensitivity event')
+                    clocks.append((event.get('edgeType'), event[0].get('name')))
+        dest, n = set(), 0
+        for a in e.iter():
+            if a.tag not in ('assign', 'assigndly', 'contassign'):
+                continue
+            require(len(a) == 2, 'invalid assignment arity')
+            dest |= destinations(a[1])
+            assignments[a.tag] += 1
+            n += 1
+        processes.append(dict(kind=e.tag, location=e.get('loc'), clock=clocks,
+                              targets=sorted(dest), reads=sorted(refs(e)),
+                              semantic_reads=sorted(semantic_reads(e)), assignment_count=n))
+    for event, e in ET.iterparse(path, events=('start', 'end')):
+        if event == 'start':
+            require(e.tag in SCHEMA, 'unhandled XML operation: ' + e.tag)
+            counts[e.tag] += 1
+            stack.append(e)
+            if e.tag == 'module':
+                modules.append(dict(e.attrib))
+            elif e.tag == 'package':
+                packages.add(e.get('name'))
+            elif e.tag == 'instance':
+                instances.append(dict(e.attrib))
+            continue
+        parent = stack[-2] if len(stack) > 1 else None
+        if e.tag == 'var' and parent is not None and parent.tag in ('module', 'package'):
+            name = e.get('name')
+            if parent.tag == 'package':
+                name = parent.get('name') + '::' + name
+            require(name and name not in variables, 'duplicate variable: ' + str(name))
+            variables[name] = dict(e.attrib, name=name)
+            if e.find('const') is not None or (e.find('initarray') is not None and not refs(e)):
+                constants.add(name)
+            parent.remove(e)
+            e.clear()
+        elif parent is not None and parent.tag == 'scope':
+            if e.tag == 'assignalias':
+                require(len(e) == 2 and all(c.tag == 'varref' for c in e),
+                        'partial or unknown alias')
+                aliases.append((e[0].get('name'), e[1].get('name')))
+            elif e.tag in ('always', 'initial', 'contassign'):
+                process(e)
+            else:
+                require(e.tag in ('varscope', 'scope'), 'unhandled scope statement: ' + e.tag)
+            parent.remove(e)
+            e.clear()
+        elif parent is not None and parent.tag == 'typetable':
+            key = e.get('id')
+            require(key and key not in types, 'duplicate type')
+            types[key] = ET.tostring(e, encoding='unicode')
+            parent.remove(e)
+            e.clear()
+        stack.pop()
+    require(len(modules) == 1 and modules[0].get('topModule') == '1',
+            'require one complete flattened hardware module')
+    require(all(i['defName'] in packages for i in instances),
+            'unresolved hardware instance remains')
+    require(all(assignments[tag] == counts[tag] for tag in ('assign', 'assigndly', 'contassign')),
+            'an assignment was omitted from procedure extraction')
+    require(len(aliases) == counts['assignalias'], 'an alias was omitted')
+    return dict(variables=variables, aliases=aliases, processes=processes, types=types,
+                constants=sorted(constants), assignment_counts=dict(assignments),
+                AST_counts=dict(counts), modules=modules, packages=sorted(packages), instances=instances)
+
+
+def analyze(raw, clocks, resets=()):
+    variables, processes = raw['variables'], raw['processes']
+    parent = {n: n for n in variables}
+    package_names = defaultdict(list)
+    for name in variables:
+        if '::' in name:
+            package_names[name.split('::', 1)[1]].append(name)
+    def find(n):
+        if n not in parent:
+            candidates = package_names[n]
+            require(len(candidates) == 1, 'undeclared/ambiguous variable: ' + n)
+            n = candidates[0]
+        while parent[n] != n:
+            parent[n] = parent[parent[n]]
+            n = parent[n]
+        return n
+    for a, b in raw['aliases']:
+        parent[find(b)] = find(a)
+    ports = [v for v in variables.values() if v.get('dir')]
+    inputs = [v['name'] for v in ports if v['dir'] == 'input']
+    outputs = [v['name'] for v in ports if v['dir'] == 'output']
+    allowed_names = set(clocks) | set(resets)
+    require(set(clocks) and allowed_names <= set(inputs), 'primary clock/reset must be input ports')
+    for n in allowed_names:
+        t = ET.fromstring(raw['types'][variables[n]['dtype_id']])
+        require(t.tag == 'basicdtype' and t.get('left', '0') == t.get('right', '0'),
+                'primary clock/reset is not one bit')
+    safe = {find(n) for n in allowed_names}
+    for n in inputs:
+        require(find(n) not in safe or n in allowed_names, 'primary clock aliases a data input')
+    roots = {find(n) for n in variables}
+    input_roots = {find(n) for n in inputs}
+    constant_roots = {find(n) for n in raw['constants']}
+    require(all('semantic_reads' in p for p in processes), 'require extraction with explicit read/address provenance')
+    rows = [dict(p, targets={find(n) for n in p['targets']}, reads={find(n) for n in p['reads']},
+                 semantic_reads={find(n) for n in p['semantic_reads']},
+                 event_roots={find(n) for _, n in p['clock']}) for p in processes]
+    event_roots = set().union(*(p['event_roots'] for p in rows))
+    history = []
+    allowed_mask = sum(1 << i for i, n in enumerate(inputs) if n in allowed_names)
+    def closure(safe):
+        graph, clock_graph, state, initial = defaultdict(set), defaultdict(set), set(), set()
+        for p in rows:
+            if p['clock'] and p['event_roots'] <= safe:
+                state |= p['targets']
+            else:
+                # Include all guards, both branch bodies, all dynamic addresses,
+                # loop controls and early-exit paths. No procedural ordering or
+                # killed assignment can remove an input from this abstraction.
+                for n in p['targets']:
+                    graph[n] |= p['reads']
+                    if p['kind'] != 'initial':
+                        clock_graph[n] |= p['semantic_reads']
+            if p['kind'] == 'initial':
+                initial |= p['targets']
+        unknown = sorted(roots - set(graph) - state - input_roots - constant_roots)
+        symbols = inputs + ['UNDRIVEN:' + n for n in unknown]
+        masks = defaultdict(int)
+        for i, n in enumerate(inputs):
+            masks[find(n)] |= 1 << i
+        for i, n in enumerate(unknown, len(inputs)):
+            masks[n] |= 1 << i
+        reverse = defaultdict(set)
+        for dest, reads in graph.items():
+            for src in reads:
+                reverse[src].add(dest)
+        queue, updates = deque(masks), 0
+        while queue:
+            src = queue.popleft()
+            for dest in reverse[src]:
+                value = masks[dest] | masks[src]
+                if value != masks[dest]:
+                    masks[dest] = value
+                    queue.append(dest)
+                    updates += 1
+        def acyclic_clock_cone(root):
+            # Procedure-wide data dependencies include write references on
+            # purpose. For this additional clock-cycle check, use explicit
+            # RHS/control/address reads, so a pure assignment is not mistaken
+            # for a feedback loop. Unknown or self-sustaining clock feedback
+            # must not justify cutting its own state.
+            active, done = set(), set()
+            stack = [(root, False)]
+            while stack:
+                node, leave = stack.pop()
+                if leave:
+                    active.remove(node)
+                    done.add(node)
+                    continue
+                if node in done:
+                    continue
+                if node in active:
+                    return False
+                if node not in clock_graph:
+                    if node not in input_roots | constant_roots | state | initial:
+                        return False
+                    done.add(node)
+                    continue
+                active.add(node)
+                stack.append((node, True))
+                stack.extend((child, False) for child in clock_graph[node])
+            return True
+        admissible = {n for n in event_roots - safe
+                      if masks[n] & ~allowed_mask == 0 and acyclic_clock_cone(n)}
+        return masks, symbols, unknown, state, graph, updates, admissible
+    while True:
+        masks, symbols, unknown, state, graph, updates, added = closure(safe)
+        history.append(dict(already_proven_clock_roots=sorted(safe), newly_proven_clock_roots=sorted(added),
+                            new_clock_dependencies={n: [symbols[i] for i in range(len(symbols))
+                                                       if masks[n] & (1 << i)] for n in sorted(added)},
+                            unresolved_clock_roots=sorted(event_roots - safe - added)))
+        if not added:
+            break
+        safe |= added
+    paths = {n: [symbols[i] for i in range(len(symbols)) if masks[find(n)] & (1 << i)] for n in outputs}
+    clock_paths = {n: [symbols[i] for i in range(len(symbols)) if masks[n] & (1 << i)] for n in sorted(event_roots)}
+    unknown_outputs = {n: v for n, v in paths.items() if any(x.startswith('UNDRIVEN:') for x in v)}
+    return dict(output_dependencies=paths, event_clock_dependencies=clock_paths,
+                clock_provenance_iterations=history, all_event_clocks_proven=event_roots <= safe,
+                outputs_with_undriven_roots=unknown_outputs, unknown_variable_roots=unknown,
+                clocked_variable_roots=len(state), combinational_variable_roots=len(graph),
+                closure_updates=updates, ports=ports)

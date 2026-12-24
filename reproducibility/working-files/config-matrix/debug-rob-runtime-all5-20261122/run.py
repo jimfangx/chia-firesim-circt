@@ -1,0 +1,19 @@
+from pathlib import Path
+import json,hashlib,subprocess,sys
+root=Path('/scratch/jfx/fsim-circt');out=Path(__file__).resolve().parent;D=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();load=lambda p:json.loads(Path(p).read_text());matrix=root/'.local/config-matrix/debug-rob-public-matrix-20261122'
+proofs=[matrix/'first5-verification.json',root/'.local/config-matrix/debug-rob-public-fidelity-20261122/verification.json',root/'.local/config-matrix/debug-rob-backend-layouts-20261122/verification.json',root/'.local/config-matrix/debug-rob-native-transport-20261122/verification.json',root/'.local/config-matrix/debug-rob-native-multilane-20261122/verification.json',root/'.local/config-matrix/debug-rob-native-startup-20261122/verification.json',root/'.local/config-matrix/debug-rob-runloop-20261122/verification.json'];assert all(load(p)['status'].startswith('passed') for p in proofs)
+files=[Path(__file__),root/'automation/config_matrix/debug_rob_runtime.py',root/'automation/config_matrix/debug_rob_backend.py',root/'automation/config_matrix/source_backend_sdk.py',*proofs]+[p for p in (root/'automation/config_matrix/reference/debug_rob').iterdir() if p.is_file()];pins={str(p):D(p) for p in files};record={'status':'running','input_sha256':pins,'cases':[],'scope':'Five original public source-backed DebugROB F2 cells: generate exact endpoint model, isolated wide-poke SDK, actual FireSim driver makefiles and F2 static AWS SDK, linked symbols inspected. Source/backend/native transport/run-loop proofs separately pinned. Binaries not executed; whole-core firmware and full crossbar remain incomplete.','full_matrix_complete':False}
+def save():
+ assert all(D(p)==h for p,h in pins.items());(out/'verification.json').write_text(json.dumps(record,indent=2)+'\n')
+rows=[(f,load(f)) for f in matrix.glob('rows/*/result.json') if load(f)['platform']=='f2' and load(f)['status']=='compiled'];assert len(rows)==5
+for f,row in sorted(rows,key=lambda fr:fr[1]['target']):
+ name=row['target'].rsplit('.',1)[-1];dest=out/name;entry={'target':row['target'],'native_receipt_sha256':D(f),'steps':[]};record['cases'].append(entry);save()
+ if name=='MINV128D64RocketCosimConfig':dest=root/'.local/config-matrix/debug-rob-public-runtime-20261122';assert load(dest/'independent-verification.json')['status']=='passed';entry['existing_link_verified']=True
+ else:
+  cmd=['python3',str(root/'automation/config_matrix/debug_rob_runtime.py'),'--elaboration',row['input_dir'],'--candidate',str(f.parent/'candidate'),'--output',str(dest),'--jobs','2','--build-f2-driver']
+  with (out/(name+'.log')).open('w') as log:r=subprocess.run(cmd,cwd=root,stdout=log,stderr=subprocess.STDOUT)
+  entry['steps'].append({'name':'build','command':cmd,'returncode':r.returncode});save();assert r.returncode==0,(out/(name+'.log')).read_text()[-3000:]
+ receipt=dest/'verification.json';d=load(receipt);assert d['status']=='passed' and d['f2_driver']['executed'] is False;assert all(D(p)==h for p,h in d['input_sha256'].items());assert all(D(p)==h for p,h in d['backend_products'].items());binary=Path(d['f2_driver']['path']);assert D(binary)==d['f2_driver']['sha256']
+ r=subprocess.run(['nm','-C',str(binary)],capture_output=True,text=True);assert r.returncode==0;symbols=r.stdout;(out/(name+'-symbols.txt')).write_text(symbols);expected=[' T fpga_pci_attach',' T fpga_mgmt_init','source_debug_rob::complete','source_debug_rob::prepare','firesim_top_t::simulation_run','__wrap_debug_rob_pop_trace'];assert all(n in symbols for n in expected)
+ entry.update(status='passed',runtime_receipt=str(receipt),runtime_receipt_sha256=D(receipt),f2_driver=d['f2_driver'],endpoints=len(d['metadata']['endpoints']),required_symbols=expected,symbols_sha256=D(out/(name+'-symbols.txt')));save();print('Actual F2 original-source DebugROB driver link verified',name,flush=True)
+record.update(status='passed',all_invocations_finished=True,verified_targets=5);save()

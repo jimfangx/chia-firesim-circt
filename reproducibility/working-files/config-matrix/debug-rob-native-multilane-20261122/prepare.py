@@ -1,0 +1,28 @@
+from pathlib import Path
+import json,subprocess
+root=Path('/scratch/jfx/fsim-circt');out=Path(__file__).resolve().parent;prior=root/'.local/config-matrix/debug-rob-native-transport-20261122';load=lambda p:json.loads(Path(p).read_text())
+source=next(Path(load(p)['input_dir']) for p in (root/'.local/config-matrix/debug-rob-public-matrix-20261122').glob('rows/*/result.json') if load(p)['target']=='chipyard.Shuttle3WideCosimConfig' and load(p)['platform']=='f2');eps=load(next(source.glob('*.debugrob.json')))['endpoints'];pop=[i for i,e in enumerate(eps) if e['kind']=='pop_trace'];gated=next(i for i,e in enumerate(eps) if e['kind']=='push_wb');assert len(eps)==12 and len(pop)==3
+s=(prior/'prepare.py').read_text();start=s.index('f=next(');end=s.index('proof=root/',start)
+s=s[:start]+"f=next(f for f in (root/'.local/config-matrix/debug-rob-public-matrix-20261122').glob('rows/*/result.json') if load(f)['target']=='chipyard.Shuttle3WideCosimConfig' and load(f)['platform']=='f2');row=load(f);source=Path(row['input_dir']);meta_file=next(source.glob('*.debugrob.json'));meta=load(meta_file);eps=meta['endpoints'];assert len(eps)==12\n"+s[end:]
+s=s.replace("proof=root/'.local/config-matrix/debug-rob-native-conditional-20261122/verification.json';assert load(proof)['status']=='passed_native_sdk_resources_nonadapter_fidelity'", "proof=root/'.local/config-matrix/debug-rob-public-fidelity-20261122/verification.json';assert load(proof)['status']=='passed'")
+s=s.replace("ports+=['output captured : UInt<774>','output aliasClock : Clock']", "ports += [f'output captured_{i} : UInt<774>' for i,e in enumerate(eps) if e['kind']=='pop_trace'] + ['output aliasClock : Clock']")
+s=s.replace("if i==0 else 'gate.O'", "if i==next(j for j,x in enumerate(eps) if x['kind']=='push_wb') else 'gate.O'")
+s=s.replace("ops.append('connect captured, '+packed)", "ops.append(f'connect captured_{i}, '+packed)")
+s=s.replace("key['peeks'].append({'name':'captured','fieldWidth':774,'tpe':{'typeString':'UInt','width':{'width':774}}})", "\nfor i,e in enumerate(eps):\n if e['kind']=='pop_trace':key['peeks'].append({'name':f'captured_{i}','fieldWidth':774,'tpe':{'typeString':'UInt','width':{'width':774}}})")
+start=s.index("(out/'shape.h').write_text(");end=s.index("record={",start)
+s=s[:start]+"(out/'shape.h').write_text('#pragma once\\n#include <vector>\\n'+f'constexpr unsigned endpointCount={len(eps)},pushMask={sum(1<<i for i,e in enumerate(eps) if e[\"kind\"]!=\"pop_trace\")},popMask={sum(1<<i for i,e in enumerate(eps) if e[\"kind\"]==\"pop_trace\")},gatedWB={next(i for i,e in enumerate(eps) if e[\"kind\"]==\"push_wb\")},stimulusWidth={total+2};\\n'+'static const std::vector<unsigned> requestWidths={'+','.join(map(str,widths))+'};\\nstatic const std::vector<unsigned> requestOffsets={'+','.join(map(str,offsets))+'};\\nstatic const std::vector<unsigned> popIndices={'+','.join(str(i) for i,e in enumerate(eps) if e['kind']=='pop_trace')+'};\\n')\n"+s[end:]
+s=s.replace('Rocket shim','Shuttle3Wide shim');(out/'prepare-fixture.py').write_text(s)
+subprocess.run(['python3',str(out/'prepare-fixture.py')],check=True,cwd=root)
+for n in ['build-native.py','waveforms.h']:(out/n).write_bytes((prior/n).read_bytes())
+# Generalize only wrapper channel enumeration; native model itself stays exact.
+s=(prior/'wrap.py').read_text();s=s.replace("text=(out/'widget.sv').read_text();", "meta=json.loads((out/'backend/generation.json').read_text())['metadata'];ep=meta['endpoints'];pop=[i for i,e in enumerate(ep) if e['kind']=='pop_trace'];total=sum(e['request_width']-1 for e in ep)+2\ntext=(out/'widget.sv').read_text();")
+s=s.replace("'input [2737:0] next_p_bits'", "f'input [{total-1}:0] next_p_bits'").replace("['reset','response_3']", "['reset']+[f'response_{i}' for i in pop]").replace("['request_'+str(i) for i in range(5)]+['captured']", "['request_'+str(i) for i in range(len(ep))]+[f'captured_{i}' for i in pop]")
+(out/'wrap.py').write_text(s)
+s=(prior/'oracle.cpp').read_text().replace('held[3][j]', 'held[i][j]').replace('for(unsigned j=0;j<25;++j)std::printf', 'for(unsigned i:popIndices)for(unsigned j=0;j<25;++j)std::printf');(out/'oracle.cpp').write_text(s)
+s=(root/'.local/config-matrix/debug-rob-native-startup-20261122/raw-start.cpp').read_text();s=s.replace('priorResponse=std::vector<uint32_t>(25,0)', 'priorResponse=std::vector<uint32_t>(25*popIndices.size(),0)').replace('address<124','address<24+100*popIndices.size()').replace('truncate&&index>=9','truncate&&index%25>=9').replace('if(dropPop)bad[3]=false;', 'if(dropPop)for(unsigned i:popIndices)bad[i]=false;').replace('std::vector<uint32_t> row(25)', 'std::vector<uint32_t> row(25*popIndices.size())')
+start=s.index('  mpz_t data;');end=s.index('if(actual!=expected[cycle])',start)
+s=s[:start]+'''  std::vector<uint32_t> actual;for(unsigned i:popIndices){mpz_t data;mpz_init(data);peek.peek("captured_"+std::to_string(i),data);std::vector<uint32_t> words(25,0);size_t count=0;mpz_export(words.data(),&count,-1,sizeof(uint32_t),0,0,data);mpz_clear(data);actual.insert(actual.end(),words.begin(),words.end());}'''+s[end:]
+s=s.replace('validChecks+=actual[0]&1;', 'for(unsigned lane=0;lane<popIndices.size();++lane)validChecks+=actual[lane*25]&1;').replace('if(mask&1)++wbTicks;', 'if(mask&(1u<<gatedWB))++wbTicks;').replace('zero?0:25000,', 'zero?0:unsigned(25000*popIndices.size()),')
+(out/'test.cpp').write_text(s)
+s=(prior/'run.py').read_text().replace("coverage['full_trace_word_checks']==25000", "coverage['full_trace_word_checks']==75000").replace('Exact emitted Rocket shim','Exact emitted Shuttle3Wide shim').replace('Not original Rocket/FPU', 'Not original Shuttle/FPU');(out/'run.py').write_text(s)
+print('Prepared twelve-endpoint three-pop-lane native transport proof',flush=True)

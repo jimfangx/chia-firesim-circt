@@ -1,0 +1,79 @@
+{
+  "exclude_observed_interface_group_members": [
+    "firechip.chip.FireSimGENV256D128ShuttleConfig",
+    "firechip.chip.FireSimGemminiRocketConfig",
+    "firechip.chip.FireSimLeanGemminiRocketConfig",
+    "firechip.chip.FireSimQuadRocketConfig",
+    "firechip.chip.FireSimRocketConfig"
+  ],
+  "exclude_short_names": [
+    "FireSimCIRCTFeatureStressCompileLoopbackConfig",
+    "FireSimCIRCTFeatureStressConfig",
+    "FireSimGENV256D128ShuttleConfig",
+    "FireSimGemminiRocketConfig",
+    "FireSimMegaBoomChiaBigCacheConfig",
+    "FireSimQuadRocketConfig",
+    "FireSimRocketConfig"
+  ],
+  "listed_designs": {
+    "FireSimCIRCTFeatureStressCompileLoopbackConfig": [
+      "validation-loopback-csv0",
+      "validation-loopback-printf0"
+    ],
+    "FireSimCIRCTFeatureStressConfig": [
+      "validation-feature-csv0",
+      "validation-feature-printf0"
+    ],
+    "FireSimGENV256D128ShuttleConfig": [
+      "Shuttle + Saturn"
+    ],
+    "FireSimGemminiRocketConfig": [
+      "resnet50-linux0"
+    ],
+    "FireSimMegaBoomChiaBigCacheConfig": [
+      "BOOM"
+    ],
+    "FireSimQuadRocketConfig": [
+      "QuadRocket"
+    ],
+    "FireSimRocketConfig": [
+      "Rocket"
+    ]
+  },
+  "manifest_checks": {
+    "backfill.jsonl": {
+      "matching_bare_base_config_rows": [],
+      "matching_named_rows": [],
+      "matching_other_interface_group_members": [],
+      "rows": 2485,
+      "selected_similar_names": {},
+      "sha256": "7ee4619612deba1dec23ef9c9c6c9bb275a8173bea6364d95772994c0272ecf2"
+    },
+    "cases.jsonl": {
+      "matching_bare_base_config_rows": [],
+      "matching_named_rows": [],
+      "matching_other_interface_group_members": [],
+      "rows": 1911,
+      "selected_similar_names": {
+        "chipyard.GENV256D128ShuttleCosimConfig": 8
+      },
+      "sha256": "78fe898b2e9128516ad26fa6a82b1f9ba25188e3c270114038819be3f25d4dd7"
+    }
+  },
+  "named_designs_absent_from_current_inventory": [
+    "FireSimCIRCTFeatureStressCompileLoopbackConfig",
+    "FireSimCIRCTFeatureStressConfig",
+    "FireSimMegaBoomChiaBigCacheConfig"
+  ],
+  "scope": "All platforms and FireSim option profiles in both queues.",
+  "source_compositions_checked_separately": {
+    "bare_base_config_names": [
+      "chipyard.GENV256D128ShuttleConfig",
+      "chipyard.GemminiRocketConfig",
+      "chipyard.QuadRocketConfig",
+      "chipyard.RocketConfig"
+    ],
+    "chipyard.GENV256D128ShuttleCosimConfig": "Distinct Saturn/Shuttle configuration with Cospike, trace IO and Shuttle DebugROB enabled."
+  },
+  "wip_exclusion": "The BOOM entry is excluded based on the table even though it is marked WIP."
+}

@@ -1,0 +1,1743 @@
+{
+  "clock": {
+    "classes": {
+      "WithChipLikeTestClock.class": "aeda48e3e97f57802074b5016f3b77c608a63b044634a73b1fa5f068b5b8c61c",
+      "WithTetheredTestClock$$anonfun$$lessinit$greater$1$$anonfun$apply$1.class": "2131f92257d33b4cab66c3b90699454ebc6d2ebd24afd66eb72aec26fd78d8be",
+      "WithTetheredTestClock$$anonfun$$lessinit$greater$1.class": "17b4c7b892a4b512da2b20877de25aefd1243bbd62fd2c282cc1f403138e9f2d",
+      "WithTetheredTestClock.class": "875cd9d5a0cb4d70afc8812ec045fc19fb309b3878b0d92e52a6c1f9ba3ac05e"
+    },
+    "command": [
+      "/scratch/jfx/fsim-circt/.conda-env/lib/jvm/bin/java",
+      "-Xmx2G",
+      "-cp",
+      "/home/ubuntu/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-compiler/2.13.10/scala-compiler-2.13.10.jar:/home/ubuntu/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.10/scala-library-2.13.10.jar:/home/ubuntu/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.13.10/scala-reflect-2.13.10.jar",
+      "scala.tools.nsc.Main",
+      "-classpath",
+      "/scratch/jfx/fsim-circt/.local/config-matrix/tacit-canonical-frontend-reproduction-20261123/frontend.jar",
+      "-d",
+      "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/classes",
+      "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/ClockProbe.scala"
+    ],
+    "source": "17d3312d36392218357230c6e8e985ceea54f694ae950234dc42cfc31301a75f"
+  },
+  "compiler_sha256": "568f5e768b3d21d7cc08cc598cc3fe20e8aac557d4f2affbcc2073c4b795048d",
+  "frontend_sha256": "99140b6f8082be67a3b056d85906d15b847de0c824b58c6cc32a79dae308c2ea",
+  "frontends": {
+    "chipyard.ChipLikeRocketConfig": {
+      "command": [
+        "/scratch/jfx/fsim-circt/.conda-env/lib/jvm/bin/java",
+        "-Xmx16G",
+        "-cp",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/classes:/scratch/jfx/fsim-circt/.local/config-matrix/tacit-canonical-frontend-reproduction-20261123/frontend.jar",
+        "chipyard.Generator",
+        "--target-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.ChipLikeRocketConfig",
+        "--name",
+        "FireSim",
+        "--top-module",
+        "firechip.chip.FireSim",
+        "--configs",
+        "configmatrix.WithChipLikeTestClock,firechip.chip.WithFireSimMultiChipAdapters,firechip.chip.WithDefaultFireSimBridges,firechip.chip.WithMinimalFireSimDesignTweaks,chipyard.config.WithTraceIO,chipyard.ChipLikeRocketConfig"
+      ],
+      "configs": [
+        "configmatrix.WithChipLikeTestClock",
+        "firechip.chip.WithFireSimMultiChipAdapters",
+        "firechip.chip.WithDefaultFireSimBridges",
+        "firechip.chip.WithMinimalFireSimDesignTweaks",
+        "chipyard.config.WithTraceIO",
+        "chipyard.ChipLikeRocketConfig"
+      ],
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.ChipLikeRocketConfig",
+      "previous_cause": "java.lang.IllegalArgumentException: requirement failed: Clock tileClockGroup_rockettile_0 has no requested frequency",
+      "target": "chipyard.ChipLikeRocketConfig"
+    },
+    "chipyard.TetheredChipLikeRocketConfig": {
+      "command": [
+        "/scratch/jfx/fsim-circt/.conda-env/lib/jvm/bin/java",
+        "-Xmx16G",
+        "-cp",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/classes:/scratch/jfx/fsim-circt/.local/config-matrix/tacit-canonical-frontend-reproduction-20261123/frontend.jar",
+        "chipyard.Generator",
+        "--target-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.TetheredChipLikeRocketConfig",
+        "--name",
+        "FireSim",
+        "--top-module",
+        "firechip.chip.FireSim",
+        "--configs",
+        "configmatrix.WithTetheredTestClock,firechip.chip.WithFireSimMultiChipAdapters,firechip.chip.WithDefaultFireSimBridges,firechip.chip.WithMinimalFireSimDesignTweaks,chipyard.config.WithTraceIO,chipyard.TetheredChipLikeRocketConfig"
+      ],
+      "configs": [
+        "configmatrix.WithTetheredTestClock",
+        "firechip.chip.WithFireSimMultiChipAdapters",
+        "firechip.chip.WithDefaultFireSimBridges",
+        "firechip.chip.WithMinimalFireSimDesignTweaks",
+        "chipyard.config.WithTraceIO",
+        "chipyard.TetheredChipLikeRocketConfig"
+      ],
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.TetheredChipLikeRocketConfig",
+      "previous_cause": "java.lang.IllegalArgumentException: requirement failed: Clock tileClockGroup_rockettile_0 has no requested frequency",
+      "target": "chipyard.TetheredChipLikeRocketConfig"
+    },
+    "chipyard.VerilatorCITetheredChipLikeRocketConfig": {
+      "command": [
+        "/scratch/jfx/fsim-circt/.conda-env/lib/jvm/bin/java",
+        "-Xmx16G",
+        "-cp",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/classes:/scratch/jfx/fsim-circt/.local/config-matrix/tacit-canonical-frontend-reproduction-20261123/frontend.jar",
+        "chipyard.Generator",
+        "--target-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.VerilatorCITetheredChipLikeRocketConfig",
+        "--name",
+        "FireSim",
+        "--top-module",
+        "firechip.chip.FireSim",
+        "--configs",
+        "configmatrix.WithTetheredTestClock,firechip.chip.WithFireSimMultiChipAdapters,firechip.chip.WithDefaultFireSimBridges,firechip.chip.WithMinimalFireSimDesignTweaks,chipyard.config.WithTraceIO,chipyard.VerilatorCITetheredChipLikeRocketConfig"
+      ],
+      "configs": [
+        "configmatrix.WithTetheredTestClock",
+        "firechip.chip.WithFireSimMultiChipAdapters",
+        "firechip.chip.WithDefaultFireSimBridges",
+        "firechip.chip.WithMinimalFireSimDesignTweaks",
+        "chipyard.config.WithTraceIO",
+        "chipyard.VerilatorCITetheredChipLikeRocketConfig"
+      ],
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.VerilatorCITetheredChipLikeRocketConfig",
+      "previous_cause": "java.lang.IllegalArgumentException: requirement failed: Clock tileClockGroup_rockettile_0 has no requested frequency",
+      "target": "chipyard.VerilatorCITetheredChipLikeRocketConfig"
+    },
+    "chipyard.VexiiRiscvConfig": {
+      "command": [
+        "/scratch/jfx/fsim-circt/.conda-env/lib/jvm/bin/java",
+        "-Xmx16G",
+        "-cp",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/tacit-canonical-frontend-reproduction-20261123/frontend.jar",
+        "chipyard.Generator",
+        "--target-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.VexiiRiscvConfig",
+        "--name",
+        "FireSim",
+        "--top-module",
+        "firechip.chip.FireSim",
+        "--configs",
+        "firechip.chip.WithFireSimMultiChipAdapters,firechip.chip.WithDefaultFireSimBridges,firechip.chip.WithMinimalFireSimDesignTweaks,chipyard.config.WithTraceIO,chipyard.VexiiRiscvConfig"
+      ],
+      "configs": [
+        "firechip.chip.WithFireSimMultiChipAdapters",
+        "firechip.chip.WithDefaultFireSimBridges",
+        "firechip.chip.WithMinimalFireSimDesignTweaks",
+        "chipyard.config.WithTraceIO",
+        "chipyard.VexiiRiscvConfig"
+      ],
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.VexiiRiscvConfig",
+      "previous_cause": "java.lang.RuntimeException: Nonzero exit value: 1",
+      "target": "chipyard.VexiiRiscvConfig"
+    }
+  },
+  "history": "94fda65c57585da604847c40726b18c2511f13565621402f1dd966c29b7ecd6d",
+  "inputs": {
+    "chipyard.LargeSPIFlashROMRocketConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.LargeSPIFlashROMRocketConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_42",
+        "SelectedFIFO_T_43",
+        "SelectedFIFO_T_44"
+      ],
+      "platform": "corigin",
+      "products": {
+        "FireSim.anno.json": "a1a3fffcde1d751494833582bfd39bebf36a61c6a8de0e2864cb30ef852d968d",
+        "FireSim.fir": "e7b64331c645783b9fb57821e5b496662304455a63314376e360a696907404ca"
+      },
+      "reachable_modules": 1392,
+      "receipt": "4c1bc52acea8d7392d91f6a8a65a265e16c90233bced6d5289126e92d01ce96f",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/spi-public-api-validation-20261122/inputs/f69b2b8c7a1a38886a99e0399a3c985c9f07de9300ddd0dec03524b655c2a98f",
+      "source_receipt": "45b3f428959359f6416bd67f25e5b44aea76eba6334a37d9d9cc0ce0b67b4121",
+      "target": "chipyard.LargeSPIFlashROMRocketConfig"
+    },
+    "chipyard.MultiSimLLCChipletRocketConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimLLCChipletRocketConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_266",
+        "SelectedFIFO_T_267",
+        "SelectedFIFO_T_268",
+        "SelectedFIFO_T_273",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_282",
+        "SelectedFIFO_T_283",
+        "SelectedFIFO_T_284"
+      ],
+      "platform": "vcu118",
+      "products": {
+        "FireSim.anno.json": "bb2e9fe45708aa71f800c3c5d8cd924fd9f8977a01eb000742980e64ef92c19b",
+        "FireSim.fir": "a2166b30ba49acb184712e4da73711b97775f208d1c9fb9af15ad457e44529d9"
+      },
+      "reachable_modules": 3069,
+      "receipt": "7e6883bfbc4c5ba73859ca7ba6e309a6a58d576619e6fe597b2f1f3853023521",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/6b9de9fcdb83efcb1252f26c57b7b914de9f5c740ddf880e3f15a06ec853b766",
+      "source_receipt": "91a4b3536f55dd2fbe622b597948fbbcaec21a5d57606ed6066e03158711cb20",
+      "target": "chipyard.MultiSimLLCChipletRocketConfig"
+    },
+    "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_778",
+        "SelectedFIFO_T_779",
+        "SelectedFIFO_T_780",
+        "SelectedFIFO_T_785",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_794",
+        "SelectedFIFO_T_795",
+        "SelectedFIFO_T_796"
+      ],
+      "platform": "u280",
+      "products": {
+        "FireSim.anno.json": "714fd61081c98796388afa3a4327faf07f0c8166db31120a16f48e9ce08ced65",
+        "FireSim.fir": "caf11f24dd4802f798e2b04ee582743ebb521ed2e9d14de9a30fbfa0eb7f09e3"
+      },
+      "reachable_modules": 6127,
+      "receipt": "123f214c13aed07f1181a362af460606911cfb110d6d65e682fc1a7539c3d05a",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/cf34fc47233bc651aedb50a58a8e09df7c4caef6b11b4f09660e96a9a4e723cf",
+      "source_receipt": "ca73a7e3de30eda964a57c2255ca243707ca87b00c650a226b3daeeaa8e70499",
+      "target": "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig"
+    },
+    "chipyard.MultiSimSymmetricChipletRocketConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimSymmetricChipletRocketConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_522",
+        "SelectedFIFO_T_523",
+        "SelectedFIFO_T_524",
+        "SelectedFIFO_T_529",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_538",
+        "SelectedFIFO_T_539",
+        "SelectedFIFO_T_540"
+      ],
+      "platform": "f2",
+      "products": {
+        "FireSim.anno.json": "c26d3c6a60e8b5d73b5d71b12e6671e930def376f6aa856286369094ab79b9bc",
+        "FireSim.fir": "98cec1d86370fa7de5ddaf2ea5e0cebbd022953b2e23f8ddeb8c093af48c7b69"
+      },
+      "reachable_modules": 4381,
+      "receipt": "5e9e2c2a5ed806316f10a0717d089b25a2d1cfa374479edc8427e39d8b15de41",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/2c9f50081be906abe148497307488024a1f93690f2dbd3e2bf614a103002e017",
+      "source_receipt": "91dfddee2f6aacbb7009a6f2c3db205137eb89df736a85440787e4ec0099e2fd",
+      "target": "chipyard.MultiSimSymmetricChipletRocketConfig"
+    },
+    "chipyard.Radiance4CFP16ClusterSynConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.Radiance4CFP16ClusterSynConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "platform": "corigin",
+      "products": {
+        "FireSim.anno.json": "8b3391443fd38fbec5d3cfdd81fbdf45a5dc3c76c2b9cf1dab7368946aeedd49",
+        "FireSim.fir": "2189305162b0c206199b6582862b7609996930fadd668eac1ba141c16fa0e8d8"
+      },
+      "reachable_modules": 14609,
+      "receipt": "b72912a2f17974d589fe315cee8d5d726e78111d2455fa089265f8c7b0af1ca8",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/bc51716a57dc85560a302fd2760c264842fda1d068efa8aa18824a3dd12cab20",
+      "source_receipt": "fa49c9828c2bb328a6e79072f8aa58b3058b97f3fb556e65ea0800d18aea345a",
+      "target": "chipyard.Radiance4CFP16ClusterSynConfig"
+    },
+    "chipyard.RadianceClusterSmem16KConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSmem16KConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "platform": "u280",
+      "products": {
+        "FireSim.anno.json": "0a92d3c845407d6907ddaab1d81312cea4980a694a8dbe40583aaaea4b9d45e3",
+        "FireSim.fir": "55e79df86143ca15dafa25ac6045a215c60595c1c0bee7697fc8db4ff13604fb"
+      },
+      "reachable_modules": 5018,
+      "receipt": "efd7d8f05217e74b426315471c48e5c5f9cd709a8518afb409b335c520a3744c",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0b26589eb56ff096ae79b11262053ddd1559ba2ccd30c1f80c8cbdfde6a2ffe5",
+      "source_receipt": "a0a9db0dfbbcf57621846ea3989b59088f8df7ea9873c476694aa8da7308f4e6",
+      "target": "chipyard.RadianceClusterSmem16KConfig"
+    },
+    "chipyard.RadianceClusterSynConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSynConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "platform": "u200",
+      "products": {
+        "FireSim.anno.json": "cecd4d0937a5e4dc5f79c30de8ed7d152cffa42b25a1f875b13ebd60ce232daf",
+        "FireSim.fir": "2d292359c9718306586cb469b56a2e1b51b1e1efc843d5ffe558e723d8a48875"
+      },
+      "reachable_modules": 5562,
+      "receipt": "f2f19a2cf154f1540b329da069a78bf04f06562d92e07d1433f24cb951d3f52c",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/94640a8fa79e86d3010639075307b56543333f578527fb3e05a745dbc70bff1d",
+      "source_receipt": "f0a7e14d90818d7de143d1c47ddbe164e657a7473b0a6b471bc62a9722f9db43",
+      "target": "chipyard.RadianceClusterSynConfig"
+    },
+    "chipyard.V4096Ara2LaneShuttleConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.V4096Ara2LaneShuttleConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_112",
+        "SelectedFIFO_T_113",
+        "SelectedFIFO_T_114"
+      ],
+      "platform": "u250",
+      "products": {
+        "FireSim.anno.json": "52f1331500cff75ca219c4332e501e5cc8bf041f4514fa3b01761e00d9c9b720",
+        "FireSim.fir": "4cfe2870d1a43e533eada50794cafd1b4306fb91b38edb6749810d511ca8ad03"
+      },
+      "reachable_modules": 1488,
+      "receipt": "ecf80971c0155a0f7de6797f464a2aa88a4312f5b0c083915203a457c8014d11",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/ara-original-resource-F2-baselines-20261123/inputs/4b5b7649c4c3f469a43950dd92d5f1c2f759b4b95f7328e93702cdc48dcf99c2",
+      "source_receipt": "e7eb20f22de995e6651a6a1b55c0e91fa4e914fe2da5bcab8a10dec13aeea816",
+      "target": "chipyard.V4096Ara2LaneShuttleConfig"
+    },
+    "chipyard.VirgoFlashConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoFlashConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "platform": "f2",
+      "products": {
+        "FireSim.anno.json": "cecd4d0937a5e4dc5f79c30de8ed7d152cffa42b25a1f875b13ebd60ce232daf",
+        "FireSim.fir": "a20611383b7a1976a42acf7e4cd5e363f9310e3e8e4d47c695cef1661012dd0c"
+      },
+      "reachable_modules": 5562,
+      "receipt": "612870d4cdd1a0a5d4752d29571ea1ff30da6794d9146c8876305121bf5c083d",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/77614f639e6a2a1ef14ce7a7c5c837cbf3d7bd8bba237000142cc31650be9c72",
+      "source_receipt": "b28521bf45120aa90121b50c957bbc498fc414374365f4d8c4d460edb2ad5f51",
+      "target": "chipyard.VirgoFlashConfig"
+    },
+    "chipyard.VirgoHopperConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoHopperConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "platform": "vcu118",
+      "products": {
+        "FireSim.anno.json": "8b3391443fd38fbec5d3cfdd81fbdf45a5dc3c76c2b9cf1dab7368946aeedd49",
+        "FireSim.fir": "33a4fc8a991340fd89b94025793a19c72d48fd756116758b2b42cf0f1fc05b16"
+      },
+      "reachable_modules": 14609,
+      "receipt": "a06f652d62bc954da1440856bb8aeae722037ea78bde5cbc1fadc279afab3c3a",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/a5c77f24692b7b4d312d8f94f75ce0881d359b65334117da8f7d64b7b1135c98",
+      "source_receipt": "054c0cc5fbda3e816aa8593c68b542997da0f40bb99391bcaa9bcd3566c203fa",
+      "target": "chipyard.VirgoHopperConfig"
+    },
+    "firechip.chip.FireSimLargeBoomSV39CospikeConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimLargeBoomSV39CospikeConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_29",
+        "SelectedFIFO_T_34",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_49",
+        "SelectedFIFO_T_50",
+        "SelectedFIFO_T_51"
+      ],
+      "platform": "u200",
+      "products": {
+        "FireSim.anno.json": "0f9ffd43f19a50014f27c6b5da63fb8eb8d11157e6afed32d8c4dd2936eaa39d",
+        "FireSim.fir": "3144210b230820870bac7c097349961a77b5f6b40d1c94724fadf681b4f00753"
+      },
+      "reachable_modules": 1567,
+      "receipt": "3047a43d70e119aa7f22939eed01606f5c315c2e863c6b36829799de90a1ec75",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/3e800cc3aed54cd22d2a08de7b17a308a2e47718b83f72132d988156ffa16829",
+      "source_receipt": "0a8beb6665701b826768e31fa649ea0cb6e9ab0867dbe06ed69bdb28cb62ba19",
+      "target": "firechip.chip.FireSimLargeBoomSV39CospikeConfig"
+    },
+    "firechip.chip.FireSimSmallSystemConfig": {
+      "directory": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimSmallSystemConfig",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_29",
+        "SelectedFIFO_T_34",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_43",
+        "SelectedFIFO_T_44",
+        "SelectedFIFO_T_45"
+      ],
+      "platform": "u250",
+      "products": {
+        "FireSim.anno.json": "fd3bbbdb585d9fbf34e8e37f472d7df699d80a65c71237a875fb90a242365cad",
+        "FireSim.fir": "f0e950a85113f5c7fd85d6631fb6e0d3d9038f3004e2bc09208e3f7a2e09c4c3"
+      },
+      "reachable_modules": 1389,
+      "receipt": "81d26e8397999e3f8f1fccfc19b3b94f06968c4d21d4a6a18d60c6e6cafa9e83",
+      "source": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/gap-tests-20261218/run/inputs/firechip.chip.FireSimSmallSystemConfig",
+      "source_receipt": "b721611c75dd59a5a322d7aa99a29fad5e4a7478dad435c058c3ff779a463de2",
+      "target": "firechip.chip.FireSimSmallSystemConfig"
+    }
+  },
+  "tests": [
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.ChipLikeRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.ChipLikeRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "WithSynthAsserts_WithMultiCycleRamModels_BaseF2Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-000/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "f2",
+        "settings": {
+          "asserts": "WithSynthAsserts",
+          "counter": "",
+          "ila": "",
+          "memory": "",
+          "nic_mode": "normal",
+          "prints": "",
+          "ram": "WithMultiCycleRamModels",
+          "threading": ""
+        },
+        "target": "chipyard.ChipLikeRocketConfig"
+      },
+      "index": 0,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.ChipLikeRocketConfig",
+      "kind": "frontend",
+      "labels": [],
+      "profile": "WithSynthAsserts_WithMultiCycleRamModels_BaseF2Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-000"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.TetheredChipLikeRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.TetheredChipLikeRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "WithSynthAsserts_WithMultiCycleRamModels_BaseF2Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-001/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "f2",
+        "settings": {
+          "asserts": "WithSynthAsserts",
+          "counter": "",
+          "ila": "",
+          "memory": "",
+          "nic_mode": "normal",
+          "prints": "",
+          "ram": "WithMultiCycleRamModels",
+          "threading": ""
+        },
+        "target": "chipyard.TetheredChipLikeRocketConfig"
+      },
+      "index": 1,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.TetheredChipLikeRocketConfig",
+      "kind": "frontend",
+      "labels": [],
+      "profile": "WithSynthAsserts_WithMultiCycleRamModels_BaseF2Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-001"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.VerilatorCITetheredChipLikeRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.VerilatorCITetheredChipLikeRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "WithSynthAsserts_WithMultiCycleRamModels_BaseF2Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-002/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "f2",
+        "settings": {
+          "asserts": "WithSynthAsserts",
+          "counter": "",
+          "ila": "",
+          "memory": "",
+          "nic_mode": "normal",
+          "prints": "",
+          "ram": "WithMultiCycleRamModels",
+          "threading": ""
+        },
+        "target": "chipyard.VerilatorCITetheredChipLikeRocketConfig"
+      },
+      "index": 2,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.VerilatorCITetheredChipLikeRocketConfig",
+      "kind": "frontend",
+      "labels": [],
+      "profile": "WithSynthAsserts_WithMultiCycleRamModels_BaseF2Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-002"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.VexiiRiscvConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.VexiiRiscvConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "WithSynthAsserts_WithMultiCycleRamModels_BaseF2Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-003/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "f2",
+        "settings": {
+          "asserts": "WithSynthAsserts",
+          "counter": "",
+          "ila": "",
+          "memory": "",
+          "nic_mode": "normal",
+          "prints": "",
+          "ram": "WithMultiCycleRamModels",
+          "threading": ""
+        },
+        "target": "chipyard.VexiiRiscvConfig"
+      },
+      "index": 3,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/inputs/chipyard.VexiiRiscvConfig",
+      "kind": "frontend",
+      "labels": [],
+      "profile": "WithSynthAsserts_WithMultiCycleRamModels_BaseF2Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-003"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimSmallSystemConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimSmallSystemConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU250Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-004/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u250",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "firechip.chip.FireSimSmallSystemConfig"
+      },
+      "index": 4,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimSmallSystemConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_29",
+        "SelectedFIFO_T_34",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_43",
+        "SelectedFIFO_T_44",
+        "SelectedFIFO_T_45"
+      ],
+      "profile": "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU250Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-004"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimSmallSystemConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimSmallSystemConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU250Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-005/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u250",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "firechip.chip.FireSimSmallSystemConfig"
+      },
+      "index": 5,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimSmallSystemConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_29",
+        "SelectedFIFO_T_34",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_43",
+        "SelectedFIFO_T_44",
+        "SelectedFIFO_T_45"
+      ],
+      "profile": "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU250Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-005"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.LargeSPIFlashROMRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.LargeSPIFlashROMRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "FRFCFS16GBQuadRank_WithAutoCounter_WithPrintfSynthesis_BaseCorigineMimicTurboGTConfig",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-006/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "corigin",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "FRFCFS16GBQuadRank",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.LargeSPIFlashROMRocketConfig"
+      },
+      "index": 6,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.LargeSPIFlashROMRocketConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_42",
+        "SelectedFIFO_T_43",
+        "SelectedFIFO_T_44"
+      ],
+      "profile": "FRFCFS16GBQuadRank_WithAutoCounter_WithPrintfSynthesis_BaseCorigineMimicTurboGTConfig",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-006"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.LargeSPIFlashROMRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.LargeSPIFlashROMRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "FRFCFS16GBQuadRank_WithAutoCounterPrintf_WithPrintfSynthesis_BaseCorigineMimicTurboGTConfig",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-007/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "corigin",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "FRFCFS16GBQuadRank",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.LargeSPIFlashROMRocketConfig"
+      },
+      "index": 7,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.LargeSPIFlashROMRocketConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_42",
+        "SelectedFIFO_T_43",
+        "SelectedFIFO_T_44"
+      ],
+      "profile": "FRFCFS16GBQuadRank_WithAutoCounterPrintf_WithPrintfSynthesis_BaseCorigineMimicTurboGTConfig",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-007"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.V4096Ara2LaneShuttleConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.V4096Ara2LaneShuttleConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "FRFCFS16GBQuadRank_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU250Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-008/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u250",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "FRFCFS16GBQuadRank",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.V4096Ara2LaneShuttleConfig"
+      },
+      "index": 8,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.V4096Ara2LaneShuttleConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_112",
+        "SelectedFIFO_T_113",
+        "SelectedFIFO_T_114"
+      ],
+      "profile": "FRFCFS16GBQuadRank_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU250Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-008"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.V4096Ara2LaneShuttleConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.V4096Ara2LaneShuttleConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "FRFCFS16GBQuadRank_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU250Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-009/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u250",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "FRFCFS16GBQuadRank",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.V4096Ara2LaneShuttleConfig"
+      },
+      "index": 9,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.V4096Ara2LaneShuttleConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_112",
+        "SelectedFIFO_T_113",
+        "SelectedFIFO_T_114"
+      ],
+      "profile": "FRFCFS16GBQuadRank_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU250Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-009"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoHopperConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoHopperConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "FCFS16GBQuadRank_WithAutoCounter_WithPrintfSynthesis_BaseXilinxVCU118Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-010/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "vcu118",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "FCFS16GBQuadRank",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.VirgoHopperConfig"
+      },
+      "index": 10,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoHopperConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "profile": "FCFS16GBQuadRank_WithAutoCounter_WithPrintfSynthesis_BaseXilinxVCU118Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-010"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoHopperConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoHopperConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "FCFS16GBQuadRank_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxVCU118Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-011/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "vcu118",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "FCFS16GBQuadRank",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.VirgoHopperConfig"
+      },
+      "index": 11,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoHopperConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "profile": "FCFS16GBQuadRank_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxVCU118Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-011"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoFlashConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoFlashConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "FCFS16GBQuadRank_WithAutoCounter_WithPrintfSynthesis_BaseF2Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-012/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "f2",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "FCFS16GBQuadRank",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.VirgoFlashConfig"
+      },
+      "index": 12,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoFlashConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "profile": "FCFS16GBQuadRank_WithAutoCounter_WithPrintfSynthesis_BaseF2Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-012"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoFlashConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoFlashConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "FCFS16GBQuadRank_WithAutoCounterPrintf_WithPrintfSynthesis_BaseF2Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-013/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "f2",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "FCFS16GBQuadRank",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.VirgoFlashConfig"
+      },
+      "index": 13,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.VirgoFlashConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "profile": "FCFS16GBQuadRank_WithAutoCounterPrintf_WithPrintfSynthesis_BaseF2Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-013"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSynConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSynConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU200Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-014/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u200",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.RadianceClusterSynConfig"
+      },
+      "index": 14,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSynConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "profile": "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU200Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-014"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSynConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSynConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU200Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-015/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u200",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.RadianceClusterSynConfig"
+      },
+      "index": 15,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSynConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "profile": "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU200Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-015"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSmem16KConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSmem16KConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU280Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-016/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u280",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.RadianceClusterSmem16KConfig"
+      },
+      "index": 16,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSmem16KConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "profile": "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU280Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-016"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSmem16KConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSmem16KConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU280Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-017/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u280",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.RadianceClusterSmem16KConfig"
+      },
+      "index": 17,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.RadianceClusterSmem16KConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "profile": "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU280Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-017"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.Radiance4CFP16ClusterSynConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.Radiance4CFP16ClusterSynConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseCorigineMimicTurboGTConfig",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-018/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "corigin",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.Radiance4CFP16ClusterSynConfig"
+      },
+      "index": 18,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.Radiance4CFP16ClusterSynConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "profile": "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseCorigineMimicTurboGTConfig",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-018"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.Radiance4CFP16ClusterSynConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.Radiance4CFP16ClusterSynConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseCorigineMimicTurboGTConfig",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-019/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "corigin",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.Radiance4CFP16ClusterSynConfig"
+      },
+      "index": 19,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.Radiance4CFP16ClusterSynConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_26",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_33",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_8263",
+        "SelectedFIFO_T_8264",
+        "SelectedFIFO_T_8265"
+      ],
+      "profile": "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseCorigineMimicTurboGTConfig",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-019"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimLargeBoomSV39CospikeConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimLargeBoomSV39CospikeConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU200Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-020/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u200",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "firechip.chip.FireSimLargeBoomSV39CospikeConfig"
+      },
+      "index": 20,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimLargeBoomSV39CospikeConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_29",
+        "SelectedFIFO_T_34",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_49",
+        "SelectedFIFO_T_50",
+        "SelectedFIFO_T_51"
+      ],
+      "profile": "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU200Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-020"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimLargeBoomSV39CospikeConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimLargeBoomSV39CospikeConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU200Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-021/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u200",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "firechip.chip.FireSimLargeBoomSV39CospikeConfig"
+      },
+      "index": 21,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/firechip.chip.FireSimLargeBoomSV39CospikeConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_27",
+        "SelectedFIFO_T_28",
+        "SelectedFIFO_T_29",
+        "SelectedFIFO_T_34",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_49",
+        "SelectedFIFO_T_50",
+        "SelectedFIFO_T_51"
+      ],
+      "profile": "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU200Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-021"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimLLCChipletRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimLLCChipletRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxVCU118Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-022/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "vcu118",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.MultiSimLLCChipletRocketConfig"
+      },
+      "index": 22,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimLLCChipletRocketConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_266",
+        "SelectedFIFO_T_267",
+        "SelectedFIFO_T_268",
+        "SelectedFIFO_T_273",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_282",
+        "SelectedFIFO_T_283",
+        "SelectedFIFO_T_284"
+      ],
+      "profile": "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxVCU118Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-022"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimLLCChipletRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimLLCChipletRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxVCU118Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-023/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "vcu118",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.MultiSimLLCChipletRocketConfig"
+      },
+      "index": 23,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimLLCChipletRocketConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_266",
+        "SelectedFIFO_T_267",
+        "SelectedFIFO_T_268",
+        "SelectedFIFO_T_273",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_282",
+        "SelectedFIFO_T_283",
+        "SelectedFIFO_T_284"
+      ],
+      "profile": "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxVCU118Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-023"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimSymmetricChipletRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimSymmetricChipletRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseF2Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-024/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "f2",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.MultiSimSymmetricChipletRocketConfig"
+      },
+      "index": 24,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimSymmetricChipletRocketConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_522",
+        "SelectedFIFO_T_523",
+        "SelectedFIFO_T_524",
+        "SelectedFIFO_T_529",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_538",
+        "SelectedFIFO_T_539",
+        "SelectedFIFO_T_540"
+      ],
+      "profile": "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseF2Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-024"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimSymmetricChipletRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimSymmetricChipletRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseF2Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-025/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "f2",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.MultiSimSymmetricChipletRocketConfig"
+      },
+      "index": 25,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimSymmetricChipletRocketConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_522",
+        "SelectedFIFO_T_523",
+        "SelectedFIFO_T_524",
+        "SelectedFIFO_T_529",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_538",
+        "SelectedFIFO_T_539",
+        "SelectedFIFO_T_540"
+      ],
+      "profile": "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseF2Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-025"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU280Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-026/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u280",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounter",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig"
+      },
+      "index": 26,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_778",
+        "SelectedFIFO_T_779",
+        "SelectedFIFO_T_780",
+        "SelectedFIFO_T_785",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_794",
+        "SelectedFIFO_T_795",
+        "SelectedFIFO_T_796"
+      ],
+      "profile": "LBP32R32W_WithAutoCounter_WithPrintfSynthesis_BaseXilinxAlveoU280Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-026"
+    },
+    {
+      "argv": [
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/goldengate-circt",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig/FireSim.fir",
+        "--annotation-file",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig/FireSim.anno.json",
+        "--compile-baseline",
+        "--platform-config",
+        "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU280Config",
+        "--output-dir",
+        "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-027/candidate",
+        "--nic-mode=normal",
+        "--output-filename-base",
+        "FireSim-generated"
+      ],
+      "case": {
+        "platform": "u280",
+        "settings": {
+          "asserts": "",
+          "counter": "WithAutoCounterPrintf",
+          "ila": "",
+          "memory": "LBP32R32W",
+          "nic_mode": "normal",
+          "prints": "WithPrintfSynthesis",
+          "ram": "",
+          "threading": ""
+        },
+        "target": "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig"
+      },
+      "index": 27,
+      "input_dir": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/inputs/chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig",
+      "kind": "counter",
+      "labels": [
+        "SelectedFIFO_T_4",
+        "SelectedFIFO_allIDs_FIFOed",
+        "SelectedFIFO_T_778",
+        "SelectedFIFO_T_779",
+        "SelectedFIFO_T_780",
+        "SelectedFIFO_T_785",
+        "SelectedFIFO_allIDs_FIFOed_1",
+        "SelectedFIFO_T_794",
+        "SelectedFIFO_T_795",
+        "SelectedFIFO_T_796"
+      ],
+      "profile": "LBP32R32W_WithAutoCounterPrintf_WithPrintfSynthesis_BaseXilinxAlveoU280Config",
+      "timeout": 7200,
+      "work": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/run/test-027"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 diff --git a/src/main/scala/cosim/TraceIO.scala b/src/main/scala/cosim/TraceIO.scala
-index 54c3eee..a40b8af 100644
+index 54c3eee..81260be 100644
 --- a/src/main/scala/cosim/TraceIO.scala
 +++ b/src/main/scala/cosim/TraceIO.scala
 @@ -2,6 +2,7 @@ package testchipip.cosim
@@ -20,7 +20,7 @@ index 54c3eee..a40b8af 100644
  import freechips.rocketchip.diplomacy.{BundleBridgeSource, BundleBroadcast, BundleBridgeNexusNode}
  
  //***************************************************************************
-@@ -107,15 +109,37 @@ trait CanHaveTraceIO { this: HasHierarchicalElementsRootContext with Instantiate
+@@ -107,15 +109,39 @@ trait CanHaveTraceIO { this: HasHierarchicalElementsRootContext with Instantiate
    implicit val p: Parameters
  
    val tileTraceNodes = traceNodes.values
@@ -48,7 +48,9 @@ index 54c3eee..a40b8af 100644
 +    val directClocks = tile_prci_domains.keys.zip(tileTraceClockNodes).toMap
 +    require(domains.keySet == traceNodes.keySet,
 +      "Trace ports must identify every tile's PRCI domain, including clustered tiles")
-+    (tio.traces zip (traceNodes.keys zip tileTraces)).foreach { case (port, (id, trace)) =>
++    // SortedMap.keys is a set. Zipping it directly can reorder hart/trace
++    // pairs before the outer zip assigns them to the numbered trace ports.
++    (tio.traces zip (traceNodes.keys.toSeq zip tileTraces)).foreach { case (port, (id, trace)) =>
 +      // Preserve the direct-child connection for flat systems. Clustered
 +      // domains need clock/reset taps through their enclosing module ports.
 +      if (directClocks.contains(id)) {

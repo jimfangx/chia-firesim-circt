@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Audit retained external RTL against a native candidate's actual resource list.
+
+This is a sidecar check. It does not change compiler products or turn a compiler
+return code into an RTL/SDK correctness claim. An instantiated source external
+module requires every source file bound to it, including helper files.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def audit(source, annotations, candidate):
+    source, annotations, candidate = map(lambda p: Path(p).resolve(),
+                                         [source, annotations, candidate])
+    rtl = candidate / 'FireSim-generated.sv'
+    listing = candidate / 'firrtl_black_box_resource_files.f'
+    pinned = {str(p): digest(p) for p in [source, annotations, rtl]}
+    modules, current = {}, None
+    for line in source.read_text().splitlines():
+        match = re.match(r'^  (module|extmodule)\s+(\S+)\s*:', line)
+        if match:
+            current = match[2] if match[1] == 'extmodule' else None
+            if current:
+                modules[current] = current
+        elif current and (match := re.match(r'^    defname = (\S+)', line)):
+            modules[current] = match[1]
+    text = re.sub(r'/\*.*?\*/|//[^\n]*', '', rtl.read_text(), flags=re.S)
+    active = {name for name, physical in modules.items()
+              if re.search(r'^\s*' + re.escape(physical) +
+                           r'\s+(?:#\s*\(|[A-Za-z_$][\w$]*\s*\()', text, re.M)}
+    bound, errors, inactive = {}, [], []
+    for row in json.loads(annotations.read_text()):
+        kind = row.get('class')
+        if kind not in ['firrtl.transforms.BlackBoxPathAnno',
+                        'firrtl.transforms.BlackBoxInlineAnno']:
+            continue
+        target = row['target']
+        name = target.split('|', 1)[1] if target.startswith('~') else target.split('.', 1)[1]
+        if name not in modules:
+            errors.append({'target': target, 'reason': 'source target is not an external module'})
+            continue
+        if name not in active:
+            inactive.append(target)
+            continue
+        if kind.endswith('BlackBoxPathAnno'):
+            path = Path(row['path'])
+            if not path.is_absolute():
+                path = source.parent / path
+            path = path.resolve()
+            payload = path.read_bytes()
+            filename = path.name
+            pinned[str(path)] = digest(path)
+        else:
+            filename, payload = row['name'], row['text'].encode()
+        if Path(filename).name != filename or filename in ['', '.', '..']:
+            errors.append({'target': target, 'reason': 'invalid resource basename'})
+            continue
+        value = hashlib.sha256(payload).hexdigest()
+        prior = bound.setdefault(filename, {'sha256': value, 'targets': []})
+        if prior['sha256'] != value:
+            errors.append({'file': filename, 'reason': 'conflicting source contents'})
+        prior['targets'].append(target)
+    emitted = {}
+    if listing.exists():
+        pinned[str(listing)] = digest(listing)
+        for line in listing.read_text().splitlines():
+            if not line.strip():
+                continue
+            path = Path(line.strip())
+            if not path.is_absolute():
+                path = candidate / path
+            path = path.resolve()
+            if not path.is_file():
+                errors.append({'file': str(path), 'reason': 'listed file missing'})
+                continue
+            pinned[str(path)] = digest(path)
+            emitted.setdefault(path.name, []).append(str(path))
+    elif bound:
+        errors.append({'reason': 'required resource list missing'})
+    for filename, expected in bound.items():
+        paths = emitted.get(filename, [])
+        if len(paths) != 1:
+            errors.append({'file': filename, 'reason': 'required source absent or duplicated in resource list',
+                           'paths': paths})
+        elif digest(paths[0]) != expected['sha256']:
+            errors.append({'file': filename, 'reason': 'source bytes changed'})
+    assert all(digest(p) == h for p, h in pinned.items()), 'Input changed during resource audit'
+    return {'status': 'passed' if not errors else 'resource_gap',
+            'active_source_external_modules': sorted(active), 'required_files': bound,
+            'inactive_source_annotation_targets': sorted(set(inactive)),
+            'emitted_files': emitted, 'errors': errors, 'input_sha256': pinned,
+            'verification_tool_sha256': digest(__file__),
+            'scope': 'Every source file bound to an original external definition instantiated in candidate RTL must occur once in its actual resource list with identical bytes. Inactive source annotations are explicitly reported. Does not prove external behavior, FAME clock semantics, SDK or FPGA correctness.',
+            'full_matrix_complete': False}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--source', type=Path, required=True)
+    parser.add_argument('--annotations', type=Path, required=True)
+    parser.add_argument('--candidate', type=Path, required=True)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args()
+    if args.output.exists():
+        raise ValueError('Choose a new audit output')
+    result = audit(args.source, args.annotations, args.candidate)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, indent=2) + '\n')
+    print(result['status'], 'required files', len(result['required_files']),
+          'errors', result['errors'])
+    return 0 if result['status'] == 'passed' else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

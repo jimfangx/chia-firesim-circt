@@ -1,0 +1,17 @@
+from pathlib import Path
+import json,hashlib,subprocess,re,collections,resource
+root=Path('/scratch/jfx/fsim-circt');out=Path(__file__).resolve().parent;D=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();load=lambda p:json.loads(Path(p).read_text());previous=out/'xml-original-flags-verification.json';j=load(previous);assert j['status']=='failed_original_Ara_full_Verilator_RTL_elaboration' and j['returncode']==1;assert all(D(p)==h for p,h in j['input_sha256'].items());source=out/'AraBlackbox.analysis-physical.sv';controls=out/'sva-controls/verification.json';assert load(controls)['status']=='passed_precise_SVA_only_unsupported_rule_and_unchanged_functional_AST_controls';lines=source.read_text().splitlines();allowed={}
+for error in j['error_lines']:
+ if error.startswith('%Error: Exiting'):continue
+ assert error.startswith('%Error-UNSUPPORTED:'),error;m=re.search(r':(\d+):\d+: Unsupported: (.*)',error);assert m;line=int(m[1]);body=lines[line-1].strip()
+ if 'default disable iff' in error:assert re.fullmatch(r'default disable iff \([!~]rst_ni\);',body),body
+ else:assert body=='assert property (@(posedge clk_i) rsp_i.gnt |-> ##[1:$] rsp_i.valid)',body
+ allowed[line]=dict(source_line=body,reason=m[2])
+assert len(allowed)==13;config=out/'original-source-SVA.vlt';config.write_text('`verilator_config\n'+''.join('lint_off -rule UNSUPPORTED -file '+json.dumps(str(source))+' -lines '+str(n)+'\n' for n in sorted(allowed)));cmd=j['command'][:];cmd.insert(1,str(config));cmd.insert(1,'--no-assert');cmd[cmd.index('--Mdir')+1]=str(out/'source-xml-physical-profile');cmd[cmd.index('--xml-output')+1]=str(out/'AraBlackbox.physical-source.xml');pins={str(p):D(p) for p in [Path(__file__),previous,controls,source,config]};pins.update(j['input_sha256']);record=dict(status='running',input_sha256=pins,command=cmd,original_parameters=j['actual_original_parameters'],analysis_only_unsupported_SVA_lines=allowed,scope='Exact original physical SYNTHESIS source with original COMMON_CELLS_ASSERTS_OFF flag and only two provably unreferenced pad definitions omitted for analysis. Original clock gates, physical RAM writes/reset code, ports and datapaths retained. Installed Verilator assertions disabled; only13specific source SVA syntax lines admit its known UNSUPPORTED diagnostic, with source shape and independent functional-AST/negative data-primitive controls. No blanket unsupported-language blackboxing, source statement rewrite, native compiler/dependency contract/runtime/FPGA pass inferred.',full_matrix_complete=False)
+def save():
+ assert all(D(p)==h for p,h in pins.items());(out/'physical-source-verification.json').write_text(json.dumps(record,indent=2)+'\n')
+save();resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+with (out/'physical-source-elaboration.log').open('w') as log:r=subprocess.run(cmd,cwd=root,stdout=log,stderr=subprocess.STDOUT)
+text=(out/'physical-source-elaboration.log').read_text();record.update(status='passed_original_Ara_physical_source_RTL_elaboration' if r.returncode==0 else 'failed_original_Ara_physical_source_RTL_elaboration',returncode=r.returncode,error_lines=[l for l in text.splitlines() if l.startswith('%Error')],warning_categories=dict(collections.Counter(re.findall(r'%Warning-([A-Z0-9_]+)',text))),log_sha256=D(out/'physical-source-elaboration.log'))
+if r.returncode==0:record['xml_sha256']=D(out/'AraBlackbox.physical-source.xml')
+save();print(record['status'],record['error_lines'],flush=True);raise SystemExit(r.returncode)

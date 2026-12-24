@@ -1,0 +1,107 @@
+{
+  "empty_files": [
+    "fpga-managed-shell/remaining-baseline-terminal.json",
+    "large64-3c7-Vitis13-continuation-20261123/verification.json",
+    "vitis-multi-fased-crossbar/current-baseline-terminal.json"
+  ],
+  "executed_records_by_format": {
+    ".csv": 16,
+    ".json": 4176,
+    ".jsonl": 4627
+  },
+  "executed_records_by_target": {
+    "chipyard.BoomV3TraceGenConfig": 308,
+    "chipyard.BroadcastCoherenceRocketConfig": 264,
+    "chipyard.ClusteredRocketConfig": 349,
+    "chipyard.DSPV512D128ShuttleConfig": 169,
+    "chipyard.DualRocketConfig": 175,
+    "chipyard.DualSmallBoomV4Config": 175,
+    "chipyard.FFTRocketConfig": 169,
+    "chipyard.FPGemminiRocketConfig": 169,
+    "chipyard.GENV1024D128ShuttleConfig": 169,
+    "chipyard.GemminiShuttleConfig": 175,
+    "chipyard.I2CRocketConfig": 169,
+    "chipyard.L1ScratchpadRocketConfig": 169,
+    "chipyard.LargeBoomAndRocketConfig": 175,
+    "chipyard.LeanGemminiPrintfRocketConfig": 243,
+    "chipyard.MINV256D64RocketConfig": 169,
+    "chipyard.MbusScratchpadOnlyRocketConfig": 357,
+    "chipyard.MemtraceCoreConfig": 175,
+    "chipyard.MultiTSI2RocketConfig": 236,
+    "chipyard.MultiUART2RocketConfig": 189,
+    "chipyard.NoCoresConfig": 175,
+    "chipyard.NonBlockingTraceGenL2Config": 210,
+    "chipyard.PrefetchingRocketConfig": 169,
+    "chipyard.QuadRocketSbusRingNoCConfig": 175,
+    "chipyard.REFV256D128M64RocketConfig": 169,
+    "chipyard.RadianceEmulatorConfig": 146,
+    "chipyard.RadianceFuzzerConfig": 146,
+    "chipyard.SbusBypassRocketConfig": 144,
+    "chipyard.SbusScratchpadRocketConfig": 144,
+    "chipyard.Sodor3StageSinglePortConfig": 142,
+    "chipyard.SodorUCodeConfig": 142,
+    "chipyard.StreamingFIRRocketConfig": 142,
+    "chipyard.TinyRocketConfig": 142,
+    "chipyard.TraceGenConfig": 666,
+    "chipyard.TripleChipletConfig": 142,
+    "constellation.test.AXI4TestConfig01": 40,
+    "constellation.test.AXI4TestConfig03": 40,
+    "constellation.test.EvalTestConfig03": 30,
+    "constellation.test.EvalTestConfig04": 30,
+    "constellation.test.TLTestConfigBiRingCL": 40,
+    "constellation.test.TLTestConfigBypassGD": 40,
+    "constellation.test.TLTestConfigCrossbarGD": 40,
+    "constellation.test.TLTestConfigMeshGD": 40,
+    "constellation.test.TestConfigBypassCL": 40,
+    "constellation.test.TestConfigUniRingGD": 40,
+    "firechip.chip.FireSimCIRCTInstrumentedRocketConfig": 472,
+    "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig": 174,
+    "firechip.chip.FireSimCVA6Config": 112,
+    "firechip.chip.FireSimDmiRocketConfig": 102,
+    "firechip.chip.FireSimLeanGemminiPrintfRocketConfig": 154,
+    "firechip.chip.FireSimRocketMMIOOnly4GiBDRAMConfig": 106,
+    "freechips.rocketchip.system.DefaultFP16Config": 30,
+    "freechips.rocketchip.system.DualChannelBenchmarkConfig": 30,
+    "freechips.rocketchip.system.HypervisorConfig": 30,
+    "freechips.rocketchip.system.MemPortOnlyConfig": 30,
+    "freechips.rocketchip.system.OctoChannelBenchmarkConfig": 79,
+    "freechips.rocketchip.unittest.ECCUnitTestConfig": 118,
+    "freechips.rocketchip.unittest.PLRUUnitTestConfig": 48,
+    "freechips.rocketchip.unittest.PowerQueueTestConfig": 48,
+    "freechips.rocketchip.unittest.ScatterGatherTestConfig": 48
+  },
+  "files_scanned": {
+    ".csv": 1,
+    ".json": 37080,
+    ".jsonl": 85
+  },
+  "input_aliases": [
+    [
+      "freechips.rocketchip.system.EightChannelConfig",
+      "freechips.rocketchip.system.OctoChannelBenchmarkConfig"
+    ],
+    [
+      "freechips.rocketchip.unittest.WithECCTests",
+      "freechips.rocketchip.unittest.ECCUnitTestConfig"
+    ],
+    [
+      "freechips.rocketchip.unittest.WithPLRUTests",
+      "freechips.rocketchip.unittest.PLRUUnitTestConfig"
+    ],
+    [
+      "freechips.rocketchip.unittest.WithPowerQueueTests",
+      "freechips.rocketchip.unittest.PowerQueueTestConfig"
+    ],
+    [
+      "freechips.rocketchip.unittest.WithScatterGatherTests",
+      "freechips.rocketchip.unittest.ScatterGatherTestConfig"
+    ]
+  ],
+  "key_counts": {
+    "executed_effective": 912,
+    "executed_raw": 996,
+    "planned_effective": 107
+  },
+  "parse_errors": [],
+  "unparsed_platform_profiles": {}
+}

@@ -1,0 +1,375 @@
+--- a/tools/goldengate.cpp
++++ b/tools/goldengate.cpp
+@@ -1163,7 +1163,7 @@
+     std::string error;
+     if (failed(goldengate::installExternalDependencyContracts(circuit, blackboxContracts, error)))
+       return fail("external module dependencies: " + error);
+-  } else if (compileBaseline) {
++  } else if (compileBaseline || rewriteModelGraph) {
+     std::string error;
+     if (failed(goldengate::installKnownExternalDependencyContracts(circuit, error)))
+       return fail("known external module dependencies: " + error);
+--- a/include/goldengate/KnownExternalModuleDependencies.h
++++ b/include/goldengate/KnownExternalModuleDependencies.h
+@@ -1,5 +1,5 @@
+ // See LICENSE for license details.
+-// Exact CVA6 and Rocket RoCC sources, ports and parameter types/values.
++// Exact CVA6, Rocket RoCC and vendor HLS sources, ports and parameters.
+ // These records assert combinational paths; they never replace the RTL.
+ #ifndef GOLDENGATE_KNOWNEXTERNALMODULEDEPENDENCIES_H
+ #define GOLDENGATE_KNOWNEXTERNALMODULEDEPENDENCIES_H
+@@ -3401,6 +3401,129 @@
+           ]
+         }
+       ]
++    },
++    {
++      "defname": "HLSGCDAccelBlackBox",
++      "source_sha256": "a4db59f7f48acbf31d2596a258362ffb30d0533b778143f0d07569049da03271",
++      "source_files": [
++        {
++          "name": "HLSGCDAccelBlackBox.v",
++          "sha256": "8fbe42c0b764578f6178501ce2c71a0e2acba3a37111d1983dfb6d4e83616fe4"
++        },
++        {
++          "name": "HLSGCDAccelBlackBox_flow_control_loop_pipe.v",
++          "sha256": "854578bc0447e820fc5b27fac194b253d13513bdb5156a0bac4f85199262dbf2"
++        }
++      ],
++      "ports": [
++        {
++          "name": "ap_clk",
++          "direction": "input",
++          "type": "Clock",
++          "width": 1
++        },
++        {
++          "name": "ap_rst",
++          "direction": "input",
++          "type": "UInt",
++          "width": 1
++        },
++        {
++          "name": "ap_start",
++          "direction": "input",
++          "type": "UInt",
++          "width": 1
++        },
++        {
++          "name": "ap_done",
++          "direction": "output",
++          "type": "UInt",
++          "width": 1
++        },
++        {
++          "name": "ap_idle",
++          "direction": "output",
++          "type": "UInt",
++          "width": 1
++        },
++        {
++          "name": "ap_ready",
++          "direction": "output",
++          "type": "UInt",
++          "width": 1
++        },
++        {
++          "name": "x",
++          "direction": "input",
++          "type": "UInt",
++          "width": 32
++        },
++        {
++          "name": "y",
++          "direction": "input",
++          "type": "UInt",
++          "width": 32
++        },
++        {
++          "name": "ap_return",
++          "direction": "output",
++          "type": "UInt",
++          "width": 32
++        }
++      ],
++      "parameters": [],
++      "outputs": [
++        {
++          "port": "ap_done",
++          "ranges": [
++            {
++              "lo": 0,
++              "width": 1,
++              "inputs": [
++                "ap_start",
++                "y"
++              ]
++            }
++          ]
++        },
++        {
++          "port": "ap_idle",
++          "ranges": [
++            {
++              "lo": 0,
++              "width": 1,
++              "inputs": [
++                "ap_start"
++              ]
++            }
++          ]
++        },
++        {
++          "port": "ap_ready",
++          "ranges": [
++            {
++              "lo": 0,
++              "width": 1,
++              "inputs": [
++                "ap_start",
++                "y"
++              ]
++            }
++          ]
++        },
++        {
++          "port": "ap_return",
++          "ranges": [
++            {
++              "lo": 0,
++              "width": 32,
++              "inputs": [
++                "x"
++              ]
++            }
++          ]
++        }
++      ]
+     }
+   ]
+ }
+--- a/test/Analysis/ExternalModuleDependenciesTest.cpp
++++ b/test/Analysis/ExternalModuleDependenciesTest.cpp
+@@ -159,6 +159,79 @@
+       ++inlineNegatives;
+     }
+   }
++  // A top file alone cannot identify logic implemented by helper files. The
++  // contract binds the exact complete file set; relocations and annotation
++  // order are immaterial, but a changed, missing or extra helper must reject
++  // atomically without publishing a partial contract.
++  auto helper = directory + "/Helper.sv";
++  std::string helperRTL = "module Helper(input a,output y);assign y=a;endmodule\n";
++  auto sha = [](StringRef text) {
++    llvm::SHA256 h; h.update(text); return llvm::toHex(h.final(),true);
++  };
++  auto fileSet = [&](bool onlyTop = false) {
++    llvm::json::Array files;
++    if (!onlyTop) files.push_back(llvm::json::Object{{"name","Helper.sv"},{"sha256",sha(helperRTL)}});
++    files.push_back(llvm::json::Object{{"name","Opaque.sv"},{"sha256",sha(rtl)}});
++    return files;
++  };
++  auto aggregate = [&](bool onlyTop = false) {
++    std::string text;
++    if (!onlyTop) { text += "Helper.sv"; text += '\0'; text += sha(helperRTL); text += '\n'; }
++    text += "Opaque.sv"; text += '\0'; text += sha(rtl); text += '\n';
++    return sha(text);
++  };
++  auto pathAnno = [&](StringRef path) {
++    return b.getDictionaryAttr({b.getNamedAttr("class",b.getStringAttr("firrtl.transforms.BlackBoxPathAnno")),
++      b.getNamedAttr("target",b.getStringAttr("Model.Opaque")),b.getNamedAttr("path",b.getStringAttr(path))});
++  };
++  auto textAnno = [&](StringRef name, StringRef text) {
++    return b.getDictionaryAttr({b.getNamedAttr("class",b.getStringAttr("firrtl.transforms.BlackBoxInlineAnno")),
++      b.getNamedAttr("target",b.getStringAttr("Model.Opaque")),b.getNamedAttr("name",b.getStringAttr(name)),
++      b.getNamedAttr("text",b.getStringAttr(text))});
++  };
++  unsigned fileSetPositives=0,fileSetNegatives=0;
++  for (unsigned kind=0;kind<23;++kind) {
++    write(source,rtl);write(helper,helperRTL);
++    auto fixture=parseSourceString<ModuleOp>(original,&context);
++    auto c=*fixture->getOps<CircuitOp>().begin();
++    auto value=base;auto &r=*(*value.getAsObject()->getArray("modules"))[0].getAsObject();
++    r["source_files"]=fileSet();r["source_sha256"]=aggregate();
++    SmallVector<Attribute> annotations{pathAnno(helper),pathAnno(source)};
++    if(kind==1)write(helper,helperRTL+"// changed helper\n");
++    if(kind==2)annotations.erase(annotations.begin());
++    if(kind==3){write(directory+"/Extra.sv",helperRTL);annotations.push_back(pathAnno(directory+"/Extra.sv"));}
++    if(kind==4){require(!llvm::sys::fs::create_directories(directory+"/other"),"extra directory");write(directory+"/other/Helper.sv",helperRTL);annotations.push_back(pathAnno(directory+"/other/Helper.sv"));}
++    if(kind==5){r["source_files"]=fileSet(true);r["source_sha256"]=aggregate(true);}
++    if(kind==6){auto &files=*r.getArray("source_files");auto duplicate=files[0];files.push_back(std::move(duplicate));}
++    if(kind==7)r["source_files"]=true;
++    if(kind==8)r["source_files"]=llvm::json::Array{};
++    if(kind==9)(*(*r.getArray("source_files"))[0].getAsObject())["sha256"]=std::string(64,'z');
++    if(kind==10)r["source_sha256"]=std::string(64,'0');
++    if(kind==11)annotations[0]=textAnno("Helper.sv",helperRTL);
++    if(kind==12)annotations.push_back(textAnno("Helper.sv",helperRTL));
++    if(kind==13)annotations={textAnno("Opaque.sv",rtl),textAnno("Helper.sv",helperRTL)};
++    if(kind==14)annotations[0]=pathAnno(directory+"/not-present/Helper.sv");
++    if(kind==15){r["source_files"]=fileSet(true);r["source_sha256"]=aggregate(true);annotations.erase(annotations.begin());}
++    if(kind==16)(*(*r.getArray("source_files"))[0].getAsObject())["name"]="../Helper.sv";
++    if(kind==17)(*(*r.getArray("source_files"))[0].getAsObject())["name"]="Helper\n.sv";
++    if(kind==18)(*r.getArray("source_files"))[0].getAsObject()->erase("sha256");
++    if(kind==19)r.erase("source_files");
++    if(kind==20)write(source,rtl+"// changed top\n");
++    if(kind==21){write(directory+"/Renamed.sv",helperRTL);annotations[0]=pathAnno(directory+"/Renamed.sv");}
++    if(kind==22){auto &files=*r.getArray("source_files");std::swap(files[0],files[1]);}
++    c->setAttr("rawAnnotations",b.getArrayAttr(annotations));writeJSON(contractPath,value);
++    auto before=dump(fixture.get());auto oldHandles=handles(fixture.get());std::string why;
++    auto result=goldengate::installExternalDependencyContracts(c,contractPath,why);
++    if(kind==0||kind==11||kind==13||kind==15||kind==22) {
++      require(succeeded(result),"valid complete source set rejected: "+why);
++      auto m=*c.getOps<FModuleOp>().begin();expect(m,"high",{"b"});expect(m,"whole",{"clock","rst","b"});expect(m,"direct",{"a"});
++      auto e=*c.getOps<FExtModuleOp>().begin();e->removeAttr(goldengate::externalDependencyAttribute);
++      require(before==dump(fixture.get())&&oldHandles==handles(fixture.get()),"source set installation changed hardware");++fileSetPositives;
++    } else {
++      require(failed(result)&&!why.empty()&&before==dump(fixture.get())&&oldHandles==handles(fixture.get()),"invalid source set accepted or changed IR: "+std::to_string(kind));++fileSetNegatives;
++    }
++  }
++  write(source,rtl);write(helper,helperRTL);
+   llvm::SmallString<256> inputs(llvm::sys::path::parent_path(__FILE__));
+   llvm::sys::path::append(inputs,"Inputs");
+   auto read=[&](StringRef name) {
+@@ -199,6 +272,7 @@
+   }
+   llvm::outs()<<"External dependencies: selected bits, identity wires, complete words, source/signature binding, "<<negatives<<" atomic negatives and repeat rejection; "
+     <<inlinePositives<<" inline positives, "<<inlineNegatives<<" inline atomic negatives, "
+-    <<knownPositives<<" original RoCC catalogue positive, "<<knownNegatives<<" conservative catalogue rejections passed\n";return 0;
++    <<knownPositives<<" original RoCC catalogue positive, "<<knownNegatives<<" conservative catalogue rejections; "
++    <<fileSetPositives<<" complete-source-set positives, "<<fileSetNegatives<<" atomic source-set rejections passed\n";return 0;
+  }catch(const std::exception &error){llvm::errs()<<error.what()<<'\n';return 1;}
+ }
+--- a/lib/Analysis/ExternalModuleDependencies.cpp
++++ b/lib/Analysis/ExternalModuleDependencies.cpp
+@@ -4,6 +4,7 @@
+ #include "llvm/ADT/StringExtras.h"
+ #include "llvm/Support/JSON.h"
+ #include "llvm/Support/MemoryBuffer.h"
++#include "llvm/Support/Path.h"
+ #include "llvm/Support/SHA256.h"
+ #include <map>
+ #include <set>
+@@ -12,6 +13,22 @@
+ 
+ namespace {
+ using namespace goldengate;
++// Paths may relocate when inputs are snapshotted. Bind a complete source set
++// by unique basename and exact bytes, in a canonical order independent of the
++// annotation order. NUL separates each name from its lowercase hexadecimal
++// digest; LF terminates each entry. Neither separator is allowed in a name.
++std::string sourceFileSetDigest(
++    const std::map<std::string, std::string> &files) {
++  llvm::SHA256 hash;
++  for (const auto &[name, digest] : files) {
++    hash.update(name);
++    hash.update(llvm::StringRef("\0", 1));
++    hash.update(digest);
++    hash.update("\n");
++  }
++  return llvm::toHex(hash.final(), true);
++}
++
+ LogicalResult install(CircuitOp circuit, llvm::StringRef contents,
+                       std::string &error, bool knownOnly) {
+   auto reject = [&](llvm::Twine why) { error = why.str(); return failure(); };
+@@ -41,6 +58,30 @@
+     auto *outputs = record ? record->getArray("outputs") : nullptr;
+     if (!name || name->empty() || !digest || !ports || !parameters || !outputs)
+       return reject("external dependency record omits its source/signature/paths");
++    std::map<std::string, std::string> expectedFiles;
++    bool hasFileSet = record->get("source_files") != nullptr;
++    if (hasFileSet) {
++      auto *files = record->getArray("source_files");
++      if (!files || files->empty())
++        return reject("external dependency source_files must be a nonempty array");
++      for (auto &entry : *files) {
++        auto *file = entry.getAsObject();
++        auto fileName = file ? file->getString("name") : std::nullopt;
++        auto fileDigest = file ? file->getString("sha256") : std::nullopt;
++        if (!fileName || fileName->empty() || *fileName == "." ||
++            *fileName == ".." || fileName->contains('/') ||
++            fileName->contains('\\') || fileName->contains('\0') ||
++            fileName->contains('\n') || fileName->contains('\r') ||
++            !fileDigest || fileDigest->size() != 64 ||
++            !llvm::all_of(*fileDigest, [](char c) {
++              return llvm::StringRef("0123456789abcdef").contains(c);
++            }) ||
++            !expectedFiles.emplace(fileName->str(), fileDigest->str()).second)
++          return reject("external dependency source_files has invalid or duplicate entries");
++      }
++      if (sourceFileSetDigest(expectedFiles) != *digest)
++        return reject("external dependency source_files aggregate SHA256 differs");
++    }
+     std::map<std::string, std::pair<std::string, std::string>> expectedParameters;
+     for (auto &entry : *parameters) {
+       auto *parameter = entry.getAsObject();
+@@ -141,22 +182,48 @@
+           }
+         }
+       }
+-      if (sources.size() + inlineSources.size() != 1) {
++      if (!hasFileSet && sources.size() + inlineSources.size() != 1) {
+         if (knownOnly) continue;
+         return reject("external dependency contract needs one retained source");
+       }
+-      llvm::SHA256 hash;
+-      if (!sources.empty()) {
+-        auto source = llvm::MemoryBuffer::getFile(*sources.begin());
+-        if (!source) {
++      std::string actualDigest;
++      if (hasFileSet) {
++        std::map<std::string, std::string> actualFiles;
++        bool invalidSource = false;
++        auto addSource = [&](llvm::StringRef path, llvm::StringRef contents) {
++          llvm::SHA256 hash;
++          hash.update(contents);
++          auto name = llvm::sys::path::filename(path).str();
++          if (!actualFiles.emplace(name, llvm::toHex(hash.final(), true)).second)
++            invalidSource = true;
++        };
++        for (const auto &path : sources) {
++          auto source = llvm::MemoryBuffer::getFile(path);
++          if (!source) { invalidSource = true; break; }
++          addSource(path, (*source)->getBuffer());
++        }
++        for (const auto &[name, text] : inlineSources)
++          addSource(name, text);
++        if (invalidSource || actualFiles != expectedFiles) {
+           if (knownOnly) continue;
+-          return reject("external dependency source file cannot be read");
+-        }
+-        hash.update((*source)->getBuffer());
++          return reject("external dependency complete source file set differs");
++        }
++        actualDigest = sourceFileSetDigest(actualFiles);
+       } else {
+-        hash.update(inlineSources.begin()->second);
+-      }
+-      if (llvm::toHex(hash.final(), true) != *digest) {
++        llvm::SHA256 hash;
++        if (!sources.empty()) {
++          auto source = llvm::MemoryBuffer::getFile(*sources.begin());
++          if (!source) {
++            if (knownOnly) continue;
++            return reject("external dependency source file cannot be read");
++          }
++          hash.update((*source)->getBuffer());
++        } else {
++          hash.update(inlineSources.begin()->second);
++        }
++        actualDigest = llvm::toHex(hash.final(), true);
++      }
++      if (actualDigest != *digest) {
+         if (knownOnly) continue;
+         return reject("external dependency contract source SHA256 differs");
+       }
+@@ -202,7 +269,8 @@
+     CircuitOp circuit, std::string &error) {
+   bool selected = llvm::any_of(circuit.getOps<FExtModuleOp>(), [](auto external) {
+     auto name = external.getDefname().value_or(external.getName());
+-    return name == "CVA6CoreBlackbox" || name == "RoccBlackBox";
++    return name == "CVA6CoreBlackbox" || name == "RoccBlackBox" ||
++           name == "HLSGCDAccelBlackBox";
+   });
+   if (!selected) return success();
+   return install(circuit, detail::externalModuleDependencyCatalog, error, true);

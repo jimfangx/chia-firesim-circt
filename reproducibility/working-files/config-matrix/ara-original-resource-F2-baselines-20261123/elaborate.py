@@ -1,0 +1,16 @@
+from pathlib import Path
+import sys,json,hashlib,os,fcntl
+root=Path('/scratch/jfx/fsim-circt');base=root/'.local/config-matrix';out=Path(__file__).resolve().parent;sys.path.insert(0,str(root/'automation/config_matrix'));import matrix,chipyard_matrix
+load=lambda p:json.loads(Path(p).read_text());D=matrix.digest;inventory=base/'ara-comments-preserved-20261123/inventory.json';manifest=load(inventory);assert D(manifest['frontend'])==manifest['frontend_sha256'];chipyard_matrix.verify_sources(manifest,matrix.sources);targets=[t for t in manifest['targets'] if t['name'] in ['chipyard.V4096Ara2LaneRocketConfig','chipyard.V4096Ara2LaneShuttleConfig','chipyard.V8192Ara4LaneRocketConfig','chipyard.V8192Ara4LaneShuttleConfig']];assert len(targets)==4;env=dict(os.environ);env['RISCV']=str(root/'.conda-env/riscv-tools');env['PATH']=str(root/'.conda-env/bin')+':'+env['RISCV']+'/bin:'+env.get('PATH','');pins={str(p):D(p) for p in [Path(__file__),inventory,Path(manifest['frontend']),root/'automation/config_matrix/matrix.py',root/'automation/config_matrix/chipyard_matrix.py']};record=dict(status='running',input_sha256=pins,cases=[],scope='Elaborate all four original Ara configs with original FireSim compositions and immutable resource-only child frontend; use original runner cache keys, supervisor, frontend lock, blackbox snapshot and adaptation checks. No native compiler/SDK/RTL consumer/platform/option pass inferred.',full_matrix_complete=False)
+def save():
+ assert all(D(p)==h for p,h in pins.items());matrix.write_json(out/'elaboration-verification.json',record)
+save()
+for target in targets:
+ key=matrix.input_identity(manifest,target);directory=out/'inputs'/key;receipt=directory/'result.json';assert not receipt.exists();command=[manifest['java'],'-Xmx8G','-cp',manifest['frontend'],'chipyard.Generator','--target-dir',str(directory),'--name','FireSim','--top-module','firechip.chip.FireSim','--configs',','.join(target['configs'])]
+ with (base/'frontend.lock').open('w') as lock:
+  fcntl.flock(lock,fcntl.LOCK_EX);result=matrix.execute(command,directory,604800,env);extra,resources=({},[])
+  if result['returncode']==0:
+   try:extra,resources=matrix.snapshot_blackboxes(directory)
+   except (OSError,ValueError,KeyError,RuntimeError) as e:result.update(returncode=1,resource_error=str(e))
+ products={p:D(directory/p) for p in ['FireSim.fir','FireSim.anno.json'] if (directory/p).is_file() and (directory/p).stat().st_size};good=result['returncode']==0 and len(products)==2;products.update(extra);result.update(target=target['name'],configs=target['configs'],products=products,input_schema=matrix.INPUT_SCHEMA,resources=resources,status='elaborated' if good else 'elaboration_failed');matrix.write_json(receipt,result);adaptation=matrix.adaptation_error(directory) if good else None;record['cases'].append(dict(target=target['name'],status=result['status'],receipt=str(receipt),receipt_sha256=D(receipt),adaptation_error=adaptation));save();print(target['name'],result['status'],adaptation,flush=True)
+record['status']='passed_all_four_original_Ara_closed_resource_FireSim_elaborations' if all(c['status']=='elaborated' and not c['adaptation_error'] for c in record['cases']) else 'failed_original_Ara_closed_resource_FireSim_elaboration';save();raise SystemExit(0 if record['status'].startswith('passed') else 1)

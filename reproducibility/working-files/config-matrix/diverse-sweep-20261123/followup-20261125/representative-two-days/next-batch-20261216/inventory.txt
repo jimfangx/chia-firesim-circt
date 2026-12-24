@@ -1,0 +1,148 @@
+chipyard.TripleChipletConfig 9 247 71 3 768 {'AutoCounterFirrtlAnnotation': 4190, 'FirrtlEnableModelMultiThreadingAnnotation': 3}
+chipyard.LeanGemminiPrintfRocketConfig 9 129 47 1 256 {'AutoCounterFirrtlAnnotation': 1771, 'SynthPrintfAnnotation': 11, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.SbusBypassRocketConfig 9 58 23 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.MegaBoomV4Config 9 2223 123 1 256 {'AutoCounterFirrtlAnnotation': 1521}
+chipyard.MultiTSI2RocketConfig 9 76 25 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.SimAXIRocketConfig 9 39 22 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+firechip.chip.FireSimDmiRocketConfig 6 51 22 1 16384 {'AutoCounterFirrtlAnnotation': 1400, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.Shuttle3WideConfig 9 72 28 1 256 {'AutoCounterFirrtlAnnotation': 852}
+chipyard.dmiMediumBoomV4CosimConfig 9 247 52 1 256 {'AutoCounterFirrtlAnnotation': 1178}
+chipyard.DualLargeBoomAndSingleRocketConfig 9 302 108 1 256 {'AutoCounterFirrtlAnnotation': 2966, 'FirrtlEnableModelMultiThreadingAnnotation': 3}
+chipyard.ReRoCCManyGemminiConfig 9 503 173 1 256 {'AutoCounterFirrtlAnnotation': 4591, 'FirrtlEnableModelMultiThreadingAnnotation': 4}
+chipyard.NonBlockingTraceGenConfig 9 35 8 1 256 {'AutoCounterFirrtlAnnotation': 41}
+chipyard.REFV256D256ShuttleConfig 9 183 63 1 256 {'AutoCounterFirrtlAnnotation': 1511}
+firechip.chip.FireSimRocketConfig 6 60 23 1 16384 {'AutoCounterFirrtlAnnotation': 1400, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.SimBlockDeviceMegaBoomV4Config 9 1760 123 1 256 {'AutoCounterFirrtlAnnotation': 1531}
+firechip.chip.FireSimGENV256D128ShuttleConfig 6 106 47 1 16384 {'AutoCounterFirrtlAnnotation': 1091}
+chipyard.SbusRingNoCConfig 9 363 144 1 256 {'AutoCounterFirrtlAnnotation': 8799, 'FirrtlEnableModelMultiThreadingAnnotation': 8}
+chipyard.dmiCheckpointingMediumBoomV4Config 9 245 51 1 256 {'AutoCounterFirrtlAnnotation': 870}
+chipyard.REFV512D256M128ShuttleConfig 9 143 58 1 256 {'AutoCounterFirrtlAnnotation': 1081}
+chipyard.LeanGemminiRocketConfig 9 125 47 1 256 {'AutoCounterFirrtlAnnotation': 1754, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.ShuttleConfig 9 52 25 1 256 {'AutoCounterFirrtlAnnotation': 852}
+chipyard.GENV256D128ShuttleConfig 9 73 46 1 256 {'AutoCounterFirrtlAnnotation': 1081}
+firechip.chip.FireSimLeanGemminiRocketMMIOOnlyConfig 6 110 47 1 16384 {'AutoCounterFirrtlAnnotation': 1764, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.LargeBoomV3Config 9 139 52 1 256 {'AutoCounterFirrtlAnnotation': 1381, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.MbusScratchpadOnlyRocketConfig 9 46 23 0 0 {'AutoCounterFirrtlAnnotation': 1402, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+firechip.chip.FireSimRocketMMIOOnly1GiBDRAMConfig 9 50 23 1 1024 {'AutoCounterFirrtlAnnotation': 1400, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.SmallBoomV3Config 9 67 30 1 256 {'AutoCounterFirrtlAnnotation': 1170, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+firechip.chip.FireSim16LargeBoomV3Config 6 7000 696 1 16384 {'AutoCounterFirrtlAnnotation': 11377, 'FirrtlEnableModelMultiThreadingAnnotation': 16}
+chipyard.QuadRocketSbusRingNoCConfig 9 290 85 1 256 {'AutoCounterFirrtlAnnotation': 5183, 'FirrtlEnableModelMultiThreadingAnnotation': 4}
+chipyard.MultiUART2RocketConfig 9 71 23 1 256 {'AutoCounterFirrtlAnnotation': 1448, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.QuadRocketConfig 9 225 63 1 256 {'AutoCounterFirrtlAnnotation': 4103, 'FirrtlEnableModelMultiThreadingAnnotation': 4}
+firechip.chip.FireSimLeanGemminiRocketConfig 6 110 47 1 16384 {'AutoCounterFirrtlAnnotation': 1764, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.Sodor3StageConfig 9 11 8 0 0 {'AutoCounterFirrtlAnnotation': 509}
+chipyard.DualLargeBoomAndDualRocketConfig 9 330 122 1 256 {'AutoCounterFirrtlAnnotation': 3870, 'FirrtlEnableModelMultiThreadingAnnotation': 4}
+chipyard.MINV256D64RocketConfig 9 64 32 1 256 {'AutoCounterFirrtlAnnotation': 1404, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+firechip.chip.FireSimCVA6Config 6 38 11 1 16384 {'AutoCounterFirrtlAnnotation': 350}
+firechip.chip.FireSimRocket1GiBDRAMConfig 9 54 23 1 1024 {'AutoCounterFirrtlAnnotation': 1400, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.REFV512D256RocketConfig 9 164 60 1 256 {'AutoCounterFirrtlAnnotation': 2049, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.LargeBoomAndRocketConfig 9 177 66 1 256 {'AutoCounterFirrtlAnnotation': 2286, 'FirrtlEnableModelMultiThreadingAnnotation': 2}
+firechip.chip.FireSimQuadRocketSbusRingNoCConfig 6 135 87 1 16384 {'AutoCounterFirrtlAnnotation': 5193, 'FirrtlEnableModelMultiThreadingAnnotation': 4}
+chipyard.SimBlockDeviceMegaBoomV3Config 9 253 70 1 256 {'AutoCounterFirrtlAnnotation': 1527, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+firechip.chip.FireSimLargeBoomAndRocketConfig 6 214 67 1 16384 {'AutoCounterFirrtlAnnotation': 2296, 'FirrtlEnableModelMultiThreadingAnnotation': 2}
+firechip.chip.FireSimRocketMMIOOnly4GiBDRAMConfig 8 43 23 1 4096 {'AutoCounterFirrtlAnnotation': 1400, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.dmiCheckpointingMediumBoomV3Config 9 98 37 1 256 {'AutoCounterFirrtlAnnotation': 870, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.FFTRocketConfig 9 38 24 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.MediumBoomV4Config 9 282 52 1 256 {'AutoCounterFirrtlAnnotation': 1178}
+chipyard.REFV256D64ShuttleConfig 9 117 39 1 256 {'AutoCounterFirrtlAnnotation': 866}
+firechip.chip.FireSimREFV256D128RocketConfig 6 97 44 1 16384 {'AutoCounterFirrtlAnnotation': 1629, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.BroadcastCoherenceRocketConfig 9 25 20 1 256 {'AutoCounterFirrtlAnnotation': 1020, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+firechip.chip.FireSimCIRCTInstrumentedRocketConfig 6 63 23 1 16384 {'AutoCounterFirrtlAnnotation': 1403, 'SynthPrintfAnnotation': 1, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.SimBlockDeviceRocketConfig 9 50 23 1 256 {'AutoCounterFirrtlAnnotation': 1400, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.EmptyChipTopConfig 9 0 0 0 0 {}
+chipyard.REFV512D128RocketConfig 9 102 43 1 256 {'AutoCounterFirrtlAnnotation': 1619, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.dmiCVA6Config 9 31 11 1 256 {'AutoCounterFirrtlAnnotation': 340}
+chipyard.Cloned64RocketConfig 9 1444 79 1 256 {'AutoCounterFirrtlAnnotation': 6116, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.GemminiRocketConfig 9 95 47 1 256 {'AutoCounterFirrtlAnnotation': 1754, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.NoCoresConfig 9 27 4 1 256 {'AutoCounterFirrtlAnnotation': 10}
+chipyard.BoomV3TraceGenConfig 9 35 18 1 256 {'AutoCounterFirrtlAnnotation': 368}
+chipyard.DualSmallBoomV4Config 9 152 66 1 256 {'AutoCounterFirrtlAnnotation': 1855}
+chipyard.MediumBoomV4CosimConfig 9 294 52 1 256 {'AutoCounterFirrtlAnnotation': 1178}
+firechip.chip.FireSimQuadRocketConfig 6 150 65 1 16384 {'AutoCounterFirrtlAnnotation': 4113, 'FirrtlEnableModelMultiThreadingAnnotation': 4}
+chipyard.REFV256D128M64RocketConfig 9 118 41 1 256 {'AutoCounterFirrtlAnnotation': 1404, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.ChipLikeClockingRocketConfig 9 28 22 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+firechip.chip.FireSimLeanGemminiPrintfRocketConfig 6 122 47 1 16384 {'AutoCounterFirrtlAnnotation': 1781, 'SynthPrintfAnnotation': 11, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.TinyRocketConfig 9 16 11 0 0 {'AutoCounterFirrtlAnnotation': 1004, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.GENV512D128ShuttleConfig 9 84 46 1 256 {'AutoCounterFirrtlAnnotation': 1081}
+chipyard.REFV512D512ShuttleConfig 9 301 98 1 256 {'AutoCounterFirrtlAnnotation': 1511}
+chipyard.LargeBoomV4Config 9 621 85 1 256 {'AutoCounterFirrtlAnnotation': 1385}
+firechip.chip.FireSimLargeBoomConfig 6 175 53 1 16384 {'AutoCounterFirrtlAnnotation': 1391, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.PrefetchingRocketConfig 9 93 21 1 256 {'AutoCounterFirrtlAnnotation': 1219, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.FPGemminiRocketConfig 9 83 44 1 256 {'AutoCounterFirrtlAnnotation': 1749, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.TraceGenConfig 9 18 10 1 256 {'AutoCounterFirrtlAnnotation': 111}
+chipyard.I2CRocketConfig 9 43 23 1 256 {'AutoCounterFirrtlAnnotation': 1428, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.RadianceFuzzerConfig 9 53 17 1 256 {'AutoCounterFirrtlAnnotation': 519}
+chipyard.REFV512D128ShuttleConfig 9 106 46 1 256 {'AutoCounterFirrtlAnnotation': 1081}
+chipyard.NoAXI4MemPortChipLikeRocketConfig 9 58 23 0 0 {'AutoCounterFirrtlAnnotation': 1396, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.REFV512D256ShuttleConfig 9 190 63 1 256 {'AutoCounterFirrtlAnnotation': 1511}
+chipyard.REFV256D128RocketConfig 9 125 43 1 256 {'AutoCounterFirrtlAnnotation': 1619, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.GemminiShuttleConfig 9 97 48 1 256 {'AutoCounterFirrtlAnnotation': 865}
+firechip.chip.FireSimRocketMMIOOnlyConfig 6 45 23 1 16384 {'AutoCounterFirrtlAnnotation': 1400, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.MediumBoomV3Config 9 127 38 1 256 {'AutoCounterFirrtlAnnotation': 1178, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.Sodor2StageConfig 9 13 8 0 0 {'AutoCounterFirrtlAnnotation': 509}
+firechip.chip.FireSimCIRCTThreadedQuadRocketConfig 6 141 65 1 16384 {'AutoCounterFirrtlAnnotation': 4116, 'SynthPrintfAnnotation': 1, 'FirrtlEnableModelMultiThreadingAnnotation': 4}
+chipyard.ComputeChiplet2Config 9 38 23 1 256 {'AutoCounterFirrtlAnnotation': 1395, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.GENV128D128ShuttleConfig 9 77 46 1 256 {'AutoCounterFirrtlAnnotation': 1081}
+chipyard.ComputeChiplet1Config 9 36 23 1 256 {'AutoCounterFirrtlAnnotation': 1395, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.SbusScratchpadRocketConfig 9 53 24 1 256 {'AutoCounterFirrtlAnnotation': 1402, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.REFV128D128RocketConfig 9 132 43 1 256 {'AutoCounterFirrtlAnnotation': 1619, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.DSPV512D128ShuttleConfig 9 76 46 1 256 {'AutoCounterFirrtlAnnotation': 1081}
+chipyard.UARTTSIRocketConfig 9 44 23 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.REFV256D128ShuttleConfig 9 158 46 1 256 {'AutoCounterFirrtlAnnotation': 1081}
+chipyard.RocketConfig 9 55 22 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.DualRocketConfig 9 52 36 1 256 {'AutoCounterFirrtlAnnotation': 2295, 'FirrtlEnableModelMultiThreadingAnnotation': 2}
+chipyard.Sodor1StageConfig 9 13 8 0 0 {'AutoCounterFirrtlAnnotation': 509}
+chipyard.NonBlockingTraceGenL2Config 9 43 10 1 256 {'AutoCounterFirrtlAnnotation': 412}
+chipyard.MINV128D64RocketConfig 9 64 32 1 256 {'AutoCounterFirrtlAnnotation': 1404, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.IOChipletConfig 9 45 24 1 256 {'AutoCounterFirrtlAnnotation': 1400, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.SharedNoCConfig 9 938 278 2 256 {'AutoCounterFirrtlAnnotation': 8799, 'FirrtlEnableModelMultiThreadingAnnotation': 8}
+chipyard.StreamingFIRRocketConfig 9 41 23 1 256 {'AutoCounterFirrtlAnnotation': 1395, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+firechip.chip.FireSimGemminiRocketConfig 6 117 48 1 16384 {'AutoCounterFirrtlAnnotation': 1764, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.GCDTLRocketConfig 9 41 23 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.TutorialMMIOConfig 9 43 22 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.SingleClockBroadcastRocketConfig 9 43 22 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.FastRTLSimRocketConfig 9 41 22 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.InitZeroRocketConfig 9 44 22 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.SodorUCodeConfig 9 13 8 0 0 {'AutoCounterFirrtlAnnotation': 509}
+chipyard.StreamingPassthroughRocketConfig 9 41 23 1 256 {'AutoCounterFirrtlAnnotation': 1395, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.SbusMeshNoCConfig 9 728 230 1 256 {'AutoCounterFirrtlAnnotation': 13275, 'FirrtlEnableModelMultiThreadingAnnotation': 12}
+chipyard.GENV1024D128ShuttleConfig 9 78 46 1 256 {'AutoCounterFirrtlAnnotation': 1081}
+chipyard.ClusteredRocketConfig 9 191 119 1 256 {'AutoCounterFirrtlAnnotation': 7729, 'FirrtlEnableModelMultiThreadingAnnotation': 8}
+chipyard.REFV256D64RocketConfig 9 102 35 1 256 {'AutoCounterFirrtlAnnotation': 1404, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.dmiRocketConfig 9 46 22 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.MediumBoomV3CosimConfig 9 111 38 1 256 {'AutoCounterFirrtlAnnotation': 1178, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.GB1MemoryRocketConfig 9 38 22 1 1024 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.MegaBoomV3Config 9 262 69 1 256 {'AutoCounterFirrtlAnnotation': 1517, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.dmiMediumBoomV3CosimConfig 9 99 38 1 256 {'AutoCounterFirrtlAnnotation': 1178, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.L1ScratchpadRocketConfig 9 44 23 1 256 {'AutoCounterFirrtlAnnotation': 1160, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.GENV512D256ShuttleConfig 9 115 63 1 256 {'AutoCounterFirrtlAnnotation': 1511}
+firechip.chip.FireSimRocket4GiBDRAMConfig 8 50 23 1 4096 {'AutoCounterFirrtlAnnotation': 1400, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.MemtraceCoreConfig 9 56 26 1 256 {'AutoCounterFirrtlAnnotation': 823}
+chipyard.RadianceEmulatorConfig 9 43 10 1 256 {'AutoCounterFirrtlAnnotation': 334}
+chipyard.DefaultClockingRocketConfig 9 34 22 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.Sodor3StageSinglePortConfig 9 12 8 0 0 {'AutoCounterFirrtlAnnotation': 509}
+chipyard.MMIORocketConfig 9 60 24 1 256 {'AutoCounterFirrtlAnnotation': 1395, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+chipyard.MINV64D64RocketConfig 9 65 32 1 256 {'AutoCounterFirrtlAnnotation': 1404, 'FirrtlEnableModelMultiThreadingAnnotation': 1}
+freechips.rocketchip.system.EightChannelConfig 9 835 48 9 768 {}
+freechips.rocketchip.system.DualChannelBenchmarkConfig 10 136 37 3 768 {}
+freechips.rocketchip.system.DefaultBConfig 10 124 35 2 768 {}
+freechips.rocketchip.system.DualCoreConfig 10 136 45 2 768 {}
+freechips.rocketchip.system.DefaultRV32BConfig 10 124 34 2 768 {}
+freechips.rocketchip.system.HypervisorConfig 10 126 35 2 768 {}
+freechips.rocketchip.system.MemPortOnlyConfig 10 54 29 1 256 {}
+freechips.rocketchip.system.OctoChannelBenchmarkConfig 9 648 48 9 768 {}
+freechips.rocketchip.system.DefaultFPGAConfig 10 83 28 2 768 {}
+freechips.rocketchip.system.DefaultFP16Config 10 121 35 2 768 {}
+freechips.rocketchip.system.SingleChannelBenchmarkConfig 10 93 35 2 768 {}
+freechips.rocketchip.system.RoccExampleConfig 10 101 36 2 768 {}
+freechips.rocketchip.unittest.ScatterGatherTestConfig 10 2 0 0 0 {}
+freechips.rocketchip.unittest.PowerQueueTestConfig 10 6 2 0 0 {}
+freechips.rocketchip.unittest.PLRUUnitTestConfig 10 3 0 0 0 {}
+freechips.rocketchip.unittest.WithPLRUTests 10 2 0 0 0 {}
+freechips.rocketchip.unittest.WithECCTests 10 2 0 0 0 {}
+freechips.rocketchip.unittest.ECCUnitTestConfig 10 2 0 0 0 {}
+freechips.rocketchip.unittest.WithPowerQueueTests 10 6 2 0 0 {}
+freechips.rocketchip.unittest.WithScatterGatherTests 10 3 0 0 0 {}
+freechips.rocketchip.unittest.TLSimpleUnitTestConfig 10 77 58 0 0 {}
+chipyard.LLCChipletConfig 9 38 9 1 4096 {'AutoCounterFirrtlAnnotation': 10}
+chipyard.UARTTSIRocketConfig 10 62 21 1 256 {'AutoCounterFirrtlAnnotation': 1390, 'FirrtlEnableModelMultiThreadingAnnotation': 1}

@@ -1,0 +1,10 @@
+{
+  "agfi": "agfi-014fecb160bbe9dc9",
+  "cycles": 4101749192,
+  "linux_boot_and_poweroff": true,
+  "uart": {
+    "bytes": 17171,
+    "path": "/scratch/jfx/fsim-circt/sims/firesim/deploy/results-workload/2026-12-23--13-34-36-chia-f2-saturn_shuttle-269b4c27874f-chia-f2-saturn_shuttle-269b4c27874f/chia-f2-saturn_shuttle-269b4c27874f0/uartlog",
+    "sha256": "4ceaddb64bf9a4e809acdcacaddd7d1ef030a40113b0f60cdd1580050ae0ecff"
+  }
+}

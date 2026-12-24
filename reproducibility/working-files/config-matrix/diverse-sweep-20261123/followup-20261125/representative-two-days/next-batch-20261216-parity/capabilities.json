@@ -1,0 +1,554 @@
+{
+  "chipyard.BoomV3TraceGenConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.BoomV4TraceGenConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.ComputeChiplet1Config": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.ComputeChiplet2Config": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.DualLargeBoomAndDualRocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.DualLargeBoomAndSingleRocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.GCDTLRocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.GENV128D128ShuttleConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.GENV512D128ShuttleConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.GENV512D256ShuttleConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.IOChipletConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.LLCChipletConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.LargeBoomV3Config": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.LeanGemminiPrintfRocketConfig": {
+    "counter": true,
+    "ila": false,
+    "memory": true,
+    "prints": true,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.MINV128D64RocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.MINV64D64RocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.MMIORocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.MediumBoomV4Config": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.MempressRocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.MultiSimSymmetricChipletRocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.MultiUART2RocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.NonBlockingTraceGenConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.NonBlockingTraceGenL2Config": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.NonBlockingTraceGenL2RingConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.QuadChannelRocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.REFV128D128RocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.REFV256D256ShuttleConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.REFV512D256M128ShuttleConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.REFV512D256RocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.REFV512D512ShuttleConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.Radiance8B8WFP16ClusterConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": true,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.RadianceClusterSmem16KConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": true,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.RadianceClusterSynConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": true,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.RadianceFP16ClusterSynConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": true,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.ReRoCCManyGemminiConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.SbusMeshNoCConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.SbusRingNoCConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.SharedNoCConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.Shuttle3WideConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.ShuttleConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.SimBlockDeviceMegaBoomV3Config": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.SmallBoomV3Config": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.SmallBoomV4Config": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.Sodor1StageConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": false,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.Sodor2StageConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": false,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.Sodor3StageConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": false,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.StreamingPassthroughRocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.TraceGenConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "chipyard.TripleChipletConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "chipyard.UARTTSIRocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "firechip.chip.FireSimCIRCTInstrumentedRocketConfig": {
+    "counter": true,
+    "ila": false,
+    "memory": true,
+    "prints": true,
+    "ram": true,
+    "threading": true
+  },
+  "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig": {
+    "counter": true,
+    "ila": false,
+    "memory": true,
+    "prints": true,
+    "ram": true,
+    "threading": true
+  },
+  "firechip.chip.FireSimLargeBoomSV39CospikeConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "firechip.chip.FireSimLeanGemminiPrintfRocketConfig": {
+    "counter": true,
+    "ila": false,
+    "memory": true,
+    "prints": true,
+    "ram": true,
+    "threading": true
+  },
+  "firechip.chip.FireSimQuadRocketSbusRingNoCConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "firechip.chip.FireSimREFV256D128RocketConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "firechip.chip.FireSimRocket1GiBDRAMConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "firechip.chip.FireSimRocket4GiBDRAMConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "firechip.chip.FireSimRocketMMIOOnly1GiBDRAMConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": true
+  },
+  "freechips.rocketchip.system.ClusterConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "freechips.rocketchip.system.DefaultBConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "freechips.rocketchip.system.DefaultFPGAConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "freechips.rocketchip.system.DefaultRV32BConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "freechips.rocketchip.system.DualCoreConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "freechips.rocketchip.system.OctoChannelBenchmarkConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "freechips.rocketchip.system.QuadChannelBenchmarkConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "freechips.rocketchip.system.RoccExampleConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  },
+  "freechips.rocketchip.system.SingleChannelBenchmarkConfig": {
+    "counter": false,
+    "ila": false,
+    "memory": true,
+    "prints": false,
+    "ram": true,
+    "threading": false
+  }
+}

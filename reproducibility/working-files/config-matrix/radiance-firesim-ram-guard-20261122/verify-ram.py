@@ -1,0 +1,13 @@
+from pathlib import Path
+import json,hashlib,subprocess
+root=Path('/scratch/jfx/fsim-circt');out=Path(__file__).resolve().parent;headers=root/'.local/config-matrix/radiance-named-tensor-native-20261122/published-resource-payload';D=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();pins={str(p):D(p) for p in [Path(__file__),out/'VX_dp_ram.original.sv',out/'VX_dp_ram.sv',out/'ram_probe.sv',out/'ram_probe.cpp',*list(headers.glob('*.vh')),*list(headers.glob('*.svh'))]};steps=[]
+for mode,source,defines in [('original-simulation',out/'VX_dp_ram.original.sv',['-DSIMULATION']),('fixed-FireSim-synthesis',out/'VX_dp_ram.sv',['-DSYNTHESIS','-DFIRESIM'])]:
+ obj=out/(mode+'-obj');cmd=[str(root/'.conda-env/bin/verilator'),'--cc','--exe','--build','-j','1','--top-module','RamProbe','-Wno-fatal','--Mdir',str(obj),'-I'+str(headers),*defines,str(out/'ram_probe.sv'),str(source),str(out/'ram_probe.cpp')]
+ with (out/(mode+'-build.log')).open('w') as log:r=subprocess.run(cmd,cwd=root,stdout=log,stderr=subprocess.STDOUT)
+ step={'mode':mode,'command':cmd,'returncode':r.returncode};steps.append(step)
+ if r.returncode:
+  print((out/(mode+'-build.log')).read_text()[-4000:],flush=True);break
+ trace=out/(mode+'.trace')
+ with trace.open('w') as stdout,(out/(mode+'-run.log')).open('w') as stderr:r=subprocess.run([str(obj/'VRamProbe')],cwd=root,stdout=stdout,stderr=stderr)
+ step.update(run_returncode=r.returncode,trace_sha256=D(trace));assert r.returncode==0
+passed=len(steps)==2 and all(r.get('run_returncode')==0 for r in steps) and steps[0]['trace_sha256']==steps[1]['trace_sha256'];assert all(D(p)==h for p,h in pins.items());record={'status':'passed_original_simulation_vs_fixed_FireSim_RAM_defined_behavior' if passed else 'failed_RAM_behavioral_comparison','input_sha256':pins,'steps':steps,'parameter_variants':16,'random_cycles':20000,'compared_words':320000,'scope':'Actual original VX_dp_ram SIMULATION implementation versus repaired source SYNTHESIS+FIRESIM implementation. DATAW32/SIZE64: masked/unmasked, LUTRAM/inferred, OUT_REG0/1, NO_RWCHECK0/1. Preload every word, then random writes/reads/stalls/masks. Synchronous comparisons include read/write collisions; asynchronous observations exclude current/previous write address because source NO_RWCHECK model intentionally permits undefined collision behavior. No source memory stub or hand-coded replacement. Whole Radiance native/SDK/consumer integration remains separate.','full_matrix_complete':False};(out/'RAM-verification.json').write_text(json.dumps(record,indent=2)+'\n');print(record['status'],flush=True);raise SystemExit(0 if passed else 1)

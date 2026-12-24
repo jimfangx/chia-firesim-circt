@@ -1,0 +1,53 @@
+{
+  "already_verified": 218,
+  "deferred_count": 34,
+  "elapsed_max_seconds": 1954.798,
+  "elapsed_median_seconds": 18.9,
+  "elapsed_p95_seconds": 41.369,
+  "estimate_method": "Measured per-design p95 of passing rows when available, else phase p95. Keep at least original elapsed time and add 25% for replays and 50% for new combinations. Estimates are serial and planning estimates for unsupported cases are especially uncertain.",
+  "failure_counts": {
+    "compiler_enum_component_dedup": 225,
+    "compiler_missing_CTC_bridge": 1,
+    "compiler_missing_multi_BlockDev": 1,
+    "compiler_radiance_memory_annotation": 2,
+    "configuration_requires_host_id_reuse": 1,
+    "frontend_chisel_elaboration": 3,
+    "frontend_missing_hls": 10,
+    "platform_memory_capacity": 14,
+    "runner_dropped_host_id_reuse": 4,
+    "source_DebugROB_DPI_requires_host_adapter": 1,
+    "source_vitis_stream_limitation": 6
+  },
+  "gating": "Run threaded dedup gate and independent controls before remaining threaded rows. Run compiler feature and activation cases after matching fixes. Verify no required native flag was omitted.",
+  "measured_count": 2059,
+  "measured_seconds": 54629.3,
+  "outstanding_cases": 75,
+  "phase_estimates": {
+    "activation_after_evidence_or_fix": {
+      "cases": 6,
+      "serial_seconds": 606
+    },
+    "explicit_native_parameters": {
+      "cases": 1,
+      "serial_seconds": 101
+    },
+    "independent_design_control": {
+      "cases": 8,
+      "serial_seconds": 232
+    },
+    "new_contract_platform_baseline": {
+      "cases": 40,
+      "serial_seconds": 5539
+    },
+    "remaining_threaded_rows_after_gate": {
+      "cases": 18,
+      "serial_seconds": 612
+    },
+    "threaded_dedup_gate": {
+      "cases": 2,
+      "serial_seconds": 68
+    }
+  },
+  "qualification_boundary": "CIRCT compile and applicable artifact audits, before Vivado",
+  "total_proposed": 293
+}

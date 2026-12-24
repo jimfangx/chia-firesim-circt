@@ -1,0 +1,8 @@
+from pathlib import Path
+import json,subprocess,hashlib
+root=Path('/scratch/jfx/fsim-circt');out=Path(__file__).resolve().parent;tests={'dead_same_module':'module Leaf(input a, output y);assign y=a;endmodule\nmodule Top(input a,output y);generate if(0) begin Leaf f(.bad(a),.y(y));end else begin Leaf f(.a(a),.y(y));end endgenerate endmodule\n','dead_unknown_module':'module Leaf(input a, output y);assign y=a;endmodule\nmodule Top(input a,output y);generate if(0) begin OtherLeaf f(.bad(a),.y(y));end else begin Leaf f(.a(a),.y(y));end endgenerate endmodule\n','live_bad_pin':'module Leaf(input a, output y);assign y=a;endmodule\nmodule Top(input a,output y);Leaf f(.bad(a),.y(y));endmodule\n'};D=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();steps=[]
+for name,body in tests.items():
+ source=out/(name+'.sv');source.write_text(body);cmd=[str(root/'.conda-env/bin/verilator'),'--lint-only','-Wno-fatal','--top-module','Top',str(source)]
+ with (out/(name+'.log')).open('w') as log:r=subprocess.run(cmd,cwd=root,stdout=log,stderr=subprocess.STDOUT)
+ steps.append({'name':name,'command':cmd,'returncode':r.returncode,'source_sha256':D(source),'log_sha256':D(out/(name+'.log')),'diagnostics':(out/(name+'.log')).read_text()[-1200:]})
+record={'status':'observed_installed_Verilator_inactive_generate_pin_behavior','steps':steps,'scope':'Minimal installed Verilator diagnostic controls only; no source or actual design adaptation. Distinguish early pin linking in an inactive generate branch from an active port mismatch. Do not count any actual Radiance RTL pass from this probe.','full_matrix_complete':False};(out/'verification.json').write_text(json.dumps(record,indent=2)+'\n');print([(s['name'],s['returncode']) for s in steps],flush=True)

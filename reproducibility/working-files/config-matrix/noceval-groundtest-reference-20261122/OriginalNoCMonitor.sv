@@ -1,0 +1,1 @@
+module OriginalNoCMonitor(input clock,reset,output original_success,output monitor_success);EvalHarness original(.clock(clock),.reset(reset),.io_success(original_success));reg delayed;always @(posedge clock)if(reset)delayed<=0;else delayed<=original_success;assign monitor_success=delayed;endmodule

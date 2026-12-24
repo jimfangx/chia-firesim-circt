@@ -1,0 +1,10 @@
+from pathlib import Path
+import json,hashlib,subprocess,shlex
+root=Path('/scratch/jfx/fsim-circt');out=Path(__file__).resolve().parent;payload=root/'.local/config-matrix/resource-publisher-integration-20261122/radiance-payload';D=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();receipt=payload/'FireSim-generated.resource-payload.json';r=json.loads(receipt.read_text());names=r['separate_c_cpp_units'];assert set(names)=={'mem.cpp','util.cpp','util_dpi.cpp'};assert all(D(payload/n)==h for n,h in r['outputs'].items());pins={str(p):D(p) for p in [Path(__file__),receipt,*[payload/n for n in r['outputs'] if n.endswith(('.cpp','.h','.vh','.svh'))]]};steps=[]
+for name in names:
+ obj=out/(name+'.o');dep=out/(name+'.d');cmd=['/usr/bin/c++','-std=c++17','-fPIC','-O1','-MMD','-MF',str(dep),'-I'+str(payload),'-I'+str(root/'.conda-env/share/verilator/include/vltstd'),'-c',str(payload/name),'-o',str(obj)]
+ with (out/(name+'.log')).open('w') as log:run=subprocess.run(cmd,cwd=root,stdout=log,stderr=subprocess.STDOUT)
+ steps.append({'name':name,'command':cmd,'returncode':run.returncode});assert run.returncode==0,(name,(out/(name+'.log')).read_text());words=shlex.split(dep.read_text().replace('\\\n',' '));assert words[0].endswith(':')
+ for value in words[1:]:pins[str(Path(value).resolve())]=D(value)
+ steps[-1]['object_sha256']=D(obj)
+assert all(D(p)==h for p,h in pins.items());j={'status':'passed_all_three_original_Radiance_CPP_resources_compile','input_sha256':pins,'steps':steps,'scope':'Actual unchanged original Radiance exported mem.cpp, util.cpp and util_dpi.cpp compile to separate objects using only audited published headers and actual Verilator svdpi.h. This checks source resource include closure and C++ consumption; not a full SV/SDK metasim link, runtime or new Chipyard matrix cell. Payload is old67ec input; future compiler/input products require matching source hashes.','full_matrix_complete':False};(out/'verification.json').write_text(json.dumps(j,indent=2)+'\n');print(j['status'],flush=True)

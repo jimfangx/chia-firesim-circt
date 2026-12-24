@@ -1,0 +1,682 @@
+{
+  "apparent_nic_pairs_in_no_nic_designs_excluded": true,
+  "case_count": 4513,
+  "compiler": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/bridge-verification/goldengate-circt-6355bf8ad13618cb7ded79f448d377846dbefd64f1d52964a9595941c2eedc35",
+  "compiler_sha256": "6355bf8ad13618cb7ded79f448d377846dbefd64f1d52964a9595941c2eedc35",
+  "duplicate_compile_recipes": 0,
+  "estimated_serial_seconds": 158386,
+  "four_way_coverage": [
+    {
+      "after": 3240,
+      "axes": [
+        "memory",
+        "counter",
+        "asserts",
+        "prints"
+      ],
+      "before": 3240,
+      "total": 3240
+    },
+    {
+      "after": 3240,
+      "axes": [
+        "memory",
+        "counter",
+        "asserts",
+        "ram"
+      ],
+      "before": 2928,
+      "total": 3240
+    },
+    {
+      "after": 3240,
+      "axes": [
+        "memory",
+        "counter",
+        "asserts",
+        "threading"
+      ],
+      "before": 3045,
+      "total": 3240
+    },
+    {
+      "after": 9428,
+      "axes": [
+        "memory",
+        "counter",
+        "asserts",
+        "ila"
+      ],
+      "before": 6792,
+      "total": 9720
+    },
+    {
+      "after": 3240,
+      "axes": [
+        "memory",
+        "counter",
+        "prints",
+        "ram"
+      ],
+      "before": 2967,
+      "total": 3240
+    },
+    {
+      "after": 3240,
+      "axes": [
+        "memory",
+        "counter",
+        "prints",
+        "threading"
+      ],
+      "before": 2996,
+      "total": 3240
+    },
+    {
+      "after": 9413,
+      "axes": [
+        "memory",
+        "counter",
+        "prints",
+        "ila"
+      ],
+      "before": 6891,
+      "total": 9720
+    },
+    {
+      "after": 3240,
+      "axes": [
+        "memory",
+        "counter",
+        "ram",
+        "threading"
+      ],
+      "before": 3240,
+      "total": 3240
+    },
+    {
+      "after": 9117,
+      "axes": [
+        "memory",
+        "counter",
+        "ram",
+        "ila"
+      ],
+      "before": 6141,
+      "total": 9720
+    },
+    {
+      "after": 9720,
+      "axes": [
+        "memory",
+        "counter",
+        "threading",
+        "ila"
+      ],
+      "before": 9386,
+      "total": 9720
+    },
+    {
+      "after": 2160,
+      "axes": [
+        "memory",
+        "asserts",
+        "prints",
+        "ram"
+      ],
+      "before": 1963,
+      "total": 2160
+    },
+    {
+      "after": 2160,
+      "axes": [
+        "memory",
+        "asserts",
+        "prints",
+        "threading"
+      ],
+      "before": 1962,
+      "total": 2160
+    },
+    {
+      "after": 6473,
+      "axes": [
+        "memory",
+        "asserts",
+        "prints",
+        "ila"
+      ],
+      "before": 4772,
+      "total": 6480
+    },
+    {
+      "after": 2160,
+      "axes": [
+        "memory",
+        "asserts",
+        "ram",
+        "threading"
+      ],
+      "before": 2042,
+      "total": 2160
+    },
+    {
+      "after": 6474,
+      "axes": [
+        "memory",
+        "asserts",
+        "ram",
+        "ila"
+      ],
+      "before": 5145,
+      "total": 6480
+    },
+    {
+      "after": 6470,
+      "axes": [
+        "memory",
+        "asserts",
+        "threading",
+        "ila"
+      ],
+      "before": 5273,
+      "total": 6480
+    },
+    {
+      "after": 2160,
+      "axes": [
+        "memory",
+        "prints",
+        "ram",
+        "threading"
+      ],
+      "before": 2078,
+      "total": 2160
+    },
+    {
+      "after": 6480,
+      "axes": [
+        "memory",
+        "prints",
+        "ram",
+        "ila"
+      ],
+      "before": 5211,
+      "total": 6480
+    },
+    {
+      "after": 6468,
+      "axes": [
+        "memory",
+        "prints",
+        "threading",
+        "ila"
+      ],
+      "before": 5242,
+      "total": 6480
+    },
+    {
+      "after": 6480,
+      "axes": [
+        "memory",
+        "ram",
+        "threading",
+        "ila"
+      ],
+      "before": 6480,
+      "total": 6480
+    },
+    {
+      "after": 432,
+      "axes": [
+        "counter",
+        "asserts",
+        "prints",
+        "ram"
+      ],
+      "before": 432,
+      "total": 432
+    },
+    {
+      "after": 432,
+      "axes": [
+        "counter",
+        "asserts",
+        "prints",
+        "threading"
+      ],
+      "before": 432,
+      "total": 432
+    },
+    {
+      "after": 1296,
+      "axes": [
+        "counter",
+        "asserts",
+        "prints",
+        "ila"
+      ],
+      "before": 1296,
+      "total": 1296
+    },
+    {
+      "after": 432,
+      "axes": [
+        "counter",
+        "asserts",
+        "ram",
+        "threading"
+      ],
+      "before": 432,
+      "total": 432
+    },
+    {
+      "after": 1296,
+      "axes": [
+        "counter",
+        "asserts",
+        "ram",
+        "ila"
+      ],
+      "before": 1269,
+      "total": 1296
+    },
+    {
+      "after": 1296,
+      "axes": [
+        "counter",
+        "asserts",
+        "threading",
+        "ila"
+      ],
+      "before": 1296,
+      "total": 1296
+    },
+    {
+      "after": 432,
+      "axes": [
+        "counter",
+        "prints",
+        "ram",
+        "threading"
+      ],
+      "before": 432,
+      "total": 432
+    },
+    {
+      "after": 1296,
+      "axes": [
+        "counter",
+        "prints",
+        "ram",
+        "ila"
+      ],
+      "before": 1296,
+      "total": 1296
+    },
+    {
+      "after": 1296,
+      "axes": [
+        "counter",
+        "prints",
+        "threading",
+        "ila"
+      ],
+      "before": 1272,
+      "total": 1296
+    },
+    {
+      "after": 1296,
+      "axes": [
+        "counter",
+        "ram",
+        "threading",
+        "ila"
+      ],
+      "before": 1277,
+      "total": 1296
+    },
+    {
+      "after": 288,
+      "axes": [
+        "asserts",
+        "prints",
+        "ram",
+        "threading"
+      ],
+      "before": 288,
+      "total": 288
+    },
+    {
+      "after": 864,
+      "axes": [
+        "asserts",
+        "prints",
+        "ram",
+        "ila"
+      ],
+      "before": 864,
+      "total": 864
+    },
+    {
+      "after": 864,
+      "axes": [
+        "asserts",
+        "prints",
+        "threading",
+        "ila"
+      ],
+      "before": 864,
+      "total": 864
+    },
+    {
+      "after": 864,
+      "axes": [
+        "asserts",
+        "ram",
+        "threading",
+        "ila"
+      ],
+      "before": 864,
+      "total": 864
+    },
+    {
+      "after": 864,
+      "axes": [
+        "prints",
+        "ram",
+        "threading",
+        "ila"
+      ],
+      "before": 864,
+      "total": 864
+    }
+  ],
+  "history_sources": {
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/already-tested-exclusions.json": "19d77b6856e36905b1e7fac755aad38c5740c1a081a9c123b39e49461c625dd6",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/cases.jsonl": "78fe898b2e9128516ad26fa6a82b1f9ba25188e3c270114038819be3f25d4dd7",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/failure-recovery-20261202/dmi-backend-contract/generation.json": "311b87230304a7a7edd20119deb32f2f6c1a7783b9b8fae1a9c90d9ac4417293",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261203/cases.jsonl": "4eeaf7f8287554a32484caf8ea588e45e0cf028804d3c13d71c5bac1bf3a4a28",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261203/run/ledger.jsonl": "0225e2c8b23d4a597d6f9084661d62a181f97d257eb19901cbd09150a3078dac",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261206/cases.jsonl": "b697c9dacd9590dbae085e4c8c8b0ff1e91e91471e20bdb74832bd064da53fb0",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261206/run/ledger.jsonl": "adba6a4599a4c8b247923ba8ea48fc632b93539ff67223eccfb831bb9dccf844",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261206/summary.json": "14442b319ddc60149bccb0f8d17c3c3379745db19287c1ea0542ea998e9926ce",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261206/vcu118-recovery/case-00073/audit.json": "5012aedbe749edae170eb0d60996aa88c15bbdb8d17e991bca914b8ed71184c5",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261206/vcu118-recovery/case-00074/audit.json": "42a9b019179b6c5d739838030d92b2ff71768966f7bb9ca661bbc814a0fc3dbf",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261206/vcu118-recovery/case-resolutions.json": "df5a37cda36909bd52d5890c0d1df94e6215f6c886c7f958d1091a5a84d1018b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/ledger.jsonl": "8b21ca8e42b443d48fdd27bb9e506b6b8d701a72575684c897f1f555910228cd",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1173/result.json": "201702082ace36f06e2d8734e814601b668a0c8887c7919082d90b18922e463c",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1600/result.json": "32528045ffcaa1f0b5072aa722492812f32a49fd2763d4b333462cbe546cf28b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1604/result.json": "7c3334f39fbb36a085cc466d7d002e3266d3fa09645a532962430581e967a58c",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1605/result.json": "0c026af00ba0fb089a243de4489235aa239333bc202921bdeb535179f9b8e513",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1607/result.json": "7feee5f669f1afa01bedc0f80f8b1a0d30f280c0ab94e111682c305a8d0d8d4f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1608/result.json": "aa1aa86cc146f15ea04e4fcac50dbb3bcfb1ea0f4738f5d1ba463812af0f710c",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1609/result.json": "feeae9cab781b280922fd75bc3843f8f73a9f50401e02962d7cfada1ea6e574e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1613/result.json": "22487e516e963ffff5082238b3c3728aeffbc7b94c6d0ae2072a0233fbd9e727",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1615/result.json": "74b5337db21dae68f35a6ce7e4ac09227308de3510b3039c9b6e2a87c923c807",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1616/result.json": "e16a62d3ccfefaa9890fe82094d6f5332d045d1cabb46b38363c56f93476e942",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1619/result.json": "6bdbb4ae86797bfa1f6b254817a400bf9ee0ace653310f7f57b38d3c46d4624b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1622/result.json": "7dcd9975c176282025d7a2d56cc383c8e26f61a6c66227afa98b741f82f337d5",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1623/result.json": "a7c845755dccc6fffe0b7776263ab101586c3945f06554b39e739700a6a08079",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1625/result.json": "8516982376809b40f17e7a8287e85aff863fe75f968e50abd6aa4ca491c5a186",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1626/result.json": "78eb4107445eab0784e31d4ddd8d59335af027c7032a5c6bce2084f4087e6e42",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1628/result.json": "dc47dc81e179b6baa5bf91c639c14dc608e822f56b34d32aa792e23a7045817a",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1629/result.json": "7628fa8a57c85eca02e98fd82c0bf8e4f1bee8d52c0a03495fe47386665e611b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1632/result.json": "d29dd4308c86929ed687f4bca7add2703c2ebf0db718c8d9e92f6c2cf051c61e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1633/result.json": "63aefafd60ddd0a4d57aebcade9ee02fed6187dc54c9e07047bc4f67f3dfd768",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1635/result.json": "681e45c7e5c6941fb100dd95177265cdc514452f068aba30863ecfd5363cf70a",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1638/result.json": "47d83555eb086ceb3ef823869824b71cf87117b302c0cd298b35ef47412f93bf",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1639/result.json": "302cec30df0d7c7bb2c598bf1a0e575a6effcb76740aba4db177da0536b66e66",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1641/result.json": "2d4296f3cbf2a9a4f089ee01e3262b1bc1c82c13f214a6356cde317833c9cc73",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1644/result.json": "db8acd3f728d6636aeab388a7a391655c735ce35312224598dd934cf3dff74d7",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1645/result.json": "cf77992ff45ad495fa9c82efbfc031615bd9c9bf16c13f426a32ee4e5bdc3042",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1647/result.json": "ad037cfa970a3c7dca1b3f35a9fe5eb5abcdf9f605f29df8eec7d83a29deb284",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1650/result.json": "11cd5a6cbb312feff3d5ec058faf6190a2899d763d76f39ac5c904f1edacb4ee",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1651/result.json": "5261fccd0a793e99731b88245c5ca6d9e5e4cb93a6c014990bcba197af100bf4",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1653/result.json": "fc5de0aef5394c48186137af30a9d5151aeb1589959895856c26cfe900badd98",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1657/result.json": "e5a384d098cc02a8bb7860aa165a0d27c3562d9a73713434abfee478bba9ec72",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1658/result.json": "ed0586e202fa448da7bcce76a83f871ad99cb2cd2f54827c876ac5045a1e5ee8",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1661/result.json": "20b62eb3944940dae2b00ee69148db33803585ba4904132e4f11b1c55166559f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1663/result.json": "26d82af98f942aab5d3a56cd1192ad8df9d5d662a1bc2871c59f2d1131284cce",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1667/result.json": "0afe766de97607d75d8c17f53b6ab46c24767ca474e719916aa3558f0694a422",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1669/result.json": "b4fe3a318b48dc54cda00aad143023297a9c01315364a5c0deeb3342d4fe261a",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1670/result.json": "93c23a841050b8db290b92970943c390818ac727d5d17691aff44076a48bd711",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1671/result.json": "e9c1670a90ee35c47eb371ab712639bb203fce534e4128002ffbb54e366d3735",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1674/result.json": "e7d5009b22442663746d9f73535c4cb77decc6399ee684c4de9da6c5645221ca",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1677/result.json": "2ee98d0c0324707d5aefda745ceffeb35d60d0cea95c70b97a03fb1187889b97",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1678/result.json": "817147f8f091f5b37155463eedd34c12bca9559760f1cc06ebaa581907309456",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1682/result.json": "92fa23938583545ce4dc9c0bce21aaa31519da98128e9ab6301062b7b00ddc33",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1684/result.json": "3789d4f645c039f5e0d86ddf0308da986423fd04867245b726d6e6f13dcac1a3",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1685/result.json": "4b4044e8bdbfa743e8a4ae3c65b8f01beb52d274250cc45253aaf2506c01b5a7",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1689/result.json": "82b75d941e6475e32e261e44dd2c86a4d1e4d24334041c415b426a2a18fe2bf0",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1690/result.json": "e142df2fa7c35f9bf39956ca643376962e2cfc52e75eea2ceb773c73b7c37445",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1692/result.json": "d50301614344103b9f37110f54d9cc1eeef05a385a4f3dcd50a98cb1f260e98a",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1693/result.json": "2851e59b2d4fa9a5fecdc0a83f4aaa4b06502b5d061707430319ee5b6881832f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1694/result.json": "3bc67a75a68bfb240227daa2203ce12e68a78bb9aaea9438e50e4e55253b55bc",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1698/result.json": "c24ee275776e00769747b9ddbb748e6eb7ecba8a9f9c7d20e2164837f5d5ea1d",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1700/result.json": "c042ceeb9bcd973417e8eb237549b07bdc4ffe6ea7a7e54fd3495f4f5117efec",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1701/result.json": "97c8ddef4beb6006bf01769980d02ef8d6cd26ac63ed108b5f25c95cae5ec99f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1704/result.json": "8f3ae1ff880edbaabf277db4d8f1cfaaa7901a59f4dea0f89f7536dd501e6c5f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1707/result.json": "b4edfcf7c1b2b51793ab7412dc92c4030a6d3079a907c524057dded02a1be04f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1708/result.json": "c900f03f265e9e010108807a1683f1eed838c8705ad8fd97a27054f0c3af58a6",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1710/result.json": "9667cf94de58a79364ccaacd217a57b3f82ad44a7bf7a627a47477af6763ecfd",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1711/result.json": "96eaf82f20e2770654cc9a279ba54e1dd73800c50b9507da6104cd37a56ed018",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1713/result.json": "592ba31d5b9b355ff82406638b6d42ff2a99d5ed4cd1e3582b474d616db24978",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1714/result.json": "0e3b0ae131a76c8cff672ce90e5ee808c2cfa51311f95eda06b15378fa3a0678",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1717/result.json": "7235a05fd1f6d1252340101cc1fad35336e7afb1131cd6f04976a78e940ff06f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1718/result.json": "9c097665ba20f1bf504b36dcd5fe676464b5c182a8661ad1e55280fc9d5df990",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1720/result.json": "5bd09920fa098adf0d5b0ce88e35abd0d4aa2835ff760d5100ccf064a5432c59",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1723/result.json": "4af2c697ea5fa111780b9e50d129d887039fcfa07a6ca3cf6dac9853cd9a305b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1724/result.json": "890c127463245970113bbfeb02eee2c213070a56d305d3615ecfdd32e554b6f9",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1726/result.json": "2c47f4cda1231c81102f1c63d74abfba53f5d2012416ce3d1341f4e6b0f50d37",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1728/result.json": "9775dab02fa7ff17aa929d184fb467c9033dc3348d93f70891c5cdbe7ba30b2e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1732/result.json": "8f52b94c7f42bc292aa3c6bb7229fe85c96d7e980566c91750f409125b2e7b45",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1733/result.json": "212afd75542476a3ae7d6546fb08e52ec1a9ac9ab0d67773fa39e3f15ac3be06",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1735/result.json": "301a53eadec00bdbc8a8359c096898cc747398221ba09614402a663ff590746b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1736/result.json": "baccffb4b79a0d7f2eced389cee8977acc51a9938228d0a642783d75f3f8e3b4",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1737/result.json": "79aa136afa4e2699b0d314dbe88b4a1051f88b96b0306a92054cf5d47869b34e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1741/result.json": "635e4379b86302fe5184ec5e13f8651477e0bfc6ad4b6ca85166f65957e62429",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1743/result.json": "33c36b3be4b353e652b14a6c85978c7dd05ae0cb49b73fc56789ff391d7e03c7",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1744/result.json": "0e10e4f3030873707f671ecfa34fef284ea0d4f4fb6f6a14cdeab57a9f9bb061",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1747/result.json": "32ed6b8e47882a44a28d9041d355e123c0635606d1bab7fde28aa6f407e78290",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1750/result.json": "8fc79f321a281d70d09550658107dfacfff823ce648ae58a8384fe465f5577db",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1751/result.json": "b21afb96229fcd01b7b4ab3ac9af08ae76a7bff9af92dd42bcee46ef21b8288a",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1753/result.json": "ed13ade260987cdd649538c2521ff6140ef158d9d7b3f5170d5a42acce188eb5",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1754/result.json": "8be4d5a869e1199fe9ba7137a36eda756cda1ab64aa364a6712b7799bf0a2a58",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1756/result.json": "752de9280ee0c36cdb7e07d2609f45cd568c5092814ec2cadbe0b74aeec73d32",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1757/result.json": "2f80ffa937e163e1eb219a50a8aa3244324eaf2e45e1472c245096b6a4eb8f3c",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1760/result.json": "fae3bedb4afa7b14b746411d1c42bc2e8c745aea7648ce8f93c65174f1dc1915",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1761/result.json": "4e31d71d28d6ab91ff5bd5e7c964931a0aa06d75c2b9d650c152510bf16a9bcb",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1763/result.json": "8f4ff066473bbf513877cb2b67ded4000bb736511fb78d2ff042549b57d963ea",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1766/result.json": "830eb9f5c3f5742478408cfca3f0eb0aefa51c3587612cccc234a5eaf8203dbb",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1767/result.json": "271f15078984fda80b6a73384114a633e3e952ad0cdaeb028489cc1c73f436e2",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1769/result.json": "aa6c0240dade67d82c8b69459d8d69852d9c8fceab0c6832e68c4362462daac1",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1771/result.json": "af61eb2f42440f2e4c90609de9ae4ce7a1b66348fdb32fe4de0607a0e4792d8d",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1775/result.json": "188c3d2ce848bb8f7de2ad19edd2b61c9773864779ed3ee57c6ba96a0ae774ca",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1776/result.json": "3068bc024b8a0322c909303b2895c94e74ea2f425af7def9f7235381b47f9e24",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1778/result.json": "355f3f3409a22f3c158523772938324874fe3c23a1ea5ea071f2798f4dcd244c",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1779/result.json": "7bf9cf857984e46e00f7a003b84df0d0fd8e7da5e24687ae9a190a1a3db85700",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1780/result.json": "6a3f8c3e18d631b798028f15f77dc536e70c4980895e0bd934343beabc3432ab",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1784/result.json": "a57614e579f4fe424ae8764b69fc5ec6d429981f11373799fb92b6514eceda26",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1786/result.json": "f8e9e37bc33a72a1321f675d483ba3054f7eb88da45d16bf59397a098435f6e9",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1787/result.json": "eebb891332dd2e534ace02829d02eb7bc1dc05c28e1843766870038f2c22989f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1790/result.json": "0c68e5ae5c5be5c5356bb16bfaa10f35d719846f88bc45de1839f0f23572b395",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1793/result.json": "712b4217237318f5ccaae07e4991deba8ea98752185689832a1b6e87dc08f1a3",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1794/result.json": "666b9fdb380840ba4d99b22a8ebe9446100bee34b451d17d2d7480646b47d1bf",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1796/result.json": "22ff0d6f33ca255bb2d8aad82856c96acf587d77258856dba21c817b7f1eb90e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1797/result.json": "162effbf881d28795f73cdb5d2b969f516381573bfefa6738a876d0f6ff16089",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1799/result.json": "79180a13d2a3e4fc8ee0cff85a6e3b43da04d79b7da346b44315961a06065f05",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1800/result.json": "6e084f35762f10f1effa491011d960ccc3b85e0ba625b7516bda5e7c55eb0764",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1803/result.json": "63cd7b6e132b456f3a3af4478c9d342d4fe1feb86f34004ab23e597114b14155",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1804/result.json": "d541bafef4672d2e3803871bafcafb1e780325c5627bbbe71ebb170a004a0847",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1806/result.json": "d3558413f2aae834fbeb1ff33c32603e242dc2885a47715c153db29bcfd6a54e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1809/result.json": "f34c5e6c57b8cf1cc505c3fb54531498bde51ace3179d0bda712d29689d55101",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1810/result.json": "fed9b01d4f49c956270efcc494cbf1e64d5770945a73ca4ba112440f25e145e7",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1812/result.json": "6136ce8974c3257a37762688bcb42b64f23418fdbbc0346e96961dd1f66e9aa7",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1815/result.json": "e5a1763045e8fd92ce46bc278211d52a1031c13edb8d4181100b5ebdd2e5dd58",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1816/result.json": "ea7d1e76d1c3816fac4f90a3e1ce9aec78f3912edc5ba7d70d64f7401cb772cf",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1818/result.json": "10bcaee28c1ca0b2990087a014244d340fc19dcc83c809cd0273bed8a401f1d1",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1821/result.json": "584561e616c281f771911f0b8839c454bc29533a9544bfa95b15046fdfcec549",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1822/result.json": "8735c0bdce80a20ab2ef8511fb8af2298a778481c66965dcecf16f8761d8e8f9",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1824/result.json": "c4ed890315d108b403c6a5651adac95383dc91b2be044146d5a3c569cccf922d",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1828/result.json": "8dbc53d85fabd1e2ba223e4ddfd2322d94d8e4c5cde996243bc6878911658f83",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1829/result.json": "f816b3471c7fb61b0cfb7ebca6bae62baa2820615d9ee68c935babda2eb8794e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1832/result.json": "53c453bc327723babf05558db533b7d8ccca0b7a06208ae3026a2ca6f09f190e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1834/result.json": "14b454844c5509cb370f0c685ebb483dc060094ea44bfbc6a6f0be0e28483d2b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1838/result.json": "ca5b0ab1aae179062679bb3d6460460f287f690c5f2b9e9fa8e4094bf3216026",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1840/result.json": "32c7884ae658446941f3fbdf54ac045a08a74c8bd8f1a99873653038d4ccd848",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1841/result.json": "a2205e892bd514de00cc4616551407f144b16654c6080a0558d6ace55d86a0be",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1842/result.json": "9046b6a7813883df55a6d4e7e89555ae1e84537b1ef1ea95398a19baeba25ccb",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1845/result.json": "353360f14bf784bebdbb9f8df196c5c54d9835a2931b41644a8a29fcce397f10",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1848/result.json": "abb6767b7950012ea3ae19ac42cbc8607d9a152faa3994c666a7ed7793923e6f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1849/result.json": "3b80dfa6ca7018b7c35daab90a28e7cf85b246c6858875b8e8943e32958e71b4",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1853/result.json": "b5750ca4883d38884f8e222319cb85db2235bce8a4dc2ae1b36d171655ab6d13",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1855/result.json": "41a7a8925674650728c7281eadee681692ad03468e1ef6406823f91b163590b7",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1856/result.json": "c53fc6cddf41089d8f8f789a4abaa36d3a5c2828ddc5f95b267e55cf0880fef8",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1860/result.json": "5fb2bb92f5f8a76b93fe058b359c5176c55f55b4fbb934a16e885fd5ef549ac1",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1861/result.json": "df07948bfcbdd55d0e29f80b8beaea6756a02814a83a14ddb25d1976e6ee21e0",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1863/result.json": "451581807572732d89d9e4ff691e19d0d448dfc75dbd1c34f09141826cb0d3ba",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1864/result.json": "029860a4d1cc5d6ee66e441fce889d1c84fc190abcfc6f4647179ac919b5f782",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1865/result.json": "1760dbeefd8903b3a9f05b08f67469828d726951ff180ef66015feea36a085f5",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1869/result.json": "5e452d11bf364a3c54bf2936ffae39c6ba59c2f61558cf48a2faf3cc03b38d39",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1871/result.json": "e102c42420fe8ec1571c77546d52f7c92e6c1dc7b7fc350a471ee13f83b24832",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1872/result.json": "e8b8aeb4557df678aa820e373902fe74635ed372e900b1ec19ed5ebc78823fc9",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1875/result.json": "0ba48774e4243a096c9b09f9bd9a17b4025687fdb104c79665a32302f4faa24b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1878/result.json": "b744b46caf688f26f3ff2ad41f5be8e3b9e7102aa896c64dd0b0ed824279ce66",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1879/result.json": "be285fc93ebe317a1f4a03df644912fe316f03e30a3ea989b166043897453d0d",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1881/result.json": "651426de7d86b3b7e91d299a4eb91553918f4b76cbb951af4216ba24bb37d4af",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1882/result.json": "87b9c4b04ddcf8864946abab954dcccf09b2b4d5da1a50692671953f93d81d36",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1884/result.json": "510fa6e467a44f781dc8810c63f03536cd07e7a9369c1c4e1b0b596fe4843b77",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1885/result.json": "349cb9b4018998d2d95be743ee09357ea5874ef8122cca323c6b08767781c848",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1888/result.json": "bd71d0ae76c12b3c4e2a210a55405bc6bb56e02bc067973fad79d7c685ec403f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1889/result.json": "1a0732fb2e629225fc14f65c04dda5c8b2407692ff48f1789c3a68d132106ea5",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1891/result.json": "69587815e350fadcf840bfcef2c396733c0eb7778c23fa8e7af3668bbbfa207e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1894/result.json": "4f774c86359b8804a4d66509aa8ffd08a868ec530b3bc8d4cdf297af37a0cb59",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1895/result.json": "06f4685efb2516a34099abf7ed7b60bd3dd5489beffcadb2c4f12064650ba156",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1897/result.json": "8b1c6dffc2294b1e5989cb3ab5ebbc5a98dce466a91c62d90289967d59ae548b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1900/result.json": "7e9ed195adbacb62ad9c08661f4cf1cc5233dbe6147038d8f52107827bed437b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1901/result.json": "d1610048ea8cd8394cbbae73451ec2b48542c4aa650851c19ae263479e27b250",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1903/result.json": "5deaebeb346923f6e7218d84550831af67655f01cc61dc46dd6b6817a9293963",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1906/result.json": "8e8e1729a8923408cc06fa5070ab0f7c0dc998d5b84bbb144a90ddabffd33d83",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1907/result.json": "0e5d39f6697a62efa62ac4f5444ce458dc40809917cd59a1cbbbbbd6a566c954",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1909/result.json": "7c3f2472797e94dc4bd188ecfbdbd2876d030100dbaaf99f6f9afab638306a29",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1913/result.json": "7d528b4e2453df31f42c8faa400ec39f7a48e5fb464168495e32c4630d8b28eb",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1914/result.json": "bec0ba77adbfbf06b44d258f0edbecdea0c407c54c99cf0bb95b41fe8652e097",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1917/result.json": "88247c694279ad2748056ad2e948c7560ed35e07b7406d9b860235be5535345a",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1919/result.json": "ae234ade66c7626fada3aba9ab9553c841b8fe25a7b1c9a76ef878cad3f17d3e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1923/result.json": "2d02aadd21a5dfee738f937b1174ec7ff76990ffb45ee68b871d6c9fabe9cf41",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1925/result.json": "43689f8a04a7859b66c1add4737f88575144e69378b13709f648140c44559932",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1926/result.json": "44d0aa056497a629d06795c63fd6170278aea2b7a72c07a0a57655eeaef0ec98",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1927/result.json": "d05b2e89010f995a9b44f732214ff01670dfdea80567952fe3db248cde8b1a03",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1930/result.json": "b52e5e50891ac56fff9b334af144bd350f9727df04ab2841b703487af0177543",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1933/result.json": "85c819fa446b153447badb41351fdf0b83a3916c2e2e567c0941b71700db2a17",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1934/result.json": "d1767d8bf1b628b4699d288d9cedaefad40dd84287f6fa2cba381ad0a5682be8",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1938/result.json": "5e61acc5ce4f116e177ec2e28d4170a60feeb34409dfa21d5550171c13d3d3be",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1940/result.json": "5ca35261b62cbb96cb21bc51a84095d9b8e5ec2cbe51966e0171b54a8c4d2fec",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1942/result.json": "e0f659b253877357424ac2d8ed4e2632c4e4068b29a9b6b48af4ce6108319fa6",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1943/result.json": "25ed4227804b403fa7ef53112aca90ba4d4288deb529229be92cb3f1dd63d2a9",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1945/result.json": "8b53d74a12f4ddf2fa7616dc8e8fdde1700b655192e5fa413978ce6935d4024d",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1948/result.json": "bef6acbe08e3ec6b6b1367335716a1da7b49ef9c22cff94b59228f93a85bb3b7",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1949/result.json": "e2c01abbfe0cc57c2f26fec418eeb914921903a671c09d9e3ed428179e20a0ff",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1951/result.json": "958b091c01c49abb5b251512340bf3d5082e37d5f287af2ab82c83db1d01a7e9",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1955/result.json": "824d74b5351e2637805cd6dedd7e68a8c97575485ca4c3d44846b7e47d5ae276",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1956/result.json": "7cc19b98cdaa6f59fac5e854bd725f49a9d7d18deb16f861c6deabdab11c767d",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1959/result.json": "07fc676af2ce7443c614bed56fffb71b99800a2ca2dd90c4f928dada5bcb9120",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1961/result.json": "c3ece83a3d5f5886e89b038c7beb7b8329cad00bd9eb9b4a074a7157f08902ea",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1965/result.json": "7ae22c0803d7871ab5de56bf326f01f85a467cf42ff489ebf634ac5e3c3db466",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1967/result.json": "a0e839c57e31261c1c5982e02e46f98b6b62d6832e32963021d1acd6d910bb09",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1968/result.json": "38e83857f2ad85201f84e7f208929ce71456ab56383cab7445c4e4f3fa87c8b7",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1969/result.json": "a9de63625aef6184def44261ab9934235a8c622f27b6d5372bb0e8de5e588922",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1972/result.json": "c36d048d8b7a26767f3cb0a01ce1542637453e15fa06a9c26af3f5d540e6331f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1975/result.json": "2eb8cf79a398697ddece1489a79f55e29688cd391e3f7def04a1ff1f27a8e617",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1976/result.json": "ca7158ab5440b46ab5dfdc1bfa72d4594573787fb220e30e47c87d8ba3423789",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1980/result.json": "04e3817caaa00d2ca2446d3e8b463c758642783ad1c910c121a7e6722e4678b9",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-1982/result.json": "7c85c58623cb6769a9e32c67a96c32ec521189c81d91ba5b02130656b350ada5",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-60/result.json": "a34b6fffc2eeb5932ad85336db5d0817e451e006f83a2637e92fb857aad2bba6",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-61/result.json": "406dc3d8d75b3b325a8236e49fca0e275e4ee85797bed71f17ff8cfa654cf8e2",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-62/result.json": "c8d45c374cc48fa45695262da733fa0f6ccc7ab0c55079a0eda0c6e74fa32f49",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-63/result.json": "c4a2b13920a039e507df04e56fdc673c2727dd3bacfff7619c61ed7f82777797",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-64/result.json": "99ee302ed3c146b88783a55434421286374ea2f1e4fb9463082ab283c2e6d768",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-65/result.json": "1d477555f1baa48062ec5b626e4b2082728a56640bcca2d161a09cc186ec4c45",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-66/result.json": "fd94450eeabbf50e753a2c094e82cceccc320fb351049eb48dd3c821f4907b4c",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-67/result.json": "bd697db0e1cc12fb455c01d7cd0ab082267da3760308f251efeb805eada0861a",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-68/result.json": "81ffa757e975e9a64086511af2d6e059e7211bf6e9731d6788ea0971b6be02b7",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-69/result.json": "70df7bc637a8957ceabea5a277e2c82ce9c0b9f34578798339ec05b07a876c6b",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-70/result.json": "eaa918456828e4f2876586e25765df401313a445f0aa1c3bfc0a02c7bbc06a22",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-71/result.json": "9771dbf1d25d4874bf5d567d45fe7706d82be83fa0bd016129353c183816dacc",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-72/result.json": "22459b84cdd8ffec6d7b14d4a47b9985ae69257b47095fcb6afbb0155187cac4",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-73/result.json": "4346db820269e40ab168658e1730d647aebc0dc4b2cdda6499f45ff23f3d9a2e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-74/result.json": "1d05aade3a4a726eb467f130ed9bc85f4f41022f5dfe85fd5a464eb1ddcb0e5e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-75/result.json": "0c52ee742f41c82beba3715a1e4f9c1301bf1b1b8e38b92162adaab54d5605c4",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-76/result.json": "e358d80b565416c29fc614c146510b7512342f70ab1344cc92412cc3e139f1d9",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verification/case-77/result.json": "03e74c29cb0bdb9b3b708476fae4536bc57aa8694795aace508333b9eba298da",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/verified-followup-cases.json": "e602408be172c4d3e056ccfb5b0658a24f21bc33b9c7896447d006d4f5f1417e",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/effective-option-audit.jsonl": "b8e268425ff13d3d1d4c9df5822e732879421af8fb08a0f6a803c4b02242955f",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/results.jsonl": "3a956366b68cfa85fa02c15d513626384ac78b64bf21d5a1632423af9c4240f6",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/ledger-only-20261123/audited-purge.jsonl": "3833cb69baeb1be39fd26783e1692e84c1fe086a9af956023e61b8ebe30c27d0",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/ledger-only-20261123/historical-native-purge.jsonl": "41a99a4182dcc6b2d58ca66f14587281ec782f5e08fcf556ea7f4c79645e1f0c",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/ledger-only-20261123/retired-products-purge.jsonl": "ff2fdeb82a3d9cf1795a77b544f534e3b04e2ae7ef3318a3d2839821520f564a",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/tacit-canonical-frontend-reproduction-20261123/inventory.json": "4ab9eec140a164b1a5914a48c79fc59873d61cdbc40139b6199dc8c22a6b89b9",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/tacit-observer-inventory-20261123/observer-selection.json": "0198d256befdbedd78ec723110aa9f5bc8d4a525538ff478ba76b7ece2cd827a"
+  },
+  "known_logical_keys_checked": 10431,
+  "live_tree_receipts_checked": 11569,
+  "manifest_sha256": "5fc78fd20df7c488c9386988a8690922b9316bccbc917812b0a39dd152b7f664",
+  "pinned_input_count": 16,
+  "planned_live_nic_pairs": 135,
+  "planning_seconds": 158400,
+  "platforms": [
+    "corigin",
+    "f1",
+    "f2",
+    "nitefury",
+    "u200",
+    "u250",
+    "u280",
+    "v80",
+    "vcu118"
+  ],
+  "previous_nic_lbp_cases": 36,
+  "replayed_vcu118_failure_cases": 0,
+  "scope": "Single-worker pre-Vivado compiler run and generated-collateral audits. Coverage counts platform \u00d7 family \u00d7 option combinations. NIC mode counted only in rows with live SimpleNIC inputs.",
+  "stages": {
+    "ctc": {
+      "cases": 9,
+      "estimated_seconds": 269
+    },
+    "debugrob": {
+      "cases": 9,
+      "estimated_seconds": 376
+    },
+    "finish_memory_counter_ila_threading": {
+      "cases": 334,
+      "estimated_seconds": 11380
+    },
+    "live_nic_memory_modes": {
+      "cases": 270,
+      "estimated_seconds": 7786
+    },
+    "multiple_block_devices": {
+      "cases": 9,
+      "estimated_seconds": 2150
+    },
+    "remaining_four_way": {
+      "cases": 3882,
+      "estimated_seconds": 136425
+    }
+  },
+  "status": "prepared",
+  "targets": {
+    "chipyard.SmallBoomV4Config": 526,
+    "chipyard.SmallSPIFlashRocketConfig": 1581,
+    "chipyard.TacitRocketConfig": 1055,
+    "chipyard.TacitShuttleConfig": 1054,
+    "chipyard.dmiCospikeCheckpointingRocketConfig": 9,
+    "firechip.chip.CTCFireSimConfig": 9,
+    "firechip.chip.FireSimCIRCTNICRocketConfig": 136,
+    "firechip.chip.FireSimCIRCTTwoNICRocketConfig": 134,
+    "firechip.chip.SupernodeFireSimRocketConfig": 9
+  },
+  "time_basis": "Per-target/platform nearest-rank p95 for observed wall time, multiplied by 1.18 plus 4 seconds per case. Target fallback where no platform sample exists. Parking 4 hours outside the planning budget.",
+  "wall_budget_seconds": 172800
+}

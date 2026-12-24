@@ -24,41 +24,30 @@ def build(base, template, output):
     output.mkdir(exist_ok=False)
     helper = root / 'automation/config_matrix/reference/FireSimClonePrototypes.scala'
     source = root / 'generators/firechip/chip/src/main/scala/FireSim.scala'
+    prototypes = source.with_name('FireSimClonePrototypes.scala')
     trace_source = root / 'generators/testchipip/src/main/scala/cosim/TraceIO.scala'
     protected = [root / '.classpath_cache/firechip.jar',
                  root / '.local/goldengate-circt-tests/goldengate-print-binding-test']
-    inputs = {str(p): digest(p) for p in [base, template, source, trace_source, helper] + protected}
+    inputs = {str(p): digest(p) for p in [base, template, source, prototypes, trace_source, helper] + protected}
     snapshot = output / 'source-snapshot'
-    source_files = [helper, source, trace_source, Path(__file__).resolve()]
+    source_files = [helper, source, prototypes, trace_source, Path(__file__).resolve()]
     for path in source_files:
         saved = snapshot / path.relative_to(root)
         saved.parent.mkdir(parents=True, exist_ok=True)
         saved.write_bytes(path.read_bytes())
     (snapshot / 'manifest.json').write_text(json.dumps({
         'sha256': {str(path.relative_to(root)): digest(path) for path in source_files}}, indent=2) + '\n')
-    trace = trace_source.read_text()
-    trace_needle = '(traceNodes.keys zip tileTraces)'
-    assert trace.count(trace_needle) == 1, 'Review changed trace port ordering before adapting'
-    # SortedMap.keys is a SortedSet: its zip builds a Set of (hart, Data)
-    # tuples. Iterating that set loses hart order once it uses a hash trie.
-    # The outer zip with trace ports must receive a sequence in hart order.
+    # Compile the same implementation used by the normal generator build.
     patched_trace = output / 'TraceIO.scala'
-    patched_trace.write_text(trace.replace(trace_needle, '(traceNodes.keys.toSeq zip tileTraces)'))
-    old = source.read_text()
-    needle = 'ls.totalTiles.values.map {'
-    assert old.count(needle) == 2, 'Review changed annotation producers before adapting'
-    replacement = '''ls.totalTiles.values.map { tile =>
-          org.chipsalliance.diplomacy.lazymodule.FireSimClonePrototypes(tile)
-            .asInstanceOf[freechips.rocketchip.tile.BaseTile]
-        }.toSeq.distinct.map {'''
+    patched_trace.write_bytes(trace_source.read_bytes())
     patched = output / 'FireSim.scala'
-    patched.write_text(old.replace(needle, replacement))
+    patched.write_bytes(source.read_bytes())
     command = json.loads(template.read_text())['command']
     command = command[:command.index('-d')]
     steps = []
     for name, sources, classpath in [
             ('reference', [helper, patched_trace], str(base)),
-            ('repaired', [patched], str(output / 'reference-classes') + ':' + str(base))]:
+            ('repaired', [prototypes, patched], str(output / 'reference-classes') + ':' + str(base))]:
         classes = output / (name + '-classes')
         classes.mkdir()
         cmd = command.copy()

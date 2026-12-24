@@ -1,0 +1,8 @@
+from pathlib import Path
+import datetime,hashlib,json,shutil,subprocess
+r=Path.cwd();w=r/'.local/config-matrix/fpga-managed-interface';b=r/'.local/goldengate-circt-tests';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();build=json.loads((w/'cmake-build.json').read_text());assert build['returncode']==0 and build['unchanged_during_build'];results={}
+names=['metasim-interface-header','simulation-master-header','clock-bridge-header','reset-pulse-header','loadmem-header','peek-poke-header','uart-header','tsi-header','tsi-multi-header','blockdev-header','fased-header','cpu-managed-stream-header','nic-header','tracerv-header','fased-multi-header','fased-multi-ddr-header']
+for name in names:
+ binaryName='fased-header' if name in ['fased-multi-header','fased-multi-ddr-header'] else name;binary=b/('goldengate-'+binaryName+'-test');digest=sha(binary);assert build['binary_sha256'][str(binary)]==digest;cmd=[str(r/'.conda-env/bin/ctest'),'--test-dir',str(b),'--no-tests=error','-R','^goldengate-'+name+'$','--output-on-failure'];log=w/(name+'-ctest.log')
+ with log.open('w') as out:p=subprocess.run(cmd,stdout=out,stderr=subprocess.STDOUT)
+ last=w/(name+'-LastTest.log');shutil.copy2(b/'Testing/Temporary/LastTest.log',last);results[name]=dict(command=cmd,returncode=p.returncode,binary_sha256=digest,binary_preserved=sha(binary)==digest,log_sha256=sha(log),last_test_sha256=sha(last));(w/'ctest-status.json').write_text(json.dumps(dict(passed=all(row['returncode']==0 and row['binary_preserved'] for row in results.values()),completed=len(results),expected=len(names),results=results,completed_utc=datetime.datetime.now(datetime.timezone.utc).isoformat()),indent=2)+'\n');print(log.read_text(),flush=True);assert p.returncode==0 and sha(binary)==digest

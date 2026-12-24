@@ -1,0 +1,91 @@
+{
+  "empty_files": [
+    "fpga-managed-shell/remaining-baseline-terminal.json",
+    "large64-3c7-Vitis13-continuation-20261123/verification.json",
+    "vitis-multi-fased-crossbar/current-baseline-terminal.json"
+  ],
+  "executed_records_by_format": {
+    ".csv": 21,
+    ".json": 2622,
+    ".jsonl": 3058
+  },
+  "executed_records_by_target": {
+    "chipyard.ChipLikeRocketConfig": 2,
+    "chipyard.RocketConfig": 2272,
+    "chipyard.TetheredChipLikeRocketConfig": 46,
+    "chipyard.VerilatorCITetheredChipLikeRocketConfig": 46,
+    "firechip.chip.FireSim16LargeBoomV3Config": 113,
+    "firechip.chip.FireSimCIRCTInstrumentedRocketConfig": 523,
+    "firechip.chip.FireSimCIRCTMulticlockRocketConfig": 166,
+    "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig": 225,
+    "firechip.chip.FireSimCVA6Config": 129,
+    "firechip.chip.FireSimDmiRocketConfig": 118,
+    "firechip.chip.FireSimGENV256D128ShuttleConfig": 108,
+    "firechip.chip.FireSimGemminiRocketConfig": 108,
+    "firechip.chip.FireSimLargeBoomAndRocketConfig": 108,
+    "firechip.chip.FireSimLargeBoomConfig": 108,
+    "firechip.chip.FireSimLargeBoomCospikeConfig": 232,
+    "firechip.chip.FireSimLargeBoomSV39CospikeConfig": 126,
+    "firechip.chip.FireSimLeanGemminiPrintfRocketConfig": 205,
+    "firechip.chip.FireSimLeanGemminiRocketConfig": 108,
+    "firechip.chip.FireSimLeanGemminiRocketMMIOOnlyConfig": 108,
+    "firechip.chip.FireSimQuadRocketConfig": 108,
+    "firechip.chip.FireSimQuadRocketSbusRingNoCConfig": 109,
+    "firechip.chip.FireSimREFV256D128RocketConfig": 109,
+    "firechip.chip.FireSimRocket4GiBDRAMConfig": 107,
+    "firechip.chip.FireSimRocketConfig": 108,
+    "firechip.chip.FireSimRocketMMIOOnly4GiBDRAMConfig": 125,
+    "firechip.chip.FireSimRocketMMIOOnlyConfig": 108,
+    "firechip.chip.Native64MegaBoomFAME5AuditConfig": 76
+  },
+  "files_scanned": {
+    ".csv": 1,
+    ".json": 37094,
+    ".jsonl": 98
+  },
+  "input_aliases": [
+    [
+      "chipyard.ChipLikeClockingRocketConfig",
+      "chipyard.RocketConfig"
+    ],
+    [
+      "chipyard.DefaultClockingRocketConfig",
+      "chipyard.RocketConfig"
+    ],
+    [
+      "chipyard.FastRTLSimRocketConfig",
+      "chipyard.RocketConfig"
+    ],
+    [
+      "chipyard.SimAXIRocketConfig",
+      "chipyard.RocketConfig"
+    ],
+    [
+      "chipyard.SingleClockBroadcastRocketConfig",
+      "chipyard.RocketConfig"
+    ],
+    [
+      "chipyard.TutorialMMIOConfig",
+      "chipyard.RocketConfig"
+    ],
+    [
+      "chipyard.dmiRocketConfig",
+      "chipyard.RocketConfig"
+    ],
+    [
+      "firechip.chip.FireSimLargeBoomCospikeConfig",
+      "firechip.chip.FireSimLargeBoomSV39CospikeConfig"
+    ],
+    [
+      "firechip.chip.FireSimLargeBoomSV39CospikeConfig",
+      "firechip.chip.FireSimLargeBoomCospikeConfig"
+    ]
+  ],
+  "key_counts": {
+    "executed_effective": 832,
+    "executed_raw": 834,
+    "planned_effective": 411
+  },
+  "parse_errors": [],
+  "unparsed_platform_profiles": {}
+}

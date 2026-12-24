@@ -1,0 +1,19 @@
+from pathlib import Path
+import hashlib,json,subprocess
+root=Path('/scratch/jfx/fsim-circt');out=Path(__file__).resolve().parent;prior=root/'.local/config-matrix/debug-rob-native-transport-20261122';native=prior/'native-obj';source=prior/'source-obj';ref=root/'automation/config_matrix/reference/debug_rob';load=lambda p:json.loads(Path(p).read_text());D=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+assert load(prior/'verification.json')['status']=='passed' and load(root/'.local/config-matrix/debug-rob-native-startup-20261122/verification.json')['status']=='passed'
+old=root/'.local/config-matrix/spi-public-runtime-context-20261122/generated';parts=[old/'core'/n for n in ['widget.o','timing.o','simif.o','bridge_driver.o','stream_engine.o','widget_registry.o','simulation.o','systematic_scheduler.o','address_map.o']]+[old/'bridges'/n for n in ['clock.o','heartbeat.o','master.o','loadmem.o','fased_memory_timing_model.o']]
+parts += [native/n for n in ['peek_poke.o','VTransportTop__ALL.a']]+[source/n for n in ['VDebugROBSourceTop__ALL.a','debug_rob.o','pop_output_defaults.o','verilated_dpi.o']]+[native/n for n in ['verilated.o','verilated_threads.o']]
+files=[Path(__file__),out/'prepare.py',out/'driver.cpp',out/'debug_rob_endpoints.h',prior/'verification.json',root/'.local/config-matrix/debug-rob-native-startup-20261122/verification.json']+[p for p in ref.iterdir() if p.is_file()]+parts
+pins={str(p):D(p) for p in files};record={'status':'running','input_sha256':pins,'steps':[],'scope':'Actual DebugROB production firesim_top simulation_run, scheduler and host runtime, with actual native FAME/PeekPoke AXI widget and unchanged original SV/DPI queues. Platform bus endpoint supplies independent known stimulus and observes counters; original source oracle traces and transparent push callback instrumentation. Normal final horizon, profiling, clean bridge stop, pending-input abort and zero-cycle startup. No whole Rocket/FPU instruction execution or FPGA claim.','full_matrix_complete':False}
+def save():
+ assert all(D(p)==h for p,h in pins.items());(out/'verification.json').write_text(json.dumps(record,indent=2)+'\n')
+def run(name,cmd,cwd=root):
+ with (out/(name+'.log')).open('w') as log:r=subprocess.run(cmd,cwd=cwd,stdout=log,stderr=subprocess.STDOUT)
+ record['steps'].append({'name':name,'command':cmd,'returncode':r.returncode,'log_sha256':D(out/(name+'.log'))});save();print(name,r.returncode,flush=True);return r.returncode
+includes=[out,prior,prior/'backend',ref,prior/'sdk',native,source,root/'.conda-env/share/verilator/include',root/'.conda-env/share/verilator/include/vltstd'];cmd=[str(root/'.conda-env/bin/x86_64-conda-linux-gnu-c++'),'-std=c++17','-O2','-DFIRESIM_SOURCE_DEBUG_ROB',*['-I'+str(p) for p in includes],str(out/'driver.cpp'),str(ref/'firesim_top.cc'),*map(str,parts),'-lgmp','-Wl,--wrap=debug_rob_pop_trace','-Wl,--wrap=debug_rob_push_trace','-pthread','-latomic','-o',str(out/'driver')];assert run('build',cmd)==0
+for name,flags in [('final',['+max-cycles=1000']),('profile',['+max-cycles=1000','+test-profile','+profile-interval=14']),('stop',['+max-cycles=1000','+test-stop']),('abort',['+max-cycles=1000','+test-abort']),('zero',['+max-cycles=0'])]:
+ d=out/name;d.mkdir(exist_ok=False);assert run(name,[str(out/'driver'),'+oracle='+str(prior/'oracle.log'),*flags],d)==0,(out/(name+'.log')).read_text()[-3000:];record[name+'_coverage']=json.loads(next(l for l in (out/(name+'.log')).read_text().splitlines() if l.startswith('{')));save()
+bad=cmd.copy();bad.remove('-DFIRESIM_SOURCE_DEBUG_ROB');bad[-1]=str(out/'driver-no-source');assert run('missing-source-flag-build',bad)==0
+assert run('missing-source-flag',[str(out/'driver-no-source'),'+oracle='+str(prior/'oracle.log'),'+max-cycles=1000'])==1;assert 'production source run loop must STEP exactly one cycle' in (out/'missing-source-flag.log').read_text()
+record.update(status='passed',all_invocations_finished=True);save()

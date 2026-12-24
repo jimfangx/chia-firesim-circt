@@ -1,0 +1,2 @@
+#pragma once
+constexpr unsigned reference_original_first_success=31194,reference_monitor_first_success=31195,reference_reset_cycles=8;

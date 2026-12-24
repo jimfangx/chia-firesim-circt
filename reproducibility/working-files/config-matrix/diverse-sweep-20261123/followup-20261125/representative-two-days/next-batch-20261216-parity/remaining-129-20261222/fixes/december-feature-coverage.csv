@@ -1,0 +1,7 @@
+platform,targets_passed,december_pass_cases,profiles_excluding_nic,setting_pairs_excluding_nic,nic_setting_pairs
+u200,224,1720,1112,369,21
+u250,224,1715,1102,369,21
+u280,224,1713,1116,369,20
+vcu118,224,1671,1091,369,20
+corigin,224,1683,1095,369,20
+f2,224,1715,1131,369,20

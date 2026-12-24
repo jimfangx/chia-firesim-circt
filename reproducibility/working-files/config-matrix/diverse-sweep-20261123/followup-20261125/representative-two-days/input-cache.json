@@ -1,0 +1,93 @@
+{
+  "cold_inputs": "Allow ordinary elaboration for uncached target recipes. Record time separately from native compilation.",
+  "copy_before_run": [
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-canonical-frontend-reproduction-20261123/inputs/7c8ffe7d8934a849fe8a28691aa5c92516ce6142ccbe00f7669fa534ad48c443",
+      "inventory": ".local/config-matrix/tacit-canonical-frontend-reproduction-20261123/inventory.json",
+      "source": ".local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/inputs/7c8ffe7d8934a849fe8a28691aa5c92516ce6142ccbe00f7669fa534ad48c443",
+      "source_receipt_sha256": "a72ae0792da6d5790230c25dd5286b7cc39d9c9aa50062f8cbbe5355e81ee5d3",
+      "target": "firechip.chip.CTCFireSimConfig"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-canonical-frontend-reproduction-20261123/inputs/afaadf4b0534e169744d4c15787ca60fb78b11d4e3875db12b23fe73b1f87df7",
+      "inventory": ".local/config-matrix/tacit-canonical-frontend-reproduction-20261123/inventory.json",
+      "source": ".local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/inputs/afaadf4b0534e169744d4c15787ca60fb78b11d4e3875db12b23fe73b1f87df7",
+      "source_receipt_sha256": "d96d06bde67a23abbd723f75df7a16ccd4605767e11124ebe734d1569f56d9fa",
+      "target": "firechip.chip.SupernodeFireSimRocketConfig"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-canonical-frontend-reproduction-20261123/inputs/1fc4450544e2a3faed373526073b6c01f14c5262098a38b3a83c7e8ba7aca691",
+      "inventory": ".local/config-matrix/tacit-canonical-frontend-reproduction-20261123/inventory.json",
+      "source": ".local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/inputs/1fc4450544e2a3faed373526073b6c01f14c5262098a38b3a83c7e8ba7aca691",
+      "source_receipt_sha256": "8808974ab0eac25550d60b112de8ff1f0e6512ff149c21aee3b0796778cc4428",
+      "target": "chipyard.RadianceFP16ClusterConfig"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-canonical-frontend-reproduction-20261123/inputs/fa401f372ee26629724885ae3bce5e7738d77ff7e0d98618cfbb138ed060da25",
+      "inventory": ".local/config-matrix/tacit-canonical-frontend-reproduction-20261123/inventory.json",
+      "source": ".local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/inputs/fa401f372ee26629724885ae3bce5e7738d77ff7e0d98618cfbb138ed060da25",
+      "source_receipt_sha256": "3c51f701e2bafd4dd1fc8635e78c817289e8a20373944495f4c187aa7613da03",
+      "target": "chipyard.SmallSPIFlashRocketConfig"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-canonical-frontend-reproduction-20261123/inputs/16768b7711e6f54fdb9624a2c54a3106f6c2012f9420ecb4e911ce51046608f5",
+      "inventory": ".local/config-matrix/tacit-canonical-frontend-reproduction-20261123/inventory.json",
+      "source": ".local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/inputs/16768b7711e6f54fdb9624a2c54a3106f6c2012f9420ecb4e911ce51046608f5",
+      "source_receipt_sha256": "4ffcca7644681cb2995491092f657b159a773761616a78458ebbfedc69e0fede",
+      "target": "chipyard.TacitShuttleConfig"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-canonical-frontend-reproduction-20261123/inputs/020a4546ecabc6bd8d79b1688bd1b47fe1074c4c4234f2a7f11c6ce68059f5ad",
+      "inventory": ".local/config-matrix/tacit-canonical-frontend-reproduction-20261123/inventory.json",
+      "source": ".local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/inputs/020a4546ecabc6bd8d79b1688bd1b47fe1074c4c4234f2a7f11c6ce68059f5ad",
+      "source_receipt_sha256": "dbe411bb4e16207bb7074d9a5668057a4ccd14781c38cd85a6efcd75b44f61b8",
+      "target": "chipyard.SmallBoomV4Config"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-observer-inventory-20261123/inputs/d3c38c96dc11efaa8dd2aad67d0c9aa32586622884f4c0991fa3922948f157cc",
+      "inventory": ".local/config-matrix/tacit-observer-inventory-20261123/inventory.json",
+      "required_for_selected_events": true,
+      "source": ".local/config-matrix/tacit-observer-inventory-20261123/inputs/d3c38c96dc11efaa8dd2aad67d0c9aa32586622884f4c0991fa3922948f157cc",
+      "source_receipt_sha256": "1956fa62cdc51cc47cc9f1d315d5105b3ab8bbb74d9d188ff13270e50217300e",
+      "target": "chipyard.TacitRocketConfig"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/f392da051f76614e/spi-cs-observer-20261122/inputs/9a4113f4c602beab7840022b6bf249a3ec44f8fff6ff8aa23bc9a569632a85d3",
+      "inventory": ".local/config-matrix/spi-cs-observer-20261122/inventory.json",
+      "required_for_selected_events": true,
+      "source": ".local/config-matrix/spi-cs-observer-20261122/inputs/9a4113f4c602beab7840022b6bf249a3ec44f8fff6ff8aa23bc9a569632a85d3",
+      "source_receipt_sha256": "1ed02aea8a1a51f861a6b074f4cdc647ef2e90e32f9fe87ae68e005900cd8b99",
+      "target": "chipyard.SmallSPIFlashRocketConfig"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-canonical-frontend-reproduction-20261123/inputs/4b49b2c0ed531e646fac3f0aafcbcf8a347f89f9e5dd60bed49736569081b9df",
+      "inventory": ".local/config-matrix/tacit-canonical-frontend-reproduction-20261123/inventory.json",
+      "source": ".local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/inputs/4b49b2c0ed531e646fac3f0aafcbcf8a347f89f9e5dd60bed49736569081b9df",
+      "source_receipt_sha256": "1ab1b0480f3a21f9a11f8a5f400651a6d28ec67c6e73af6ffd2fb1b7023a0fd2",
+      "target": "chipyard.TacitRocketConfig"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-observer-inventory-20261123/inputs/1747e861972e1fd8cc2fe7637ec0ff30625bb27d0e10a32c767bbe40b17f4fee",
+      "inventory": ".local/config-matrix/tacit-observer-inventory-20261123/inventory.json",
+      "required_for_selected_events": true,
+      "source": ".local/config-matrix/tacit-observer-inventory-20261123/inputs/1747e861972e1fd8cc2fe7637ec0ff30625bb27d0e10a32c767bbe40b17f4fee",
+      "source_receipt_sha256": "067481918f49cee762bc96059e588b33ae45418bbed2f71e369ead3c7d27664e",
+      "target": "chipyard.TacitShuttleConfig"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-canonical-frontend-reproduction-20261123/inputs/898ef8249ad57c3d6d36a1a82fbc7ddc8b6cb5c5b8a95825a46d19adb483428e",
+      "inventory": ".local/config-matrix/tacit-canonical-frontend-reproduction-20261123/inventory.json",
+      "source": ".local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/inputs/898ef8249ad57c3d6d36a1a82fbc7ddc8b6cb5c5b8a95825a46d19adb483428e",
+      "source_receipt_sha256": "f8cab8d49cf1ebd94cbc12ea639feaf09ba4ccf9c137f7e7b73b75d0bb00946a",
+      "target": "firechip.chip.FireSimCIRCTNICRocketConfig"
+    },
+    {
+      "destination": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/run/inventory-cache/99140b6f8082be67/tacit-canonical-frontend-reproduction-20261123/inputs/c694cb0155478033b8f266eb5fa5b30830f4b84da3b3ce23134161b6d1f27398",
+      "inventory": ".local/config-matrix/tacit-canonical-frontend-reproduction-20261123/inventory.json",
+      "source": ".local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/inputs/c694cb0155478033b8f266eb5fa5b30830f4b84da3b3ce23134161b6d1f27398",
+      "source_receipt_sha256": "18189860b6b04937f461bdc45ccfbeb712e4603f1d97e091882c6a7a154d33f2",
+      "target": "firechip.chip.FireSimCIRCTTwoNICRocketConfig"
+    }
+  ],
+  "verification": "Verify the source result.json digest before copying each retained elaboration. Use a private destination and preserve the receipt and all referenced files. Observer cache entries marked required contain selected original events. Abort those rows if the matching input is unavailable."
+}

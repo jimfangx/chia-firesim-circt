@@ -1,0 +1,33 @@
+{
+  "target": "rocket",
+  "command": [
+    "/scratch/jfx/fsim-circt/.local/goldengate-circt-tests/goldengate-circt",
+    "/scratch/jfx/f2-sfc-goldens/rocket/attempt-20261021T132906Z-02537ef5/inputs/firechip.chip.FireSim.WithDefaultFireSimBridges_WithFireSimHighPerfConfigTweaks_chipyard.RocketConfig.sfc.fir",
+    "--annotation-file",
+    "/scratch/jfx/f2-sfc-goldens/rocket/attempt-20261021T132906Z-02537ef5/inputs/firechip.chip.FireSim.WithDefaultFireSimBridges_WithFireSimHighPerfConfigTweaks_chipyard.RocketConfig.anno.json",
+    "--output-dir",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/f2-runtime-audit-20261223/rocket",
+    "--compile-baseline",
+    "--platform-config",
+    "BaseF2Config",
+    "--output-filename-base",
+    "FireSim-generated"
+  ],
+  "reference": "/scratch/jfx/f2-circt-candidates/rocket/attempt-20261103T110313Z-dc705690/manifest.json",
+  "compiler": "6732bc691213994a6e6735b8e22617760a4b8c29085ff9c3e0d76ff8cf811bcc",
+  "returncode": 0,
+  "seconds": 35.9136905670166,
+  "matches": {
+    "FireSim-generated.const.h": false,
+    "FireSim-generated.const.vh": false,
+    "FireSim-generated.defines.vh": true,
+    "FireSim-generated.implementation.xdc": true,
+    "FireSim-generated.memory-origins.json": false,
+    "FireSim-generated.partition.const.h": true,
+    "FireSim-generated.peer2peer.const.yaml": false,
+    "FireSim-generated.raw.sv": null,
+    "FireSim-generated.sv": false,
+    "FireSim-generated.synthesis.xdc": true
+  },
+  "current_rtl": "6c14765f4cadb5c96046115409a8a07c8ffbf829fade6fad3b62dcb8f2c15959"
+}

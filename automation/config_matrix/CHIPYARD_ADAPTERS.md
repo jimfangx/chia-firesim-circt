@@ -192,3 +192,26 @@ publication receipt and check the resulting executable, packaged C++ symbols
 and generated emulator/driver symbols. Header probes and recipe expansion are
 separate evidence from this full build and link; running a target workload is
 another validation step.
+
+Cloned tiles and board-specific host memory
+-------------------------------------------
+
+Rebuild the frontend after updating FireSim or TraceIO. Cloned tiles share
+the prototype's register-file and FAME5 annotations. Each hart still has its
+own trace and clock. For a 64-hart target, check all 64 connections in hart
+order as well as the number of extracted TracerV bridges. The isolated
+`clone_frontend.py` build uses the same sources as the generator. Run
+`java -cp path/to/frontend.jar configmatrix.FireSimTraceOrderCheck` on that
+build to exercise collection ordering for 1 through 128 harts.
+
+For `MultiNoCConfig` on VCU118, the four FASED bridges together require more
+host transaction ID bits than the interface exposes. Select
+`--axis 'host_id_reuse=idbits=2,flight=7'` with the extended matrix runner,
+or `--host-memory-id-reuse=2,7` with the native compiler. This preserves all
+four target memory channels. The selection is specific to the tested profile
+and does not change the board default.
+
+For `FireSimCVA6Config` on VCU118 and Corigin, elaborate with target DRAM
+reduced to 4 GiB and 8 GiB respectively. The compiler checks the cacheable
+and executable sizes as a pair against the exact CVA6 source and interface.
+Changing the FASED timing profile alone leaves the target address map intact.

@@ -1,0 +1,13 @@
+{
+  "active": [],
+  "epoch": 1798035245.475806,
+  "hosts": {},
+  "pid": 2830632,
+  "released": [
+    "rocket",
+    "megaboomv3",
+    "shuttle",
+    "saturn_shuttle"
+  ],
+  "time": "2026-12-23T14:14:05.475798+00:00"
+}

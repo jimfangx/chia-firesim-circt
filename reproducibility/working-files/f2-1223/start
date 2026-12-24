@@ -1,0 +1,9 @@
+#!/bin/bash
+set -e
+cd /scratch/jfx/fsim-circt/.local/f2-1223
+export CONDA_EXE=/home/ubuntu/miniforge3/bin/conda
+export AWS_DEFAULT_REGION=us-west-2
+unset FIRESIM_RUNFARM_PREFIX
+name=$1
+shift
+exec ../../.conda-env/bin/python3 -u "$name.py" "$@" >> "$name.log" 2>&1

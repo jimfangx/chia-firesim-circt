@@ -1,0 +1,10 @@
+{
+  "agfi": "agfi-078e4f87dfe23a6ef",
+  "cycles": 2778604292,
+  "linux_boot_and_poweroff": true,
+  "uart": {
+    "bytes": 15689,
+    "path": "/scratch/jfx/fsim-circt/sims/firesim/deploy/results-workload/2026-12-23--13-57-09-chia-f2-megaboomv3-46514c055e3d-chia-f2-megaboomv3-46514c055e3d/chia-f2-megaboomv3-46514c055e3d0/uartlog",
+    "sha256": "e96777561fc862083e607d8adf017649e46b0c4125b727c502c312194e5f4871"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "classes": {
+    "classes/configmatrix/remaining/With2GiB.class": "a83d4e6c4fb92c166fa4d53fcedfdfa3550a425d227d76891b7cf59075eed1df",
+    "classes/configmatrix/remaining/With4GiB.class": "b257900a5fa36316b63c628d1a810a0de02906acd4e1aa51ada37d6f532ec1c4",
+    "classes/configmatrix/remaining/With8GiB.class": "c60b407845e9e70948b72ab53c4b527ee1165ec2f651851579180346cec5f176",
+    "classes/configmatrix/remaining/WithBaseCluster.class": "a4143df91ddc7b4c81a6ddef1023107f020e7d6b41cd25eabd4bec67ccf90031",
+    "classes/configmatrix/remaining/WithBusNames$$anonfun$$lessinit$greater$2$$anonfun$apply$2.class": "3b66026ca573d7e8a6e78f3ba788a8856c920e8800a61373c19c966662b378dc",
+    "classes/configmatrix/remaining/WithBusNames$$anonfun$$lessinit$greater$2.class": "f8b8b3814a9f971b3e7944be15ba088b085365fc511ecefe672adb3352c91907",
+    "classes/configmatrix/remaining/WithBusNames.class": "47d6a87e742601c9129711123907b7cfbd33a189d62bedf7ec87665ade584183",
+    "classes/configmatrix/remaining/WithExistingCoreInCluster$$anonfun$$lessinit$greater$3$$anonfun$apply$3.class": "0fc1a6f77a469876fa3ef6573dacc05ad52dadb2f32bafc5ab44427df0529f13",
+    "classes/configmatrix/remaining/WithExistingCoreInCluster$$anonfun$$lessinit$greater$3.class": "ee6f553daa28b3e155de80b16dee2b65642ebfe1260cd3283c1de65ddf392ab6",
+    "classes/configmatrix/remaining/WithExistingCoreInCluster.class": "ae28edc600ed0cb6603f7b469f0f9cc3025a6f0e1ce85dda52d3a0b140f45304",
+    "classes/configmatrix/remaining/WithFlatDebug$$anonfun$$lessinit$greater$1$$anonfun$apply$1.class": "6f855e12ee64b8d94e4d8f21e88226339c6116f77bc0a2b5ee48e9074707431e",
+    "classes/configmatrix/remaining/WithFlatDebug$$anonfun$$lessinit$greater$1.class": "2decfb91e6bedd10dbe5332b5797e9dc70f4b326849da12b0d1f4d2417159ee4",
+    "classes/configmatrix/remaining/WithFlatDebug.class": "31338b72bf646bb5ee40d9bd6af607ccd3453275d29dccbefc452bca88b55308",
+    "classes/configmatrix/remaining/WithOneLinkOff.class": "9b1baf9a8eb3b6c49c9d0c24ea2507578288e897a8c76b81a4224bd3603d4c98",
+    "classes/configmatrix/remaining/WithTutorialCore.class": "ad76a4f0481c79e60448b755154ae795cacedf0f316e132e7e06d878e8a15957",
+    "classes/configmatrix/remaining/WithTwoLinksOff.class": "7d060fc2f6c397c894271ab54a90ac386b64ba11eef5b966ff71af9dc31c2363"
+  },
+  "command": [
+    "/scratch/jfx/fsim-circt/.conda-env/lib/jvm/bin/java",
+    "-Xmx2G",
+    "-cp",
+    "/home/ubuntu/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-compiler/2.13.10/scala-compiler-2.13.10.jar:/home/ubuntu/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.10/scala-library-2.13.10.jar:/home/ubuntu/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.13.10/scala-reflect-2.13.10.jar",
+    "scala.tools.nsc.Main",
+    "-classpath",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/tacit-canonical-frontend-reproduction-20261123/frontend.jar",
+    "-d",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/remaining-129-20261222/classes",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/remaining-129-20261222/Adaptations.scala"
+  ],
+  "source": "18924d53f611afc8ca009ffb61604ddf8c8ed4e4b8f9d0b6511db1b06fb2240a"
+}

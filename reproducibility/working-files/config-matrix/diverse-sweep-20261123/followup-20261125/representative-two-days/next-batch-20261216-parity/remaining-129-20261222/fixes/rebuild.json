@@ -1,0 +1,60 @@
+{
+  "audited": [
+    32,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    95,
+    96
+  ],
+  "compiler_sha256": "6732bc691213994a6e6735b8e22617760a4b8c29085ff9c3e0d76ff8cf811bcc",
+  "frontend_sha256": "609996ee194fba1cf3ea3b5ad3c5f6a94343a640acedce340ba902637944ad8d",
+  "identical_rtl_ignoring_locations": [
+    32,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    95,
+    96
+  ],
+  "inputs": {
+    "chipyard.MultiNoCConfig": {
+      "bridges": true,
+      "hardware": true,
+      "regions": true
+    },
+    "chipyard.VexiiRiscvConfig": {
+      "bridges": true,
+      "hardware": true,
+      "regions": true,
+      "rtl": true
+    },
+    "firechip.chip.FireSimCVA6Config-corigin": {
+      "bridges": true,
+      "hardware": true,
+      "regions": true
+    },
+    "firechip.chip.FireSimCVA6Config-vcu118": {
+      "bridges": true,
+      "hardware": true,
+      "regions": true
+    },
+    "firechip.chip.Native64MegaBoomFAME5AuditConfig-corigin": {
+      "bridges": true,
+      "hardware": true,
+      "regions": true
+    },
+    "firechip.chip.Native64MegaBoomFAME5AuditConfig-vcu118": {
+      "bridges": true,
+      "hardware": true,
+      "regions": true
+    }
+  },
+  "note": "The two 64-hart compiles are covered by report.py with inputs checked against the same packaged frontend here."
+}

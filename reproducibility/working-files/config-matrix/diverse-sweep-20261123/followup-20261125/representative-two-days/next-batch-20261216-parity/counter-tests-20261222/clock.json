@@ -1,0 +1,21 @@
+{
+  "classes": {
+    "WithChipLikeTestClock.class": "aeda48e3e97f57802074b5016f3b77c608a63b044634a73b1fa5f068b5b8c61c",
+    "WithTetheredTestClock$$anonfun$$lessinit$greater$1$$anonfun$apply$1.class": "2131f92257d33b4cab66c3b90699454ebc6d2ebd24afd66eb72aec26fd78d8be",
+    "WithTetheredTestClock$$anonfun$$lessinit$greater$1.class": "17b4c7b892a4b512da2b20877de25aefd1243bbd62fd2c282cc1f403138e9f2d",
+    "WithTetheredTestClock.class": "875cd9d5a0cb4d70afc8812ec045fc19fb309b3878b0d92e52a6c1f9ba3ac05e"
+  },
+  "command": [
+    "/scratch/jfx/fsim-circt/.conda-env/lib/jvm/bin/java",
+    "-Xmx2G",
+    "-cp",
+    "/home/ubuntu/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-compiler/2.13.10/scala-compiler-2.13.10.jar:/home/ubuntu/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-library/2.13.10/scala-library-2.13.10.jar:/home/ubuntu/.cache/coursier/v1/https/repo1.maven.org/maven2/org/scala-lang/scala-reflect/2.13.10/scala-reflect-2.13.10.jar",
+    "scala.tools.nsc.Main",
+    "-classpath",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/tacit-canonical-frontend-reproduction-20261123/frontend.jar",
+    "-d",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/classes",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216-parity/counter-tests-20261222/ClockProbe.scala"
+  ],
+  "source": "17d3312d36392218357230c6e8e985ceea54f694ae950234dc42cfc31301a75f"
+}

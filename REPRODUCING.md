@@ -1,6 +1,6 @@
 # Reproducing the FireSim CIRCT port
 
-The default branch is the source distribution for this port. Clone the parent
+This guide covers the `circt-goldengate-rtl-milestone` snapshot. Clone the parent
 fork; its gitlinks pin the FireSim and FireMarshal forks and all other source
 dependencies. Do not substitute the moving heads of those dependencies.
 
@@ -12,7 +12,7 @@ bitstreams. Vivado, an AWS account with F2 access, SSH credentials and Cadence
 Jasper licenses are external prerequisites, not redistributable source inputs.
 
 ```sh
-git clone https://github.com/jimfangx/chia-firesim-circt.git
+git clone --branch circt-goldengate-rtl-milestone https://github.com/jimfangx/chia-firesim-circt.git
 cd chia-firesim-circt
 export CY_DIR="$PWD"
 conda create -y -p "$CY_DIR/.conda-env" --file reproducibility/conda-linux-64.explicit
@@ -29,18 +29,24 @@ available; it does not pin proprietary FPGA/formal installations or every pip
 package used by the optional CHIA orchestration. The ordinary Chipyard dependency
 specifications remain available under `conda-reqs/`.
 
-The submodule initializer applies
-`patches/icenet/multiple-nic-and-loopback.patch` before target elaboration. This
-patch is part of the parent fork and checks its exact pinned IceNet base. It
-preserves the previously local two-interface NIC source changes without relying
-on unpublished commits. If initializing submodules manually, run:
+The submodule initializer applies the root-level BOOM, IceNet, Radiance,
+Vortex, Shuttle, TestChipIP and VexiiRiscv patches to initialized generators.
+It checks their pinned revisions and skips patches that are already present.
+If initializing submodules manually, run this after checking out the pins.
 
 ```sh
 ./scripts/apply-firesim-circt-patches.sh
 ```
 
-That operation is idempotent. IceNet's resulting dirty status is the documented
-source overlay, not missing source from this distribution.
+The resulting local submodule modifications are expected. Start from the
+pinned sources when upgrading from a different patched checkout.
+`gemmini-rocc-tests.patch` records the generated software header at checkpoint
+time. It depends on the selected target, so setup leaves that header alone.
+To restore it in a clean, initialized Gemmini tests checkout, run
+`git -C generators/gemmini/software/gemmini-rocc-tests apply "$CY_DIR/gemmini-rocc-tests.patch"`.
+
+See [the working files](reproducibility/WORKING_FILES.md) for the December
+matrix, the F2 execution records and the local scripts used during the port.
 
 ## Build the compiler and transformed RTL
 

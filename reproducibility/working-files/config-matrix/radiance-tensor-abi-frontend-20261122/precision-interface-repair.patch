@@ -1,0 +1,33 @@
+--- a/generators/radiance/src/main/scala/radiance/core/TensorDPU.scala
++++ b/generators/radiance/src/main/scala/radiance/core/TensorDPU.scala
+@@ -13,6 +13,10 @@
+   val dim: Int = 4,
+   val half: Boolean
+ ) extends Module with tile.HasFPUParameters {
++  // The opaque SV caller uses distinct interfaces for each input precision.
++  override def desiredName: String =
++    s"TensorDotProductUnit${if (half) "FP16" else "FP32"}_${dim}"
++
+   val tIn = if (half) tile.FType.H else tile.FType.S
+   // output datatype fixed to single-precision
+   val tOut = tile.FType.S
+--- a/generators/radiance/src/main/resources/vsrc/vortex/hw/rtl/fpu/VX_tensor_dpu.sv
++++ b/generators/radiance/src/main/resources/vsrc/vortex/hw/rtl/fpu/VX_tensor_dpu.sv
+@@ -301,7 +301,7 @@
+ 
+         // Dot product (FEDP) unit generated from Chisel
+         if (FP16 != 0) begin
+-            TensorDotProductUnit fedp (
++            TensorDotProductUnitFP16_4 fedp (
+               .clock (clk),
+               .reset (reset),
+               .io_in_valid      (fedp_fire_in),
+@@ -319,7 +319,7 @@
+               .io_out_bits_data (D_half[i])
+             );
+         end else begin
+-            TensorDotProductUnit fedp (
++            TensorDotProductUnitFP32_2 fedp (
+               .clock (clk),
+               .reset (reset),
+               .io_in_valid      (fedp_fire_in),

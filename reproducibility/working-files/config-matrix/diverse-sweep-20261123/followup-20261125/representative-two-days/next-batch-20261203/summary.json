@@ -1,0 +1,60 @@
+{
+  "status": "proposed",
+  "case_count": 2485,
+  "platforms": [
+    "corigin",
+    "f1",
+    "f2",
+    "nitefury",
+    "u200",
+    "u250",
+    "u280",
+    "v80",
+    "vcu118"
+  ],
+  "compiled_in_main": 1909,
+  "capacity_exclusions": 2,
+  "pinned_f2_virgo_passes": 2,
+  "stages": {
+    "dmi_platforms": {
+      "cases": 8,
+      "estimated_seconds": 960
+    },
+    "independent_option_profiles": {
+      "cases": 2392,
+      "estimated_seconds": 64823
+    },
+    "structural_platforms": {
+      "cases": 85,
+      "estimated_seconds": 92940
+    }
+  },
+  "estimated_seconds": 158723,
+  "wall_budget_seconds": 172800,
+  "remaining_wall_seconds": 14077,
+  "profile_triples_with_both_families_before": {
+    "corigin": 2249,
+    "f1": 2235,
+    "f2": 2210,
+    "nitefury": 2230,
+    "u200": 2209,
+    "u250": 2253,
+    "u280": 2219,
+    "v80": 2248,
+    "vcu118": 2235
+  },
+  "profile_triples_with_both_families_if_pass": {
+    "corigin": 2840,
+    "f1": 2840,
+    "f2": 2840,
+    "nitefury": 2840,
+    "u200": 2840,
+    "u250": 2840,
+    "u280": 2840,
+    "v80": 2840,
+    "vcu118": 2840
+  },
+  "estimate_basis": "Observed per-design and platform p95 for option rows, 120 seconds per DMI row, and 1.5 times the corresponding successful main gate time for structural rows.",
+  "prior_audit_credit": "Projection uses the original audited campaign alongside the recent main pre-Vivado compiler and output receipts. New runs must pass their applicable option and artifact checks.",
+  "cases_manifest": "cases.jsonl"
+}

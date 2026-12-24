@@ -1,0 +1,46 @@
+from pathlib import Path
+from collections import Counter
+import copy,datetime,hashlib,json
+root=Path.cwd();w=root/'.local/config-matrix/multi-fased-host';status_path=root/'.local/config-matrix/status.json';upstream_path=root/'automation/config_matrix/upstream.json'
+def load(p):return json.loads(Path(p).read_text())
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+status=load(status_path);up=load(upstream_path);proof=load(w/'verification.json');assert proof['passed'];compiler=load(w/'compiler.json');coverage_path=root/'.local/config-matrix/current-multi-fased-host-coverage/coverage.json';coverage=load(coverage_path);assert coverage['compiler_sha256']==compiler['sha256'] and not coverage['counts'].get('invalid_evidence',0)
+now=datetime.datetime.now(datetime.timezone.utc).isoformat();processes=load(w/'sweep-processes.json');observations={r['session_id']:r for r in processes['records']}
+old=copy.deepcopy(status['historical_named_target_sweeps'].get('corigine-e888dd2c',status['latest_named_target_sweep']))
+status['historical_named_target_sweeps']['corigine-e888dd2c']=old
+status['historical_coverage_by_compiler'][old['compiler_sha256']]=str(root/'.local/config-matrix/current-multi-fased-mmio-coverage/coverage.json')
+def refresh(sweep):
+ sid=sweep.get('session_id',sweep.get('exec_session_id'));o=observations.get(sid)
+ sweep['live_verified_this_turn']=bool(o and o['status']=='fulfilled' and o['value'].get('session_id')==sid)
+ sweep['terminal_verified_this_turn']=bool(o and o['status']=='fulfilled' and 'exit_code' in o['value'])
+ if o:
+  sweep['process_observed_utc']=processes['observed_utc']
+  if sweep['terminal_verified_this_turn']:
+   sweep['terminal_exit_code']=o['value']['exit_code'];sweep['status']='terminal: runner completed its named-target selection; eligible failures retained, full matrix incomplete'
+ out=sweep.get('output')
+ if out:
+  receipts=list((Path(out)/'rows').glob('*/result.json'));counts=Counter(load(p)['status'] for p in receipts);sweep.update(counts_at_snapshot=dict(counts),rows_at_snapshot=len(receipts),snapshot_utc=now)
+ return sweep
+for sweep in status['historical_named_target_sweeps'].values():refresh(sweep)
+new={**old,'session_id':61696,'output':str(root/'.local/config-matrix/baseline-corigine-fased-host-current'),'log':str(w/'named-survey.log'),'compiler_sha256':compiler['sha256'],'source_cache_reuse':str(w/'named-source-cache-reuse.json'),'cache_scope':'155 immutable source receipts with exact frozen inventory/frontend/config identities reused. No compiler rows or products copied; cached elaboration failures remain eligible failures.','status':'active; all 224 inventoried eligible named targets retained without selecting prior successes'}
+for k in ['terminal_exit_code','process_observed_utc','live_verified_this_turn','terminal_verified_this_turn']:new.pop(k,None)
+refresh(new)
+status.update(snapshot_utc=now,current_compiler=compiler['path'],current_compiler_sha256=compiler['sha256'],current_compiler_build_in_progress=False,last_validated_compiler_sha256=compiler['sha256'],current_coverage_snapshot_compiler_sha256=compiler['sha256'],current_coverage_report=str(coverage_path),current_coverage_counts=coverage['counts'],latest_named_target_sweep=copy.deepcopy(new),current_baseline_sweep=copy.deepcopy(new),goal_complete=False)
+status['previous_goal_turn_classification']='progress: implemented four independent host transport stages and verified original-source RTL, full-width converter IDs, regression identity and original target pipeline routes'
+work={'status':'Selected validation complete for four independent host transport stages. Original LatencyPipe models reach the explicit multiple-source arbitration guard. DDR profiles retain the combined timing guard; full multi-model simulators and the matrix remain incomplete.','work_directory':str(w),'selected_validation_complete':True,'full_multiple_fased_supported':False,'full_matrix_complete':False,'build_session_id':73350,'build_terminal':True,'focused_tests_terminal':True,'production_verification_terminal':True,'compiler_sha256':compiler['sha256'],'native_builder_sha256':proof['native_builder_sha256'],'verification':str(w/'verification.json'),'source_rtl_validation_complete':True,'source_rtl_cases':6,'source_rtl_simulation_cycles':144000,'source_rtl_comparison_cycles':143928,'source_rtl_reset_cycles_excluded':72,'unit_combinations':30,'unit_models':108,'unit_exact_helper_replays':828,'unit_atomic_rejections':16,'converter_id_cases':4,'complete_regression_compiles':12,'byte_identical_products':135,'path_only_resource_lists':9,'original_target_profile_probes':10,'actual_production_models':32,'latency_host_models':16,'latency_exact_helper_body_matches':112,'latency_host_pipeline_routes':64,'latency_nasti_axi_leaf_checks':624,'latest_named_target_sweep':copy.deepcopy(new),'latest_named_target_sweep_session_id':61696,'source_rtl_scope':proof['source_build_scope'],'converter_scope':proof['converter_scope']}
+status['multi_fased_host_work']=work
+status['multi_fased_mmio_work']['later_host_transport_implementation']=str(w/'verification.json')
+status['multi_fased_mmio_work']['scope_note']='Immutable e888 MMIO evidence retains its historical host attachment boundary; the later host-transport checkpoint progresses beyond that boundary.'
+status['verified']['independent_fased_host_transport']=str(w/'verification.json');status['verified']['current_compiler_coverage']=str(coverage_path);status['verified']['host_transport_upstream_confirmation']=str(w/'upstream-confirmation.json')
+status['remaining_work']=[x.replace('Complete independent DDR timing engines, per-model generated headers and host-memory/address/ID routing. Allocation, UART/TSI, token/counters, ingress, functional responses, all eight LatencyPipe timing stages and nine MMIO/control stages are implemented. Original latency models reach catalog-bound control and the global control master, then reject atomically before multiple host-memory master attachment. Multiple DDR models still reject before combined timing.','Complete multiple-source host arbitration, response/ID routing through physical platform constraints, per-model generated headers and independent DDR timing. Allocation, UART/TSI, token/counters, ingress, functional responses, eight LatencyPipe timing stages, nine MMIO/control stages and four independent host transport stages are implemented. Original LatencyPipe models now stop atomically before source arbitration. Multiple DDR models still reject before combined timing.') for x in status['remaining_work']]
+status['current_coverage_note']='Only strict bc24 current-compiler named matrix row receipts count. Twelve complete regression compiles and ten partial target/profile probes are separately validated. Historical compiler surveys remain separate. Most of the finite matrix is untested and inventory expansion remains.'
+status['historical_named_target_sweeps']['nitefury-3075b9a3']['terminal_status_scope']='Terminal exit 1 authoritatively observed in this host-transport checkpoint; failures remain eligible.'
+status['storage_deduplication']['host_fir_archive']={'session_id':86318,'verification_session_id':36649,'journal':str(root/'.local/config-matrix/.storage-dedup/fir-archives-20261119-multi-fased-host.jsonl'),'status':'running; only completed compiled-row non-product intermediates selected','restore':'python3 automation/config_matrix/archive_fir_diagnostics.py --restore --journal '+str(root/'.local/config-matrix/.storage-dedup/fir-archives-20261119-multi-fased-host.jsonl')}
+archive=w/'fir-archive-verification.json'
+if archive.exists():
+ a=load(archive);assert a['passed'];status['storage_deduplication']['host_fir_archive'].update(status='passed',verification=str(archive),summary=a['summary'],final_products_verified=a['final_products_verified'])
+up['native_fased_host_transport']={k:proof[k] for k in ['compiler_sha256','host_transport_stages','source_rtl_cases','source_rtl_simulation_cycles','source_rtl_comparison_cycles','source_rtl_reset_cycles_excluded','unit_combinations','unit_models','unit_exact_helper_replays','unit_atomic_rejections','complete_regression_compiles','original_target_profile_probes','actual_production_models','latency_host_models','latency_exact_helper_body_matches','latency_host_pipeline_routes','latency_nasti_axi_leaf_checks','full_multiple_fased_supported','full_matrix_complete']}
+up['native_fased_host_transport'].update(verification=str(w/'verification.json'),scope=proof['production_scope'],source_build_scope=proof['source_build_scope'],comparison_contract=proof['source_rtl_comparison_contract'],converter_scope=proof['converter_scope'],converter_id_cases=4,remaining_boundaries=proof['remaining_boundaries'],upstream_confirmation=str(w/'upstream-confirmation.json'))
+for k in ['native_fased_latency_mmio','native_fased_latency_timing']:up[k]['later_host_transport_implementation']=str(w/'verification.json')
+status_path.write_text(json.dumps(status,indent=2)+'\n');upstream_path.write_text(json.dumps(up,indent=2)+'\n')
+print(json.dumps({'compiler':compiler['sha256'],'coverage':coverage['counts'],'current_survey':new,'historical_nitefury':status['historical_named_target_sweeps']['nitefury-3075b9a3']},indent=2))

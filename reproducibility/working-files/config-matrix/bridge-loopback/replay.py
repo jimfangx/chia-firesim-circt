@@ -1,0 +1,7 @@
+from pathlib import Path
+import json,sys,subprocess
+r=Path('/scratch/jfx/fsim-circt');w=Path(__file__).resolve().parent;sys.path.insert(0,str(r/'automation/config_matrix'));import matrix
+compiler=json.loads((w/'component/compiler.json').read_text());assert matrix.digest(compiler['path'])==compiler['sha256'];source=r/'.local/config-matrix/library-rocket-adapter/direct-reset-corrected/verification.json';old=json.loads(source.read_text());cmd=old['commands'][-1].copy();cmd[0]=compiler['path'];out=w/'direct-reset-native';cmd[cmd.index('--output-dir')+1]=str(out);directory=Path(cmd[1]).parent;inputs={str(directory/name):h for name,h in old['frontend_products'].items()};assert all(matrix.digest(p)==h for p,h in inputs.items())
+with(w/'direct-reset-native.log').open('w')as log:run=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)
+products,error=matrix.complete_files(out,'f2')if run.returncode==0 else({},'native compile failed');text=(w/'direct-reset-native.log').read_text();matrix.write_json(w/'direct-reset-replay.json',{'compiler':compiler,'source_receipt':str(source),'source_receipt_sha256':matrix.digest(source),'input_sha256':inputs,'command':cmd,'returncode':run.returncode,'products':products,'error':error,'bridge_loopback_stage_passed':'Channelized 1 direct CIRCT bridge loopback paths'in text,'log_tail':text[-2000:]});print('Direct reset replay',run.returncode,error,flush=True)
+if run.returncode:print(text[-2000:],flush=True)

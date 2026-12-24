@@ -1,0 +1,594 @@
+--- a/sims/firesim/sim/goldengate-circt/tools/firesim_compile.py
++++ b/sims/firesim/sim/goldengate-circt/tools/firesim_compile.py
+@@ -20,8 +20,12 @@
+ import tempfile
+ import time
+ 
+-
+-VERSION = 1
++import publication_resources
++import verify_blackboxes
++import verify_resource_headers
++
++
++VERSION = 2
+ SUFFIXES = ('.sv', '.memory-origins.json', '.synthesis.xdc',
+             '.implementation.xdc', '.defines.vh', '.const.h', '.const.vh',
+             '.partition.const.h', '.peer2peer.const.yaml')
+@@ -164,7 +168,7 @@
+     names = [base + suffix for suffix in SUFFIXES]
+     if platform == 'f2':
+         names.append(base + '.f2-cpu-stream-protocol.json')
+-    names.append('post-bridge-extraction.json')
++    names.extend(['post-bridge-extraction.json', base + '.dpi-sources.f'])
+     return names
+ 
+ 
+@@ -174,7 +178,14 @@
+         if (old['version'] != VERSION or old['backend'] != 'circt' or
+                 old['request'] != request or set(required) - set(old['outputs'])):
+             return False
+-        expected = set(required) | {path.name for path in output.glob(base + '.*.ipgen.tcl')}
++        payload = old['resource_payload']
++        if not matches(payload):
++            return False
++        payload_record = json.loads(Path(payload['path']).read_text())
++        payload_names = set(payload_record['outputs']) | {base + '.resource-payload.json'}
++        if set(old['payload_outputs']) != payload_names:
++            return False
++        expected = set(required) | payload_names | {path.name for path in output.glob(base + '.*.ipgen.tcl')}
+         protocol = base + '.f2-cpu-stream-protocol.json'
+         if (output / protocol).exists():
+             expected.add(protocol)
+@@ -194,6 +205,10 @@
+         if [item['path'] for item in old['resources']] != paths:
+             return False
+         if any(not matches(item) for item in old['resources']):
++            return False
++        if old['resource_dependencies'] != payload_record['input_sha256']:
++            return False
++        if any(digest(Path(path)) != sha for path, sha in old['resource_dependencies'].items()):
+             return False
+         if set(output.glob(base + '.*.ipgen.tcl')) != {
+                 output / name for name in old['outputs'] if name.endswith('.ipgen.tcl')}:
+@@ -381,6 +396,8 @@
+     receipt = output / '.goldengate-circt-complete.json'
+     with locked(output / '.goldengate-circt.lock'):
+         publisher = record(Path(__file__))
++        helper_records = [record(Path(module.__file__)) for module in
++                          (publication_resources, verify_blackboxes, verify_resource_headers)]
+         try:
+             binary, identity = compiler(options)
+         except BaseException:
+@@ -393,7 +410,8 @@
+         request = dict(compiler=identity, firrtl=record(options.input),
+                        annotations=record(options.annotations), platform=options.platform,
+                        platform_config=options.platform_config, base=options.base,
+-                       output_dir=str(output), flags=flags, publisher=publisher)
++                       output_dir=str(output), flags=flags, publisher=publisher,
++                       resource_helpers=helper_records)
+         required = output_names(options.base, options.platform)
+ 
+         def unchanged():
+@@ -401,6 +419,7 @@
+                     record(options.annotations) == request['annotations'] and
+                     record(binary) == request['compiler']['binary'] and
+                     record(Path(__file__)) == publisher and
++                    all(matches(item) for item in helper_records) and
+                     installation_identity(options.circt_prefix) == identity['configuration']['installation'])
+ 
+         if reusable(receipt, request, output, required, options.base):
+@@ -412,6 +431,12 @@
+ 
+         # A failed or interrupted invocation cannot leave a successful receipt.
+         # Final files remain unchanged until the new compiler invocation succeeds.
++        previous_outputs = {}
++        if receipt.exists():
++            try:
++                previous_outputs = json.loads(receipt.read_text()).get('outputs', {})
++            except (OSError, ValueError, AttributeError):
++                pass
+         receipt.unlink(missing_ok=True)
+         ingestion = output / 'circt-ingestion'
+         if ingestion.is_symlink():
+@@ -428,7 +453,8 @@
+         if not unchanged():
+             raise RuntimeError('compiler inputs changed during compilation; no result was published')
+ 
+-        sources = {name: ingestion / name for name in required}
++        sources = {name: ingestion / name for name in required
++                   if name != options.base + '.dpi-sources.f'}
+         sources['post-bridge-extraction.json'] = ingestion / 'post-bridge-extraction-all.json'
+         protocol = options.base + '.f2-cpu-stream-protocol.json'
+         if (ingestion / protocol).is_file():
+@@ -453,23 +479,36 @@
+                     if path == sources[options.base + '.sv']:
+                         raise ValueError('blackbox list references simulator RTL')
+                     resources.append(record(path))
+-        rtl = output / (options.base + '.sv')
+-        with tempfile.NamedTemporaryFile(dir=output, delete=False) as stream:
+-            temporary = Path(stream.name)
+-            with sources[rtl.name].open('rb') as incoming:
+-                shutil.copyfileobj(incoming, stream)
+-            for item in resources:
+-                with Path(item['path']).open('rb') as incoming:
+-                    shutil.copyfileobj(incoming, stream)
+-                stream.write(b'\n')
+-        if any(not matches(item) for item in resources):
+-            temporary.unlink()
+-            raise RuntimeError('blackbox resource changed during publication')
+-        shutil.copymode(sources[rtl.name], temporary)
+-        temporary.replace(rtl)
++        # Stage typed resources before replacing any public output. The native
++        # resource list also contains C/C++ and memory configuration resources;
++        # only SV compilation units may be appended to the simulator RTL.
++        payload_dir = ingestion / 'publication-payload'
++        payload = publication_resources.stage(options.input, options.annotations,
++                                              ingestion, payload_dir, options.base)
++        payload_names = set(payload['outputs']) | {options.base + '.resource-payload.json'}
++        for name in payload_names:
++            if name in sources and name != options.base + '.sv':
++                raise ValueError('resource collides with compiler collateral: ' + name)
++            sources[name] = payload_dir / name
++        if not unchanged() or any(not matches(item) for item in resources):
++            raise RuntimeError('compiler inputs or resources changed during publication')
++        # Remove only unchanged files owned by the previous receipt. A changed
++        # user file is never silently deleted when a new target drops a resource.
++        stale = []
++        for name, item in previous_outputs.items():
++            if name in sources:
++                continue
++            path = output / name
++            if Path(name).name != name or item.get('path') != str(path):
++                raise ValueError('invalid previous public resource path')
++            if path.exists() or path.is_symlink():
++                if path.is_symlink() or not matches(item):
++                    raise RuntimeError('changed previous resource would be removed: ' + name)
++                stale.append(path)
+         for name, source in sources.items():
+-            if name != rtl.name:
+-                copy_atomic(source, output / name)
++            copy_atomic(source, output / name)
++        for path in stale:
++            path.unlink()
+         for old in output.glob(options.base + '.*.ipgen.tcl'):
+             if old.name not in sources:
+                 old.unlink()
+@@ -478,6 +517,9 @@
+         write_json(receipt, dict(version=VERSION, backend='circt', request=request,
+                                 argv=argv, resources=resources,
+                                 resource_listing=record(listing) if listing.exists() else None,
++                                resource_payload=record(output / (options.base + '.resource-payload.json')),
++                                resource_dependencies=payload['input_sha256'],
++                                payload_outputs=sorted(payload_names),
+                                 outputs={name: record(output / name) for name in sources}))
+ 
+ 
+--- a/sims/firesim/sim/midas/src/main/cc/Makefile
++++ b/sims/firesim/sim/midas/src/main/cc/Makefile
+@@ -55,10 +55,17 @@
+ # Models of FPGA primitives that are used in host-level sim, but not in FPGATop
+ sim_fpga_resource_models := $(v_dir)/BUFGCE.v
+ 
++# The native publisher separates C/C++ resource units from simulator RTL.
++# Retain compatibility with previously generated designs without a source list.
++generated_dpi_list := $(wildcard $(GEN_DIR)/$(GEN_FILE_BASENAME).dpi-sources.f)
++generated_dpi_names := $(if $(generated_dpi_list),$(file <$(generated_dpi_list)))
++generated_dpi_sources := $(addprefix $(GEN_DIR)/,$(generated_dpi_names))
++generated_resource_headers := $(wildcard $(GEN_DIR)/*.h $(GEN_DIR)/*.hh $(GEN_DIR)/*.hpp $(GEN_DIR)/*.hxx $(GEN_DIR)/*.vh $(GEN_DIR)/*.svh)
++
+ emul_dir   := $(midas_dir)/emul
+-emul_h     := $(driver_h) $(bridge_h) $(emul_dir)/simif_emul.h $(emul_dir)/mmio.h $(emul_dir)/mm.h $(midas_dir)/entry.h $(emul_dir)/qsfp.h
++emul_h     := $(generated_dpi_list) $(generated_resource_headers) $(driver_h) $(bridge_h) $(emul_dir)/simif_emul.h $(emul_dir)/mmio.h $(emul_dir)/mm.h $(midas_dir)/entry.h $(emul_dir)/qsfp.h
+ # This includes c sources and static libraries
+-emul_cc    := $(DRIVER) $(bridge_cc) $(emul_dir)/simif_emul.cc $(emul_dir)/mmio.cc $(emul_dir)/mm.cc $(emul_dir)/dpi.cc $(midas_dir)/entry.cc $(emul_dir)/qsfp.cc
++emul_cc    := $(generated_dpi_sources) $(DRIVER) $(bridge_cc) $(emul_dir)/simif_emul.cc $(emul_dir)/mmio.cc $(emul_dir)/mm.cc $(emul_dir)/dpi.cc $(midas_dir)/entry.cc $(emul_dir)/qsfp.cc
+ emul_v     := $(design_vh) $(DESIGN_V) $(sim_fpga_resource_models)
+ 
+ TB := emul
+@@ -66,6 +73,7 @@
+ 
+ SIM_TIMESCALE ?= 1ps/1ps
+ SIM_PREPROC_DEFINES = \
++	+incdir+$(GEN_DIR) \
+ 	+define+CLOCK_PERIOD=$(CLOCK_PERIOD) \
+ 	+define+RANDOMIZE_MEM_INIT \
+ 	+define+RANDOMIZE_REG_INIT \
+--- a/sims/firesim/sim/make/goldengate.mk
++++ b/sims/firesim/sim/make/goldengate.mk
+@@ -102,7 +102,9 @@
+ 	$(verilog_header) $(partition_header) $(peer2peer_map) $(fame_annos) \
+ 	$(GENERATED_DIR)/$(BASE_FILE_NAME).implementation.xdc \
+ 	$(GENERATED_DIR)/$(BASE_FILE_NAME).defines.vh \
+-	$(GENERATED_DIR)/$(BASE_FILE_NAME).memory-origins.json
++	$(GENERATED_DIR)/$(BASE_FILE_NAME).memory-origins.json \
++	$(GENERATED_DIR)/$(BASE_FILE_NAME).dpi-sources.f \
++	$(GENERATED_DIR)/$(BASE_FILE_NAME).resource-payload.json
+ ifeq ($(PLATFORM),f2)
+ goldengate_circt_outputs += $(GENERATED_DIR)/$(BASE_FILE_NAME).f2-cpu-stream-protocol.json
+ endif
+--- /dev/null
++++ b/sims/firesim/sim/goldengate-circt/tools/publication_resources.py
+@@ -0,0 +1,150 @@
++#!/usr/bin/env python3
++"""Stage an audited RTL/resource payload without editing the pinned publisher.
++
++SV packages precede consumers; ordinary module units retain their list order. C/C++ units stay in a
++separate source list; include headers accompany both kinds of consumers.
++Production publisher/cache and metasim build integration remain separate.
++"""
++import argparse
++import json
++from pathlib import Path
++import shutil
++import re
++
++from verify_blackboxes import digest
++from verify_resource_headers import audit, HEADER_SUFFIXES
++
++
++def order_verilog(paths):
++    # Only move compilation units containing package definitions. Ordinary
++    # module source order is retained, and every source body remains intact.
++    stripped = {}
++    providers = {}
++    package_files = []
++    for path in paths:
++        text = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"', ' ',
++                      path.read_text(), flags=re.S)
++        stripped[path] = text
++        names = re.findall(r'\bpackage\s+(?:(?:automatic|static)\s+)?([A-Za-z_$][\w$]*)', text)
++        if names:
++            package_files.append(path)
++        for name in names:
++            if name in providers and providers[name] != path:
++                raise ValueError('Duplicate SV package provider: ' + name)
++            providers[name] = path
++    dependencies = {}
++    for path in package_files:
++        dependencies[path] = {providers[name] for name in
++                              re.findall(r'\b([A-Za-z_$][\w$]*)\s*::', stripped[path])
++                              if name in providers and providers[name] != path}
++    indices = {p: i for i, p in enumerate(paths)}
++    ordered, active, done = [], set(), set()
++    def visit(path):
++        if path in active:
++            raise ValueError('Cyclic SV package dependencies: ' + path.name)
++        if path in done:
++            return
++        active.add(path)
++        for dependency in sorted(dependencies[path], key=indices.get):
++            visit(dependency)
++        active.remove(path)
++        done.add(path)
++        ordered.append(path)
++    for path in package_files:
++        visit(path)
++    ordered.extend(p for p in paths if p not in done)
++    return ordered
++
++
++def stage(source, annotations, candidate, output, base='FireSim-generated'):
++    candidate, output = Path(candidate).resolve(), Path(output).resolve()
++    if not base or base in ('.', '..') or Path(base).name != base:
++        raise ValueError('Base must be a local filename')
++    if output.exists():
++        raise ValueError('Choose a new resource payload directory')
++    verification = audit(source, annotations, candidate, base)
++    if verification['status'] != 'passed':
++        raise ValueError('Unresolved native resources: ' + json.dumps(verification['errors']))
++    listing = candidate / 'firrtl_black_box_resource_files.f'
++    verilog, cpp, headers, auxiliary = [], [], [], []
++    for line in listing.read_text().splitlines() if listing.exists() else []:
++        if not line.strip():
++            continue
++        path = Path(line.strip())
++        if not path.is_absolute():
++            path = candidate / path
++        if path.is_symlink() or path.resolve().parent != candidate:
++            raise ValueError('Resource unit escapes candidate: ' + str(path))
++        path = path.resolve()
++        if path.suffix in {'.v', '.sv'}:
++            verilog.append(path)
++        elif path.suffix in {'.c', '.cc', '.cpp', '.cxx'}:
++            cpp.append(path)
++        elif path.suffix in HEADER_SUFFIXES:
++            headers.append(path)
++        elif path.suffix == '.conf':
++            # Vortex exports custom.mems.conf with its generated memory
++            # configuration. Retain it as an asset, never as source code.
++            auxiliary.append(path)
++        else:
++            raise ValueError('Unclassified compilation-unit resource: ' + str(path))
++    headers.extend(Path(item['path']) for item in verification['header_only_resources'].values())
++    headers = list(dict.fromkeys(headers))
++    original_verilog = list(verilog)
++    verilog = order_verilog(verilog)
++    resources = verilog + cpp + headers + auxiliary
++    if len({p.name for p in resources}) != len(resources):
++        raise ValueError('Duplicate resource basename')
++    reserved = {base + suffix for suffix in ['.sv', '.dpi-sources.f', '.resource-payload.json']}
++    if any(p.name in reserved for p in resources):
++        raise ValueError('Resource collides with published collateral')
++    pins = dict(verification['input_sha256'])
++    pins.update({str(p): digest(p) for p in resources})
++    pins[str(candidate / (base + '.sv'))] = digest(candidate / (base + '.sv'))
++    output.mkdir(parents=True)
++    rtl = output / (base + '.sv')
++    with rtl.open('wb') as stream:
++        stream.write((candidate / (base + '.sv')).read_bytes())
++        for path in verilog:
++            stream.write(path.read_bytes())
++            stream.write(b'\n')
++    for path in cpp + headers + auxiliary:
++        shutil.copyfile(path, output / path.name)
++        if digest(output / path.name) != pins[str(path)]:
++            raise RuntimeError('Resource copy changed bytes: ' + str(path))
++    dpi = output / (base + '.dpi-sources.f')
++    dpi.write_text(''.join(p.name + '\n' for p in cpp))
++    if not all(digest(p) == h for p, h in pins.items()):
++        raise RuntimeError('Native resource changed during staging')
++    record = {
++        'status': 'staged_audited_resource_payload', 'input_sha256': pins,
++        'tool_sha256': digest(__file__),
++        'resource_audit_tool_sha256': verification['verification_tool_sha256'],
++        'verilog_units_in_original_order': [p.name for p in original_verilog],
++        'verilog_units_in_publication_order': [p.name for p in verilog],
++        'separate_c_cpp_units': [p.name for p in cpp],
++        'include_headers': [p.name for p in headers],
++        'auxiliary_resources': [p.name for p in auxiliary],
++        'outputs': {p.name: digest(p) for p in [rtl, dpi] +
++                    [output / p.name for p in cpp + headers + auxiliary]},
++        'scope': 'Isolated RTL/resource payload only. C/C++ sources are never '
++                 'concatenated into SystemVerilog; audited headers and C/C++ '
++                 'sources are copied exactly. Production cache/receipt and '
++                 'metasim source-list integration, conditional include closure, '
++                 'SDK and FPGA correctness are separate checks.',
++        'full_matrix_complete': False}
++    (output / (base + '.resource-payload.json')).write_text(json.dumps(record, indent=2) + '\n')
++    return record
++
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--source', type=Path, required=True)
++    parser.add_argument('--annotations', type=Path, required=True)
++    parser.add_argument('--candidate', type=Path, required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    args = parser.parse_args()
++    result = stage(args.source, args.annotations, args.candidate, args.output)
++    print(result['status'], 'SV units', len(result['verilog_units_in_original_order']),
++          'C/C++ units', len(result['separate_c_cpp_units']),
++          'headers', len(result['include_headers']))
+--- /dev/null
++++ b/sims/firesim/sim/goldengate-circt/tools/verify_resource_headers.py
+@@ -0,0 +1,76 @@
++#!/usr/bin/env python3
++"""Audit compilation units and separately exported blackbox include headers.
++
++The original auditor remains pinned by running sweeps. This additive auditor
++retains its checks for every compilation unit and verifies header collateral
++beside those units without requiring headers to be compiled independently.
++"""
++import argparse
++import json
++from pathlib import Path
++
++import verify_blackboxes
++
++
++HEADER_SUFFIXES = {'.h', '.hh', '.hpp', '.hxx', '.vh', '.svh'}
++
++
++def audit(source, annotations, candidate, base="FireSim-generated"):
++    result = verify_blackboxes.audit(source, annotations, candidate, base)
++    candidate = Path(candidate).resolve()
++    remaining, headers = [], {}
++    for error in result['errors']:
++        filename = error.get('file', '')
++        if (error.get('reason') != 'required source absent or duplicated in resource list'
++                or error.get('paths') != [] or Path(filename).suffix not in HEADER_SUFFIXES):
++            remaining.append(error)
++            continue
++        path = candidate / filename
++        expected = result['required_files'][filename]
++        if not path.is_file() or path.resolve().parent != candidate:
++            remaining.append(dict(error, reason='required include header missing beside compilation units'))
++            continue
++        actual = verify_blackboxes.digest(path)
++        formatting = next((key for key in [
++            'sha256', 'without_terminal_lf_sha256', 'with_compiler_banner_sha256',
++            'with_compiler_banner_without_terminal_lf_sha256']
++            if expected.get(key) == actual), None)
++        if formatting is None:
++            remaining.append({'file': filename, 'reason': 'include header source bytes changed'})
++            continue
++        result['input_sha256'][str(path)] = actual
++        headers[filename] = {'path': str(path), 'sha256': actual,
++                             'source_sha256': expected['sha256'],
++                             'formatting_match': formatting,
++                             'compiled_as_separate_unit': False}
++    result['errors'] = remaining
++    result['status'] = 'passed' if not remaining else 'resource_gap'
++    result['header_only_resources'] = headers
++    result['base_verification_tool_sha256'] = result['verification_tool_sha256']
++    result['verification_tool_sha256'] = verify_blackboxes.digest(__file__)
++    result['scope'] = (
++        'Every bound active source compilation unit remains subject to the original '
++        'resource-list and byte checks. Bound include headers omitted from that list '
++        'must exist beside compilation units with exactly the same admitted source '
++        'bytes/formatting. Missing, changed, escaping or duplicated resources reject. '
++        'Header availability does not prove conditional include resolution, external '
++        'behavior, FAME clock semantics, SDK or FPGA correctness.')
++    assert all(verify_blackboxes.digest(p) == h for p, h in result['input_sha256'].items())
++    return result
++
++
++if __name__ == '__main__':
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--source', type=Path, required=True)
++    parser.add_argument('--annotations', type=Path, required=True)
++    parser.add_argument('--candidate', type=Path, required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    args = parser.parse_args()
++    if args.output.exists():
++        raise ValueError('Choose a new audit output')
++    result = audit(args.source, args.annotations, args.candidate)
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    args.output.write_text(json.dumps(result, indent=2) + '\n')
++    print(result['status'], 'include headers', len(result['header_only_resources']),
++          'errors', result['errors'])
++    raise SystemExit(0 if result['status'] == 'passed' else 1)
+--- /dev/null
++++ b/sims/firesim/sim/goldengate-circt/tools/verify_blackboxes.py
+@@ -0,0 +1,150 @@
++#!/usr/bin/env python3
++"""Audit retained external RTL against a native candidate's actual resource list.
++
++This is a sidecar check. It does not change compiler products or turn a compiler
++return code into an RTL/SDK correctness claim. An instantiated source external
++module requires every source file bound to it, including helper files.
++"""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import re
++
++
++def digest(path):
++    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
++
++
++def audit(source, annotations, candidate, base="FireSim-generated"):
++    source, annotations, candidate = map(lambda p: Path(p).resolve(),
++                                         [source, annotations, candidate])
++    rtl = candidate / (base + '.sv')
++    listing = candidate / 'firrtl_black_box_resource_files.f'
++    pinned = {str(p): digest(p) for p in [source, annotations, rtl]}
++    modules, current = {}, None
++    for line in source.read_text().splitlines():
++        match = re.match(r'^  (module|extmodule)\s+(\S+)\s*:', line)
++        if match:
++            current = match[2] if match[1] == 'extmodule' else None
++            if current:
++                modules[current] = current
++        elif current and (match := re.match(r'^    defname = (\S+)', line)):
++            modules[current] = match[1]
++    rtl_text = rtl.read_text()
++    first_line = rtl_text.partition('\n')[0] + '\n'
++    banner = (first_line.encode() if re.fullmatch(
++        r'// Generated by CIRCT firtool-[A-Za-z0-9.+_-]+\n', first_line) else None)
++    text = re.sub(r'/\*.*?\*/|//[^\n]*', '', rtl_text, flags=re.S)
++    active = {name for name, physical in modules.items()
++              if re.search(r'^\s*' + re.escape(physical) +
++                           r'\s+(?:#\s*\(|[A-Za-z_$][\w$]*\s*\()', text, re.M)}
++    bound, errors, inactive = {}, [], []
++    for row in json.loads(annotations.read_text()):
++        kind = row.get('class')
++        if kind not in ['firrtl.transforms.BlackBoxPathAnno',
++                        'firrtl.transforms.BlackBoxInlineAnno']:
++            continue
++        target = row['target']
++        name = target.split('|', 1)[1] if target.startswith('~') else target.split('.', 1)[1]
++        if name not in modules:
++            errors.append({'target': target, 'reason': 'source target is not an external module'})
++            continue
++        if name not in active:
++            inactive.append(target)
++            continue
++        if kind.endswith('BlackBoxPathAnno'):
++            path = Path(row['path'])
++            if not path.is_absolute():
++                path = source.parent / path
++            path = path.resolve()
++            payload = path.read_bytes()
++            filename = path.name
++            pinned[str(path)] = digest(path)
++        else:
++            filename, payload = row['name'], row['text'].encode()
++        if Path(filename).name != filename or filename in ['', '.', '..']:
++            errors.append({'target': target, 'reason': 'invalid resource basename'})
++            continue
++        value = hashlib.sha256(payload).hexdigest()
++        prior = bound.setdefault(filename, {'sha256': value, 'targets': [],
++                                            'source_kinds': [],
++                                            'without_terminal_lf_sha256':
++                                            hashlib.sha256(payload[:-1]).hexdigest()
++                                            if payload.endswith(b'\n') else None,
++                                            'with_compiler_banner_sha256':
++                                            hashlib.sha256(banner + payload).hexdigest()
++                                            if banner and filename.endswith(('.v', '.sv')) else None,
++                                            'with_compiler_banner_without_terminal_lf_sha256':
++                                            hashlib.sha256(banner + payload[:-1]).hexdigest()
++                                            if banner and filename.endswith(('.v', '.sv')) and payload.endswith(b'\n') else None})
++        if prior['sha256'] != value:
++            errors.append({'file': filename, 'reason': 'conflicting source contents'})
++        prior['targets'].append(target)
++        prior['source_kinds'].append(kind)
++    emitted = {}
++    if listing.exists():
++        pinned[str(listing)] = digest(listing)
++        for line in listing.read_text().splitlines():
++            if not line.strip():
++                continue
++            path = Path(line.strip())
++            if not path.is_absolute():
++                path = candidate / path
++            path = path.resolve()
++            if not path.is_file():
++                errors.append({'file': str(path), 'reason': 'listed file missing'})
++                continue
++            pinned[str(path)] = digest(path)
++            emitted.setdefault(path.name, []).append(str(path))
++    elif bound:
++        errors.append({'reason': 'required resource list missing'})
++    for filename, expected in bound.items():
++        paths = emitted.get(filename, [])
++        if len(paths) != 1:
++            errors.append({'file': filename, 'reason': 'required source absent or duplicated in resource list',
++                           'paths': paths})
++        elif digest(paths[0]) != expected['sha256']:
++            # Admit only the two observed exporter formatting changes. The
++            # banner must exactly match this candidate's native compiler banner;
++            # arbitrary comment insertion, trimming or body edits still fail.
++            actual = digest(paths[0])
++            if actual == expected['without_terminal_lf_sha256']:
++                expected['export_removed_terminal_lf'] = True
++            elif actual == expected['with_compiler_banner_sha256']:
++                expected['export_added_compiler_banner'] = True
++            elif actual == expected['with_compiler_banner_without_terminal_lf_sha256']:
++                expected['export_added_compiler_banner'] = True
++                expected['export_removed_terminal_lf'] = True
++            else:
++                errors.append({'file': filename, 'reason': 'source bytes changed'})
++    assert all(digest(p) == h for p, h in pinned.items()), 'Input changed during resource audit'
++    return {'status': 'passed' if not errors else 'resource_gap',
++            'active_source_external_modules': sorted(active), 'required_files': bound,
++            'inactive_source_annotation_targets': sorted(set(inactive)),
++            'emitted_files': emitted, 'errors': errors, 'input_sha256': pinned,
++            'native_compiler_banner': banner.decode().rstrip('\n') if banner else None,
++            'verification_tool_sha256': digest(__file__),
++            'scope': 'Every source file bound to an original external definition instantiated in candidate RTL must occur once in its actual resource list with identical bytes, except one removed terminal LF and/or exactly this native compiler banner prefixed to Verilog collateral. Each observed formatting change is recorded; no other body, comment or whitespace normalization admitted. Inactive source annotations are explicitly reported. Does not prove external behavior, FAME clock semantics, SDK or FPGA correctness.',
++            'full_matrix_complete': False}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument('--source', type=Path, required=True)
++    parser.add_argument('--annotations', type=Path, required=True)
++    parser.add_argument('--candidate', type=Path, required=True)
++    parser.add_argument('--output', type=Path, required=True)
++    args = parser.parse_args()
++    if args.output.exists():
++        raise ValueError('Choose a new audit output')
++    result = audit(args.source, args.annotations, args.candidate)
++    args.output.parent.mkdir(parents=True, exist_ok=True)
++    args.output.write_text(json.dumps(result, indent=2) + '\n')
++    print(result['status'], 'required files', len(result['required_files']),
++          'errors', result['errors'])
++    return 0 if result['status'] == 'passed' else 1
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())

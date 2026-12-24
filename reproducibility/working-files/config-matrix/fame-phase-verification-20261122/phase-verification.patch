@@ -1,0 +1,60 @@
+--- a/sims/firesim/sim/goldengate-circt/tools/goldengate.cpp
++++ b/sims/firesim/sim/goldengate-circt/tools/goldengate.cpp
+@@ -2998,7 +2998,7 @@
+             failed(goldengate::transferFAMEPortDebugTargets(
+                 circuit, rename.oldModel, rename.newModel, error))))
+           return fail("FAME input debug target transfer: " + error);
+-      if (failed(mlir::verify(*module)))
++      if (emitDebugSnapshots && failed(mlir::verify(*module)))
+         return fail("FAME data channel produced invalid FIRRTL IR");
+       llvm::SmallString<256> dataIRPath(outputDir);
+       llvm::SmallString<256> dataAnnotationPath(outputDir);
+@@ -3058,7 +3058,7 @@
+       if (failed(goldengate::rewriteFAMEFiredStates(
+               dataModel, thisInput, error)))
+         return fail("FAME input fired state: " + error);
+-      if (failed(mlir::verify(*module)))
++      if (emitDebugSnapshots && failed(mlir::verify(*module)))
+         return fail("FAME input controls produced invalid FIRRTL IR");
+       llvm::SmallString<256> dataControlIRPath(outputDir);
+       llvm::sys::path::append(dataControlIRPath,
+@@ -3074,6 +3074,10 @@
+       ++channelIndex;
+       }
+ 
++      // Baseline compilation verifies the whole circuit at phase boundaries;
++      // scanning every untouched target definition twice per channel makes
++      // large traced models prohibitively expensive. Debug snapshots retain
++      // the per-channel checks above as well as this complete phase check.
+       // Retain the input-only cycle equation as a verified intermediate
+       // boundary before any output is converted. The output must join this
+       // equation when its fired and valid rules are installed.
+@@ -3249,7 +3253,7 @@
+             (!rename.oldModel.empty() && failed(goldengate::transferFAMEPortDebugTargets(
+                 circuit, rename.oldModel, rename.newModel, error)))))
+           return fail("FAME output debug target transfer: " + error);
+-      if (failed(mlir::verify(*module)))
++      if (emitDebugSnapshots && failed(mlir::verify(*module)))
+         return fail("FAME output produced invalid FIRRTL IR");
+       llvm::SmallString<256> outputIRPath(outputDir), outputAnnotationPath(outputDir);
+       llvm::sys::path::append(outputIRPath,
+@@ -3294,7 +3298,7 @@
+               clockModel, convertedInputs, convertedOutputs, clockGroup->name,
+               error)))
+         return fail("FAME output cycle completion: " + error);
+-      if (failed(mlir::verify(*module)))
++      if (emitDebugSnapshots && failed(mlir::verify(*module)))
+         return fail("FAME output controls produced invalid FIRRTL IR");
+       llvm::SmallString<256> outputControlIRPath(outputDir);
+       llvm::sys::path::append(outputControlIRPath,
+@@ -3307,6 +3311,10 @@
+       llvm::outs() << "Added CIRCT FAME output controls for "
+                    << outputChannel->name << " in " << outputControlIRPath << '\n';
+       }
++      // Check the entire output phase before another transform can consume
++      // its results, including when intermediate snapshots are disabled.
++      if (failed(mlir::verify(*module)))
++        return fail("FAME output controls produced invalid FIRRTL IR");
+       // Direct bridge paths have no model binding. SFC channelizes those
+       // separately from transformed model inputs/outputs, before channel queues.
+       unsigned bridgeLoopbacks = 0;

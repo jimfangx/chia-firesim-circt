@@ -1,0 +1,194 @@
+{
+  "alias_exclusions": {
+    "chipyard.ChipLikeClockingRocketConfig": "chipyard.RocketConfig"
+  },
+  "case_count": 1258,
+  "changed_axes": {
+    "asserts": 162,
+    "counter": 31,
+    "memory": 188,
+    "nic_mode": 18,
+    "prints": 6,
+    "ram": 118,
+    "threading": 58
+  },
+  "compiler": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261213/goldengate-circt",
+  "compiler_sha256": "9e27a73009df966ea6a85fff120901e751ebf19eae50b760f0e60f90b3ab71eb",
+  "estimated_serial_seconds": 158397,
+  "families": {
+    "core_and_vector": 248,
+    "counters_and_blockdev": 140,
+    "external_and_debug": 213,
+    "memory_topology": 209,
+    "network_and_io": 173,
+    "partition_and_clocks": 167,
+    "trace_and_interconnect": 108
+  },
+  "history": {
+    "executed_effective": 732,
+    "executed_raw": 841,
+    "planned_effective": 0
+  },
+  "history_sha256": "149ada2e9ee1289ec1d22d03dc95fce6afce0ba9c7cf2354417e3cb780dd6920",
+  "manifest_sha256": "7b1f45715c2d63df7f77dc008bc2d21f900300e81add51f18c736fd55a16ed55",
+  "memory_models": {
+    "fcfs": 313,
+    "frfcfs": 500,
+    "latency_pipe": 297,
+    "no_fased": 148
+  },
+  "model_counts": {
+    "0": 148,
+    "1": 893,
+    "2": 169,
+    "3": 26,
+    "5": 22
+  },
+  "new_pairs": 5328,
+  "new_triples": 5140,
+  "options": {
+    "asserts": {
+      "WithSynthAsserts": 1081,
+      "default": 177
+    },
+    "counter": {
+      "WithAutoCounter": 41,
+      "WithAutoCounterPrintf": 66,
+      "default": 1151
+    },
+    "ila": {
+      "default": 1258
+    },
+    "memory": {
+      "FCFS16GBQuadRank": 77,
+      "FCFS16GBQuadRankLLC4MB": 78,
+      "FCFS8GBQuadRank": 78,
+      "FCFS8GBQuadRankLLC4MB": 80,
+      "FRFCFS16GBQuadRank": 75,
+      "FRFCFS16GBQuadRankBankedLLC4MB": 52,
+      "FRFCFS16GBQuadRankLLC4MB": 69,
+      "FRFCFS64GBQuadRank": 47,
+      "FRFCFS64GBQuadRankBankedLLC4MB": 58,
+      "FRFCFS64GBQuadRankLLC4MB": 51,
+      "FRFCFS8GBQuadRank": 74,
+      "FRFCFS8GBQuadRankLLC4MB": 74,
+      "LBP32R32W": 62,
+      "LBP32R32WLLC4MB": 235,
+      "default": 148
+    },
+    "nic_mode": {
+      "loopback": 45,
+      "normal": 1213
+    },
+    "prints": {
+      "WithPrintfSynthesis": 164,
+      "default": 1094
+    },
+    "ram": {
+      "WithMultiCycleRamModels": 1010,
+      "default": 248
+    },
+    "threading": {
+      "WithModelMultiThreading": 654,
+      "default": 604
+    }
+  },
+  "pairs": 581,
+  "planning_seconds": 158400,
+  "platforms": [
+    "corigin",
+    "f1",
+    "f2",
+    "nitefury",
+    "u200",
+    "u250",
+    "u280",
+    "v80",
+    "vcu118",
+    "vitis"
+  ],
+  "rows_by_platform": {
+    "corigin": 117,
+    "f1": 132,
+    "f2": 130,
+    "nitefury": 121,
+    "u200": 131,
+    "u250": 136,
+    "u280": 130,
+    "v80": 126,
+    "vcu118": 118,
+    "vitis": 117
+  },
+  "skipped": {
+    "chipyard.BoomV4TraceGenConfig/vitis": "no successful input/board baseline within host capacity in inventory",
+    "chipyard.LoopbackNICLargeBoomV3Config/vitis": "no successful input/board baseline within host capacity in inventory",
+    "chipyard.LoopbackNICRocketConfig/vitis": "no successful input/board baseline within host capacity in inventory",
+    "chipyard.MultiSimLLCChipletRocketConfig/nitefury": "no successful input/board baseline within host capacity in inventory",
+    "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig/vitis": "no successful input/board baseline within host capacity in inventory",
+    "chipyard.MultiSimSymmetricChipletRocketConfig/vitis": "no successful input/board baseline within host capacity in inventory",
+    "chipyard.NonBlockingTraceGenL2RingConfig/vitis": "no successful input/board baseline within host capacity in inventory",
+    "firechip.chip.FireSimCIRCTInstrumentedRocketConfig/corigin": "no successful input/board baseline within host capacity in inventory",
+    "firechip.chip.FireSimCIRCTInstrumentedRocketConfig/nitefury": "no successful input/board baseline within host capacity in inventory",
+    "firechip.chip.FireSimCIRCTInstrumentedRocketConfig/vcu118": "no successful input/board baseline within host capacity in inventory",
+    "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig/corigin": "no successful input/board baseline within host capacity in inventory",
+    "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig/nitefury": "no successful input/board baseline within host capacity in inventory",
+    "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig/vcu118": "no successful input/board baseline within host capacity in inventory",
+    "firechip.chip.FireSimLeanGemminiPrintfRocketConfig/corigin": "no successful input/board baseline within host capacity in inventory",
+    "firechip.chip.FireSimLeanGemminiPrintfRocketConfig/nitefury": "no successful input/board baseline within host capacity in inventory",
+    "firechip.chip.FireSimLeanGemminiPrintfRocketConfig/vcu118": "no successful input/board baseline within host capacity in inventory",
+    "freechips.rocketchip.system.QuadChannelBenchmarkConfig/vcu118": "no successful input/board baseline within host capacity in inventory"
+  },
+  "stages": {
+    "interaction": 284,
+    "scheduler_control": 188,
+    "single_change": 393,
+    "stress": 393
+  },
+  "status": "prepared",
+  "target_platform_pairs": 393,
+  "targets": {
+    "chipyard.AES256ECBRocketConfig": 35,
+    "chipyard.AsyncResetRocketConfig": 37,
+    "chipyard.BlockDeviceModelRocketConfig": 37,
+    "chipyard.BoomV4TraceGenConfig": 23,
+    "chipyard.CVA6Config": 36,
+    "chipyard.CustomIOChipTopRocketConfig": 36,
+    "chipyard.DMAV256D256RocketConfig": 36,
+    "chipyard.DSPV256D128ShuttleConfig": 37,
+    "chipyard.DualSmallBoomV3Config": 35,
+    "chipyard.GCDExternallyClockedRocketConfig": 36,
+    "chipyard.GPIORocketConfig": 37,
+    "chipyard.LargeBoomAndRocketWithControlCoreConfig": 34,
+    "chipyard.LargeNVDLARocketConfig": 36,
+    "chipyard.LeanGemminiPrintfRocketConfig": 34,
+    "chipyard.LoopbackNICLargeBoomV3Config": 31,
+    "chipyard.LoopbackNICRocketConfig": 32,
+    "chipyard.MMIOScratchpadOnlyRocketConfig": 30,
+    "chipyard.ManyMMIOAcceleratorRocketConfig": 37,
+    "chipyard.MultiSimLLCChipletRocketConfig": 30,
+    "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig": 33,
+    "chipyard.MultiSimSymmetricChipletRocketConfig": 33,
+    "chipyard.MulticlockRocketConfig": 34,
+    "chipyard.NonBlockingTraceGenL2RingConfig": 25,
+    "chipyard.RV32RocketConfig": 36,
+    "chipyard.ReRoCCTestConfig": 36,
+    "chipyard.SV48RocketConfig": 34,
+    "chipyard.ScratchpadOnlyRocketConfig": 28,
+    "chipyard.ZstdCompressorRocketConfig": 36,
+    "firechip.chip.FireSimCIRCTInstrumentedRocketConfig": 23,
+    "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig": 26,
+    "firechip.chip.FireSimLeanGemminiPrintfRocketConfig": 24,
+    "firechip.chip.FireSimNoMemPortConfig": 30,
+    "freechips.rocketchip.system.CloneTileConfig": 26,
+    "freechips.rocketchip.system.DefaultBufferlessConfig": 26,
+    "freechips.rocketchip.system.DualBankConfig": 24,
+    "freechips.rocketchip.system.DualChannelDualBankConfig": 26,
+    "freechips.rocketchip.system.HeterogeneousTileExampleConfig": 27,
+    "freechips.rocketchip.system.QuadChannelBenchmarkConfig": 22,
+    "freechips.rocketchip.unittest.AMBAUnitTestConfig": 20,
+    "freechips.rocketchip.unittest.TLWidthUnitTestConfig": 20,
+    "freechips.rocketchip.unittest.TLXbarUnitTestConfig": 20
+  },
+  "timing": "Per case, 1.22 times the slower of the target median and the platform baseline plus 4s. Serial estimate only.",
+  "wall_budget_seconds": 172800
+}

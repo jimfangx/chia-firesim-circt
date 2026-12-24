@@ -1,0 +1,33 @@
+{
+  "target": "saturn_shuttle",
+  "command": [
+    "/scratch/jfx/fsim-circt/.local/goldengate-circt-tests/goldengate-circt",
+    "/scratch/jfx/f2-sfc-goldens/saturn_shuttle/attempt-20261021T134041Z-08d813d4/inputs/firechip.chip.FireSim.FireSimGENV256D128ShuttleConfig.sfc.fir",
+    "--annotation-file",
+    "/scratch/jfx/f2-sfc-goldens/saturn_shuttle/attempt-20261021T134041Z-08d813d4/inputs/firechip.chip.FireSim.FireSimGENV256D128ShuttleConfig.anno.json",
+    "--output-dir",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/f2-runtime-audit-20261223/saturn_shuttle",
+    "--compile-baseline",
+    "--platform-config",
+    "WithAutoILA_FRFCFS16GBQuadRankLLC4MB_BaseF2Config",
+    "--output-filename-base",
+    "FireSim-generated"
+  ],
+  "reference": "/scratch/jfx/f2-circt-candidates/saturn_shuttle/attempt-20261103T110707Z-07bf12ff/manifest.json",
+  "compiler": "6732bc691213994a6e6735b8e22617760a4b8c29085ff9c3e0d76ff8cf811bcc",
+  "returncode": 0,
+  "seconds": 51.06860971450806,
+  "matches": {
+    "FireSim-generated.const.h": false,
+    "FireSim-generated.const.vh": false,
+    "FireSim-generated.defines.vh": true,
+    "FireSim-generated.implementation.xdc": false,
+    "FireSim-generated.memory-origins.json": false,
+    "FireSim-generated.partition.const.h": true,
+    "FireSim-generated.peer2peer.const.yaml": false,
+    "FireSim-generated.raw.sv": null,
+    "FireSim-generated.sv": false,
+    "FireSim-generated.synthesis.xdc": true
+  },
+  "current_rtl": "be0ad7240b1a40d0f92c81493af9f9b0da986ee1b8dbdc9c2a868c072234b367"
+}

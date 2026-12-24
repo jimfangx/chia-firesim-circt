@@ -1,0 +1,59 @@
+{
+  "empty_files": [
+    "fpga-managed-shell/remaining-baseline-terminal.json",
+    "large64-3c7-Vitis13-continuation-20261123/verification.json",
+    "vitis-multi-fased-crossbar/current-baseline-terminal.json"
+  ],
+  "executed_records_by_format": {
+    ".csv": 22,
+    ".json": 1819,
+    ".jsonl": 1934
+  },
+  "executed_records_by_target": {
+    "chipyard.LargeSPIFlashROMRocketConfig": 471,
+    "chipyard.MultiSimLLCChipletRocketConfig": 440,
+    "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig": 288,
+    "chipyard.MultiSimSymmetricChipletRocketConfig": 288,
+    "chipyard.Radiance4CFP16ClusterSynConfig": 153,
+    "chipyard.Radiance8B8WFP16ClusterConfig": 135,
+    "chipyard.RadianceBigLittleClusterConfig": 135,
+    "chipyard.RadianceBigLittleClusterSynConfig": 133,
+    "chipyard.RadianceClusterSmem16KConfig": 137,
+    "chipyard.RadianceClusterSynConfig": 137,
+    "chipyard.RadianceFP16ClusterSynConfig": 135,
+    "chipyard.RadianceTwoClustersSmem16KConfig": 133,
+    "chipyard.TetheredChipLikeRocketConfig": 44,
+    "chipyard.V4096Ara2LaneShuttleConfig": 197,
+    "chipyard.VerilatorCITetheredChipLikeRocketConfig": 44,
+    "chipyard.VirgoFP16Config": 120,
+    "chipyard.VirgoFP16SynConfig": 120,
+    "chipyard.VirgoFlashConfig": 163,
+    "chipyard.VirgoHopperConfig": 126,
+    "chipyard.VirgoHopperSynConfig": 126,
+    "chipyard.VirgoSynConfig": 122,
+    "firechip.chip.FireSimLargeBoomSV39CospikeConfig": 122,
+    "firechip.chip.FireSimSmallSystemConfig": 6
+  },
+  "files_scanned": {
+    ".csv": 1,
+    ".json": 37091,
+    ".jsonl": 95
+  },
+  "input_aliases": [
+    [
+      "chipyard.VirgoConfig",
+      "chipyard.VirgoFlashConfig"
+    ],
+    [
+      "firechip.chip.FireSimLargeBoomCospikeConfig",
+      "firechip.chip.FireSimLargeBoomSV39CospikeConfig"
+    ]
+  ],
+  "key_counts": {
+    "executed_effective": 609,
+    "executed_raw": 609,
+    "planned_effective": 180
+  },
+  "parse_errors": [],
+  "unparsed_platform_profiles": {}
+}

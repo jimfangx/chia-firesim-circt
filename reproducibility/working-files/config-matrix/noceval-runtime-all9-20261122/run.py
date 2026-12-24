@@ -1,0 +1,17 @@
+from pathlib import Path
+import json,hashlib,subprocess
+root=Path('/scratch/jfx/fsim-circt');out=Path(__file__).resolve().parent;baseline=root/'.local/config-matrix/noceval-native-baselines-20261122';first=root/'.local/config-matrix/noceval-public-runtime-20261122';D=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();load=lambda p:json.loads(Path(p).read_text());receipt=load(baseline/'first9-verification.json');assert receipt['status']=='passed_native_SDK_resources_nonadapter_fidelity';assert load(first/'verification.json')['status']=='passed';tools=[root/'automation/config_matrix'/n for n in ['noceval_runtime.py','noceval_control.py','noceval_backend.py','noceval_frontend.py','source_backend_sdk.py']];tools += [p for p in (root/'automation/config_matrix/reference/noceval').iterdir() if p.is_file()];pins={str(p):D(p) for p in [Path(__file__),baseline/'first9-verification.json',first/'verification.json',*tools]};record={'status':'running','input_sha256':pins,'cases':[],'scope':'All nine original NoCEval configurations: exact-cell native compiler control snapshots, literal original source backend, production host runtime, SDK GroundTest factory and actual F2 driver links. Binaries inspected but never executed. Full-network runtime proofs and other platform/option axes remain separate.','full_matrix_complete':False}
+def save():
+ assert all(D(p)==h for p,h in pins.items());(out/'verification.json').write_text(json.dumps(record,indent=2)+'\n')
+def inspect(directory,target):
+ d=load(directory/'verification.json');assert d['status']=='passed' and d['f2_driver']['executed'] is False and not d['fpga_opened'];assert all(D(p)==h for p,h in d['input_sha256'].items());binary=Path(d['f2_driver']['path']);assert D(binary)==d['f2_driver']['sha256'];symbols=subprocess.check_output(['nm','-C',str(binary)],text=True);need=['source_noceval::evaluate','VNoCEvalSourceTop','__wrap_ingress_tick','ingress_tick','egress_tick','firesim_top_t::simulation_run','fpga_pci_attach','fpga_mgmt_init','groundtest_t::tick'];assert all(s in symbols for s in need),[s for s in need if s not in symbols];return {'target':target,'runtime_receipt':str(directory/'verification.json'),'runtime_receipt_sha256':D(directory/'verification.json'),'driver_sha256':D(binary),'endpoints':len(d['metadata']['endpoints']),'groundtest':d['groundtest'],'required_symbols_found':need,'binary_executed':False}
+save()
+for row in sorted(receipt['rows'],key=lambda x:x['target']):
+ target=row['target'];name=target.rsplit('.',1)[-1];rowpath=baseline/'rows'/row['row_id']/'result.json';native=load(rowpath);assert native['status']=='compiled' and native['platform']=='f2';pins[str(rowpath)]=D(rowpath)
+ if name=='EvalTestConfig00':directory=first
+ else:
+  directory=out/name;cmd=['python3',str(root/'automation/config_matrix/noceval_runtime.py'),'--elaboration',native['input_dir'],'--candidate',str(rowpath.parent/'candidate'),'--output',str(directory),'--jobs','1','--build-f2-driver'];
+  with (out/(name+'.log')).open('w') as log:r=subprocess.run(cmd,cwd=root,stdout=log,stderr=subprocess.STDOUT)
+  assert r.returncode==0,(out/(name+'.log')).read_text()[-2500:]
+ record['cases'].append(inspect(directory,target));save();print(name,'actual F2 driver link verified',flush=True)
+record.update(status='passed',all_invocations_finished=True,verified_targets=len(record['cases']));assert record['verified_targets']==9;save()

@@ -1,0 +1,5 @@
+from pathlib import Path
+import subprocess,xml.etree.ElementTree as E,json
+root=Path('/scratch/jfx/fsim-circt');out=Path(__file__).resolve().parent
+for name,field in [('instance','bit field=1;'),('static','static bit field=1;')]:
+ source=out/(name+'.sv');source.write_text('class Dead;'+field+' endclass\nmodule Probe(input logic clk,input logic rst,input logic a,output logic y);assign y=a;endmodule\n');xml=out/(name+'.xml');cmd=[str(root/'.conda-env/bin/verilator'),'--xml-only','--flatten','--top-module','Probe','--Mdir',str(out/name),'--xml-output',str(xml),str(source)];r=subprocess.run(cmd,capture_output=True,text=True);assert r.returncode==0,r.stderr;tree=E.parse(xml);classes=tree.findall('.//class');print(name,'classes',[dict(c.attrib) for c in classes]);print('classvars',[dict(v.attrib) for c in classes for v in c.iter('var')]);print('topvars',[dict(v.attrib) for v in tree.findall('netlist/module/var')]);print('outsideclass tags',[(e.tag,dict(e.attrib)) for e in tree.findall('netlist/*') if e.tag not in ['module','typetable','class']])

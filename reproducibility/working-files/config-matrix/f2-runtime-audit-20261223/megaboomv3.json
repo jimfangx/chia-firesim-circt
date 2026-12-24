@@ -1,0 +1,33 @@
+{
+  "target": "megaboomv3",
+  "command": [
+    "/scratch/jfx/fsim-circt/.local/goldengate-circt-tests/goldengate-circt",
+    "/scratch/jfx/f2-sfc-goldens/megaboomv3/attempt-20261021T133007Z-c3ba73a8/inputs/firechip.chip.FireSim.WithDefaultFireSimBridges_WithFireSimTestChipConfigTweaks_chipyard.MegaBoomV3Config.sfc.fir",
+    "--annotation-file",
+    "/scratch/jfx/f2-sfc-goldens/megaboomv3/attempt-20261021T133007Z-c3ba73a8/inputs/firechip.chip.FireSim.WithDefaultFireSimBridges_WithFireSimTestChipConfigTweaks_chipyard.MegaBoomV3Config.anno.json",
+    "--output-dir",
+    "/scratch/jfx/fsim-circt/.local/config-matrix/f2-runtime-audit-20261223/megaboomv3",
+    "--compile-baseline",
+    "--platform-config",
+    "WithAutoILA_FRFCFS16GBQuadRankLLC4MB_BaseF2Config",
+    "--output-filename-base",
+    "FireSim-generated"
+  ],
+  "reference": "/scratch/jfx/f2-circt-candidates/megaboomv3/attempt-20261103T110351Z-20c2f032/manifest.json",
+  "compiler": "6732bc691213994a6e6735b8e22617760a4b8c29085ff9c3e0d76ff8cf811bcc",
+  "returncode": 0,
+  "seconds": 105.63089537620544,
+  "matches": {
+    "FireSim-generated.const.h": false,
+    "FireSim-generated.const.vh": false,
+    "FireSim-generated.defines.vh": true,
+    "FireSim-generated.implementation.xdc": false,
+    "FireSim-generated.memory-origins.json": false,
+    "FireSim-generated.partition.const.h": true,
+    "FireSim-generated.peer2peer.const.yaml": false,
+    "FireSim-generated.raw.sv": null,
+    "FireSim-generated.sv": false,
+    "FireSim-generated.synthesis.xdc": true
+  },
+  "current_rtl": "b6b69d0963137dc55b3fe45b50217e6717c1a785caa32a342c74d00d62518529"
+}

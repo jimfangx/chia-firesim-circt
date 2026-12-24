@@ -1,0 +1,29 @@
+*** Begin Patch
+*** Update File: /scratch/jfx/fsim-circt/sims/firesim/sim/goldengate-circt/lib/Support/SimulatorRTL.cpp
+@@
+-    std::function<void(hw::HWModuleOp, std::string)> visit =
+-        [&](hw::HWModuleOp mod, std::string path) {
++    std::function<void(hw::HWModuleOp, std::string, bool)> visit =
++        [&](hw::HWModuleOp mod, std::string path, bool supportedPath) {
+       if (!active.insert(mod.getName()).second) { invalidHierarchy = true; return; }
+-      if (mod == parent) paths.push_back(path);
++      // ExportVerilog can represent non-plain instance names elsewhere in
++      // the design (for example channels named after target cover labels).
++      // They do not affect this memory's hierarchical paths. Reject only
++      // when an unsupported name actually occurs on its ancestry.
++      if (mod == parent) {
++        if (supportedPath) paths.push_back(path);
++        else invalidHierarchy = true;
++      }
+@@
+-        if (!plainVerilogIdentifier(instance.getInstanceName())) {
+-          invalidHierarchy = true; continue;
+-        }
+-        visit(child, path + "." + instance.getInstanceName().str());
++        visit(child, path + "." + instance.getInstanceName().str(),
++              supportedPath && plainVerilogIdentifier(instance.getInstanceName()));
+@@
+-    visit(top, hw::getVerilogModuleName(top).str());
++    visit(top, hw::getVerilogModuleName(top).str(),
++          plainVerilogIdentifier(hw::getVerilogModuleName(top)));
+*** End Patch

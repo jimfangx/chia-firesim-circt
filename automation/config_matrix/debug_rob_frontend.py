@@ -74,8 +74,10 @@ def sources(directory):
     PeekPokeBridge(stepClock, dummy, peekPokeSignals.toSeq: _*)
   }''')
     (directory / 'FireSim.scala').write_text(text)
+    prototypes = fire_source.with_name('FireSimClonePrototypes.scala')
+    (directory / prototypes.name).write_text(prototypes.read_text())
     (directory / REFERENCE.name).write_text(REFERENCE.read_text())
-    return [original, fire_source] + [ROOT / name for name in REVIEWED_SOURCES]
+    return [original, fire_source, prototypes] + [ROOT / name for name in REVIEWED_SOURCES]
 
 
 def build(args):

@@ -10,6 +10,7 @@ import chisel3.experimental.{annotate}
 import freechips.rocketchip.prci._
 import freechips.rocketchip.subsystem._
 import org.chipsalliance.cde.config.{Field, Parameters}
+import org.chipsalliance.diplomacy.lazymodule.FireSimClonePrototypes
 import freechips.rocketchip.tile.{RocketTile}
 import boom.v3.common.{BoomTile}
 import freechips.rocketchip.util.property
@@ -141,7 +142,11 @@ class FireSim(implicit val p: Parameters) extends RawModule with HasHarnessInsta
   chiptops.foreach {
     case c: ChipTop => c.lazySystem match {
       case ls: InstantiatesHierarchicalElements => {
-        if (p(FireSimMultiCycleRegFile)) ls.totalTiles.values.map {
+        // A cloned tile shares its prototype's module definition. Accessing
+        // the clone's module here would construct a second Chisel module.
+        lazy val prototypes = ls.totalTiles.valuesIterator
+          .map(tile => FireSimClonePrototypes(tile)).toSeq.distinct
+        if (p(FireSimMultiCycleRegFile)) prototypes.foreach {
           case r: RocketTile => {
             annotate(MemModelAnnotation(r.module.core.rocketImpl.rf.rf))
             // TODO: currently, fpu mem. model optimizations are broken with model multi-threading so disable for now
@@ -158,12 +163,12 @@ class FireSim(implicit val p: Parameters) extends RawModule with HasHarnessInsta
           }
           case _ =>
         }
-        if (p(FireSimFAME5)) ls.totalTiles.values.map {
+        if (p(FireSimFAME5)) prototypes.foreach {
           case b: BoomTile =>
             annotate(EnableModelMultiThreadingAnnotation(b.module))
           case r: RocketTile =>
             annotate(EnableModelMultiThreadingAnnotation(r.module))
-          case _ => Nil
+          case _ =>
         }
       }
       case _ =>

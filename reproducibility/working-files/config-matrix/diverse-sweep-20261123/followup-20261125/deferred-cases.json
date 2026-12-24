@@ -1,0 +1,342 @@
+[
+  {
+    "case_id": "4e3741a6ca525c4c7e977a674fc544b9d80a0be1137bfdf8ad215b470a266c2b",
+    "diagnostic": "Caused by: chisel3.package$ChiselException: Error: attempted to instantiate a Module without wrapping it in Module().",
+    "disposition": "frontend_chisel_elaboration",
+    "index": 80,
+    "platform": "f2",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/da5ae6d8d48df656803a7391285638f2ad521a203ce5d177a205a5f97dc9a317/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/4e3741a6ca525c4c7e977a674fc544b9d80a0be1137bfdf8ad215b470a266c2b.log",
+    "target": "chipyard.Cloned64MegaBoomV3Config"
+  },
+  {
+    "case_id": "d783ab3e7828c18a2bec05d45245734145d323458691d292c13ef25b4aada407",
+    "diagnostic": "make: vitis_hls: No such file or directory",
+    "disposition": "frontend_missing_hls",
+    "index": 82,
+    "platform": "f2",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/139081918d085c63951d25c5349f61c323b7e5018effd58ad1ebde2a82345caa/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/d783ab3e7828c18a2bec05d45245734145d323458691d292c13ef25b4aada407.log",
+    "target": "chipyard.GCDHLSRocketConfig"
+  },
+  {
+    "case_id": "7d68bf3875543b9db9524eab50d1510ed04419b5da8698b80b7801dbac9e4645",
+    "diagnostic": "goldengate-circt: FAME data selection: FAME output tracerv_tiletrace_trace_retiredinsns_0_tval has unresolved combinational dependencies: port=tracerv_tiletrace_trace_retiredinsns_0_tval cause=Rocket:external DebugROBPopTrace",
+    "disposition": "source_DebugROB_DPI_requires_host_adapter",
+    "index": 109,
+    "platform": "f2",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/7386057177f9ad3fba8d063d969dc48d194f587775d9aa17f0d8e8366753d48a/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/7d68bf3875543b9db9524eab50d1510ed04419b5da8698b80b7801dbac9e4645.log",
+    "target": "chipyard.dmiCospikeCheckpointingRocketConfig"
+  },
+  {
+    "case_id": "d024fd3b9e49880d401ec7d6a29b28f8151fce57e5752667e9081e6bd21bf166",
+    "diagnostic": "Caused by: chisel3.package$ChiselException: Error: attempted to instantiate a Module without wrapping it in Module().",
+    "disposition": "frontend_chisel_elaboration",
+    "index": 113,
+    "platform": "f2",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/4dba502ec7487ea09238dd6bc9fc66d80a8ece2a78d2d061ce8abca0538af7ce/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/d024fd3b9e49880d401ec7d6a29b28f8151fce57e5752667e9081e6bd21bf166.log",
+    "target": "firechip.chip.Native64MegaBoomFAME5AuditConfig"
+  },
+  {
+    "case_id": "fe77fa1dca3eab9b8e2b26f52d80d65f8b18ef6d854e08f9a4a8384d7bcb5e4a",
+    "diagnostic": "make: vitis_hls: No such file or directory",
+    "disposition": "frontend_missing_hls",
+    "index": 115,
+    "platform": "corigin",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/566d5e7932c8e3b6caa05b1958b96b8bc0a82471ef7f6e5dec9e100a10e831cf/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/fe77fa1dca3eab9b8e2b26f52d80d65f8b18ef6d854e08f9a4a8384d7bcb5e4a.log",
+    "target": "chipyard.GCDHLSRocketConfig"
+  },
+  {
+    "case_id": "381cfe808cddf577fc399737535257ca7b5020c86a83074f2957e6ff45769683",
+    "diagnostic": "make: vitis_hls: No such file or directory",
+    "disposition": "frontend_missing_hls",
+    "index": 116,
+    "platform": "f1",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/830b36aec5103ef20c78e9ef6e247b586d7ef100ae8709df1787e061ec5fa3ce/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/381cfe808cddf577fc399737535257ca7b5020c86a83074f2957e6ff45769683.log",
+    "target": "chipyard.GCDHLSRocketConfig"
+  },
+  {
+    "case_id": "d88ee83ecf83e7f6a004239d3977f1a05154aee720d5b2db59df32dab7852476",
+    "diagnostic": "make: vitis_hls: No such file or directory",
+    "disposition": "frontend_missing_hls",
+    "index": 117,
+    "platform": "nitefury",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/a82a0721a55b4c83b3bdb036c0d70f0e6ca5ca556ddf2d0c2ecd783f4f767038/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/d88ee83ecf83e7f6a004239d3977f1a05154aee720d5b2db59df32dab7852476.log",
+    "target": "chipyard.GCDHLSRocketConfig"
+  },
+  {
+    "case_id": "7fb7cc7bbb4ac717c7887f4df2cf6e7cca3221180a9287edf0f71fc5ad7c6f60",
+    "diagnostic": "make: vitis_hls: No such file or directory",
+    "disposition": "frontend_missing_hls",
+    "index": 118,
+    "platform": "u200",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/e71d9b4a40ec5a48d8bfb1e40d93164d12e287c27e116b2f060ebeb91a8f9109/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/7fb7cc7bbb4ac717c7887f4df2cf6e7cca3221180a9287edf0f71fc5ad7c6f60.log",
+    "target": "chipyard.GCDHLSRocketConfig"
+  },
+  {
+    "case_id": "a59b9007ebf30f4f3bfcc38c9a99dc2ec774f0bf67c35885141766632d280c8a",
+    "diagnostic": "make: vitis_hls: No such file or directory",
+    "disposition": "frontend_missing_hls",
+    "index": 119,
+    "platform": "u250",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/4c0dcbafd71118a1f24c645d121bf627e04fe0716a8fc752695fce29d8052c7e/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/a59b9007ebf30f4f3bfcc38c9a99dc2ec774f0bf67c35885141766632d280c8a.log",
+    "target": "chipyard.GCDHLSRocketConfig"
+  },
+  {
+    "case_id": "cbe2864d5c6bd1292c1ac425d72b81ce509f561e331fcedbea525964bd80489d",
+    "diagnostic": "make: vitis_hls: No such file or directory",
+    "disposition": "frontend_missing_hls",
+    "index": 120,
+    "platform": "u280",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/6fbff00823cdaf9fdc0690a2a60d1d68115d099d66e8e7c7d1f02e1884a61e81/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/cbe2864d5c6bd1292c1ac425d72b81ce509f561e331fcedbea525964bd80489d.log",
+    "target": "chipyard.GCDHLSRocketConfig"
+  },
+  {
+    "case_id": "797aa7d4b9dde060ef56343d0ebd79fbd924b52ab87a659aaa03453b56671c65",
+    "diagnostic": "make: vitis_hls: No such file or directory",
+    "disposition": "frontend_missing_hls",
+    "index": 121,
+    "platform": "v80",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/71c407506a06f351140d6ad112fb3969927e7d0bc3e8f78cc2ec6af13fc0e4a5/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/797aa7d4b9dde060ef56343d0ebd79fbd924b52ab87a659aaa03453b56671c65.log",
+    "target": "chipyard.GCDHLSRocketConfig"
+  },
+  {
+    "case_id": "f38ad13e3f3ef8ec2b3bdb54bcb90c5fe8b408a9fb18004026e4b1f1cf133ea7",
+    "diagnostic": "make: vitis_hls: No such file or directory",
+    "disposition": "frontend_missing_hls",
+    "index": 122,
+    "platform": "vcu118",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/060ea7c8cb028dca9363ab198dcb1b63d0e3c54ac5a07dd69cea99c31c67546e/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/f38ad13e3f3ef8ec2b3bdb54bcb90c5fe8b408a9fb18004026e4b1f1cf133ea7.log",
+    "target": "chipyard.GCDHLSRocketConfig"
+  },
+  {
+    "case_id": "abcab6e3488cc7e40d23c7a30c3b80698e9545381d0e2afc5fe5fd1019a6a496",
+    "diagnostic": "make: vitis_hls: No such file or directory",
+    "disposition": "frontend_missing_hls",
+    "index": 123,
+    "platform": "vitis",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/cc96ff2cb46ddc3e6d745227b79341bc9663e8e58e5dcdaa3562cb113081cce5/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/abcab6e3488cc7e40d23c7a30c3b80698e9545381d0e2afc5fe5fd1019a6a496.log",
+    "target": "chipyard.GCDHLSRocketConfig"
+  },
+  {
+    "case_id": "4573800343f4d6bde0d5403fe859bd91232d412cae66c2ddf9d22f2c690104d8",
+    "diagnostic": "goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 135,
+    "platform": "nitefury",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/ca7fbd44a1fa8af9c4c482385816b9ee833c05eed7bc8055115f7ee67ae45e4d/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/4573800343f4d6bde0d5403fe859bd91232d412cae66c2ddf9d22f2c690104d8.log",
+    "target": "chipyard.LLCChipletConfig"
+  },
+  {
+    "case_id": "672f15b45fc3242508a8db10e80e84d56dc5a9b0607e2a75453086124be0aeec",
+    "diagnostic": "goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 162,
+    "platform": "nitefury",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/912523f6b6b479382a018ae0e7c1f1ae3096077b7396d89eaf8409058f5d8585/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/672f15b45fc3242508a8db10e80e84d56dc5a9b0607e2a75453086124be0aeec.log",
+    "target": "chipyard.RadianceClusterConfig"
+  },
+  {
+    "case_id": "ca649449d7010224015499155cb48a50026fe19e1a272efded5f3f3998faf2a7",
+    "diagnostic": "goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 222,
+    "platform": "corigin",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/0d5967493ca2334dbacd9edefbf0c8845d89ae4953c88c945d4082911c5cd13a/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/ca649449d7010224015499155cb48a50026fe19e1a272efded5f3f3998faf2a7.log",
+    "target": "firechip.chip.FireSimCIRCTNICRocketConfig"
+  },
+  {
+    "case_id": "ff89c99fb1841ab0660221670bd3bfef94b0bcc0c8e534833ecd6df3c5be2adf",
+    "diagnostic": "goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 224,
+    "platform": "nitefury",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/64f6c0221be3b6e8359d71757178773e61d602f3656b259cffdc8c3777ccb18c/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/ff89c99fb1841ab0660221670bd3bfef94b0bcc0c8e534833ecd6df3c5be2adf.log",
+    "target": "firechip.chip.FireSimCIRCTNICRocketConfig"
+  },
+  {
+    "case_id": "8584d6e5c85dd63fd98769caee9144943c668896b67a71f3d186f0730813fb82",
+    "diagnostic": "goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 229,
+    "platform": "vcu118",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/4f81c7fc0c295235d1a8ef794303675058589ad78c23dadf9d25c426e6ca7dd2/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/8584d6e5c85dd63fd98769caee9144943c668896b67a71f3d186f0730813fb82.log",
+    "target": "firechip.chip.FireSimCIRCTNICRocketConfig"
+  },
+  {
+    "case_id": "b16ec3f0450f501569e9c9e0bdde160063f8d584c902afb9e93cd3548dac5177",
+    "diagnostic": "goldengate-circt: ordinary FPGA-managed Vitis simulator: Vitis source platform incompatibility: FPGAManagedStreamEngine does not currently support FPGA-sunk streams; SimpleNICBridgeModule declares an incoming host stream, including compile-time loopback",
+    "disposition": "source_vitis_stream_limitation",
+    "index": 230,
+    "platform": "vitis",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/a8860dcc8fea00c1f7571974addd3966fa7ea33bedbc0b37f834822eca58e99d/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/b16ec3f0450f501569e9c9e0bdde160063f8d584c902afb9e93cd3548dac5177.log",
+    "target": "firechip.chip.FireSimCIRCTNICRocketConfig"
+  },
+  {
+    "case_id": "91e909ed9b1b78f195ad97d81eec3c5d7e43dfb4d4b55f9cf29d7f2fa4d9e4bd",
+    "diagnostic": "goldengate-circt: ordinary FPGA-managed Vitis simulator: Vitis source platform incompatibility: FPGAManagedStreamEngine does not currently support FPGA-sunk streams; SimpleNICBridgeModule declares an incoming host stream, including compile-time loopback",
+    "disposition": "source_vitis_stream_limitation",
+    "index": 234,
+    "platform": "vitis",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/80f68dc90ce3abe0776dda9d200d127e68f671eb015e019a42e9e2d0a6378a5f/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/91e909ed9b1b78f195ad97d81eec3c5d7e43dfb4d4b55f9cf29d7f2fa4d9e4bd.log",
+    "target": "chipyard.LoopbackNICRocketConfig"
+  },
+  {
+    "case_id": "850439ef881aaebf3dbd40c2851996432e68901282674fc0c863c86bf9e7ace4",
+    "diagnostic": "goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 250,
+    "platform": "corigin",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/9fdd9b9d49e890dd1f7002bdb38883297b2eb89193270698cb3447fcb02ffc53/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/850439ef881aaebf3dbd40c2851996432e68901282674fc0c863c86bf9e7ace4.log",
+    "target": "firechip.chip.FireSimCIRCTNICRocketConfig"
+  },
+  {
+    "case_id": "44b24437c482cdd08c9c37f3491ba8dfd6a10c26c39dcaa4ff6f7499b3b84857",
+    "diagnostic": "goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 253,
+    "platform": "nitefury",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/f0eae2a63928d4d0821f6813acf89b5172f23945c9120fe0ab33f9d80a1ae983/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/44b24437c482cdd08c9c37f3491ba8dfd6a10c26c39dcaa4ff6f7499b3b84857.log",
+    "target": "firechip.chip.FireSimCIRCTNICRocketConfig"
+  },
+  {
+    "case_id": "cead991aaa3ca2ef9f0c5074941193247e64aef9b2bd53fb07b4498d996820b4",
+    "diagnostic": "goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 258,
+    "platform": "vcu118",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/e6bb03546c72cfeb4fd39dcef0db13388fa1c0cb3cc1da4359984878b27f24ff/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/cead991aaa3ca2ef9f0c5074941193247e64aef9b2bd53fb07b4498d996820b4.log",
+    "target": "firechip.chip.FireSimCIRCTNICRocketConfig"
+  },
+  {
+    "case_id": "51a14898a49b451b5ca116298e14d3b7f19a7db4e3a26a8d2f519fb4f4e5ba0d",
+    "diagnostic": "goldengate-circt: ordinary FPGA-managed Vitis simulator: Vitis source platform incompatibility: FPGAManagedStreamEngine does not currently support FPGA-sunk streams; SimpleNICBridgeModule declares an incoming host stream, including compile-time loopback",
+    "disposition": "source_vitis_stream_limitation",
+    "index": 259,
+    "platform": "vitis",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/a235a5451b5d1f346c9e92f59943d14e05212f50f4806160c8173477ce81d826/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/51a14898a49b451b5ca116298e14d3b7f19a7db4e3a26a8d2f519fb4f4e5ba0d.log",
+    "target": "firechip.chip.FireSimCIRCTNICRocketConfig"
+  },
+  {
+    "case_id": "7c0df0d253d47a0ae7561b449c1e054d5ba9dad895b8c4d99b13e1de4c118188",
+    "diagnostic": "goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 260,
+    "platform": "corigin",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/ae7a58a310a2008ff057d62661f7c3892a33244d6ca9a554f289a0dbe6457563/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/7c0df0d253d47a0ae7561b449c1e054d5ba9dad895b8c4d99b13e1de4c118188.log",
+    "target": "firechip.chip.FireSimCIRCTTwoNICRocketConfig"
+  },
+  {
+    "case_id": "473728491ab884cf892dfff780d161357a940f63cf90ba0d096da4947dab1b7b",
+    "diagnostic": "goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 261,
+    "platform": "corigin",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/bb5c4609f44266fc771d5e02bad694d90a793c48b849094b0f56bce745612e17/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/473728491ab884cf892dfff780d161357a940f63cf90ba0d096da4947dab1b7b.log",
+    "target": "firechip.chip.FireSimCIRCTTwoNICRocketConfig"
+  },
+  {
+    "case_id": "34a82c0dbb93dd5e0a1ab27c6f9d58eb284631e4bdd7746124fd93a67ad6cfce",
+    "diagnostic": "goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 264,
+    "platform": "nitefury",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/35a44523deefec4ef7723560820b185981a9fcde3c2c30cdbe342f7809f8a52b/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/34a82c0dbb93dd5e0a1ab27c6f9d58eb284631e4bdd7746124fd93a67ad6cfce.log",
+    "target": "firechip.chip.FireSimCIRCTTwoNICRocketConfig"
+  },
+  {
+    "case_id": "ee07d8471e2189c3353de1ac3068291cdfc3d21503e87977c3577a7ab4f88092",
+    "diagnostic": "goldengate-circt: LoadMem requests: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 265,
+    "platform": "nitefury",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/bd0bfc1efe5aae7a37c063ab6a91fe465e0e32eb9ccada135485d8941451d9e8/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/ee07d8471e2189c3353de1ac3068291cdfc3d21503e87977c3577a7ab4f88092.log",
+    "target": "firechip.chip.FireSimCIRCTTwoNICRocketConfig"
+  },
+  {
+    "case_id": "39c5a2b53cb0beee6192b988d1215dfb5143044ed82784ef876ca24dafefde28",
+    "diagnostic": "goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 270,
+    "platform": "vcu118",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/1ee62a497351a35ba4c0ed44944efebf6e87cfc8147d84359cc30bf11f70e4ec/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/39c5a2b53cb0beee6192b988d1215dfb5143044ed82784ef876ca24dafefde28.log",
+    "target": "firechip.chip.FireSimCIRCTTwoNICRocketConfig"
+  },
+  {
+    "case_id": "029ee1ec5313027be132969dd46c62ea6b12113b54aa0fa145d4540dbd90c01b",
+    "diagnostic": "goldengate-circt: VCU118 host memory allocation: LoadMem allocation exceeds physical host memory capacity",
+    "disposition": "platform_memory_capacity",
+    "index": 271,
+    "platform": "vcu118",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/c34deb53d7cfc3c803cfda5ec955d88ba1379062ea85717488b5967343ea3e35/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/029ee1ec5313027be132969dd46c62ea6b12113b54aa0fa145d4540dbd90c01b.log",
+    "target": "firechip.chip.FireSimCIRCTTwoNICRocketConfig"
+  },
+  {
+    "case_id": "d72e458b24765d774121c36d2170d3cb940f0ad95328776bfa855c46cd70e3a4",
+    "diagnostic": "goldengate-circt: ordinary FPGA-managed Vitis simulator: Vitis source platform incompatibility: FPGAManagedStreamEngine does not currently support FPGA-sunk streams; SimpleNICBridgeModule declares an incoming host stream, including compile-time loopback",
+    "disposition": "source_vitis_stream_limitation",
+    "index": 272,
+    "platform": "vitis",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/9b4719d8cf05d78adabc9e9f746bea4bd37750c10e14eb044d98cd01f2af9215/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/d72e458b24765d774121c36d2170d3cb940f0ad95328776bfa855c46cd70e3a4.log",
+    "target": "firechip.chip.FireSimCIRCTTwoNICRocketConfig"
+  },
+  {
+    "case_id": "fc56e988fdc958400dbad0fded9fcfd6ff6f505cca84f58935d3eaba3e3d5957",
+    "diagnostic": "goldengate-circt: ordinary FPGA-managed Vitis simulator: Vitis source platform incompatibility: FPGAManagedStreamEngine does not currently support FPGA-sunk streams; SimpleNICBridgeModule declares an incoming host stream, including compile-time loopback",
+    "disposition": "source_vitis_stream_limitation",
+    "index": 273,
+    "platform": "vitis",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/e7960078804584186dbf69050c3b5f56f66c507fefe4eaf7116c3489c2c0f1f9/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/fc56e988fdc958400dbad0fded9fcfd6ff6f505cca84f58935d3eaba3e3d5957.log",
+    "target": "firechip.chip.FireSimCIRCTTwoNICRocketConfig"
+  },
+  {
+    "case_id": "1ee1e935c086cd2b89590c04d69c9305391e7c058f5b21a2aa1f9cecf95f813e",
+    "diagnostic": "Caused by: chisel3.package$ChiselException: Error: attempted to instantiate a Module without wrapping it in Module().",
+    "disposition": "frontend_chisel_elaboration",
+    "index": 2025,
+    "platform": "vitis",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/63700e35d7307d1fce72389c4043da51c08e026e7e8e9969af836d3b103b9e17/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/1ee1e935c086cd2b89590c04d69c9305391e7c058f5b21a2aa1f9cecf95f813e.log",
+    "target": "chipyard.Cloned64RocketConfig"
+  },
+  {
+    "case_id": "ff84de2e17cd929f5bbbdef8245607b5f7fb8ec309055dbf94486fbceb2d2e5c",
+    "diagnostic": "goldengate-circt: ordinary FPGA-managed Vitis simulator: Vitis source platform incompatibility: FPGAManagedStreamEngine does not currently support FPGA-sunk streams; SimpleNICBridgeModule declares an incoming host stream, including compile-time loopback",
+    "disposition": "source_vitis_stream_limitation",
+    "index": 2026,
+    "platform": "vitis",
+    "receipt": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/inventory-4ab9eec140a164b1/rows/35d18add5472085b6101693b6599ea49f1b9e2e1c2ce293632686392df96a856/result.json",
+    "runner_log": "/scratch/jfx/fsim-circt/.local/config-matrix/diverse-sweep-20261123/queue/ff84de2e17cd929f5bbbdef8245607b5f7fb8ec309055dbf94486fbceb2d2e5c.log",
+    "target": "chipyard.LoopbackNICLargeBoomV3Config"
+  }
+]

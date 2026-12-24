@@ -1,0 +1,5084 @@
+{
+  "/scratch/jfx/fsim-circt/.local/config-matrix/chipyard-adapter-platforms-20261122/inputs/a66c595561dee053ae9c6447e5e88752792e136e47839b684487544c800d25db": {
+    "boards": {
+      "corigin": 48.948,
+      "f1": 37.508,
+      "f2": 32.309,
+      "u200": 38.595,
+      "u250": 38.291,
+      "u280": 39.744,
+      "v80": 46.418,
+      "vcu118": 37.367,
+      "vitis": 25.883
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 10
+    },
+    "folder": "chipyard-adapter-platforms-20261122",
+    "mb": 9,
+    "mem": 4096,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.LLCChipletConfig",
+    "widgets": {
+      "": 1128,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/chipyard-adapter-platforms-20261122/inputs/a813817a5c101e7c54620b048c16506f99a31970c5b84692382494bc7525a685": {
+    "boards": {
+      "corigin": 59.78,
+      "f1": 62.595,
+      "f2": 53.868,
+      "nitefury": 63.556,
+      "u200": 63.07,
+      "u250": 68.553,
+      "u280": 62.049,
+      "v80": 59.329,
+      "vcu118": 65.475,
+      "vitis": 48.86
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1390,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "chipyard-adapter-platforms-20261122",
+    "mb": 21,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.UARTTSIRocketConfig",
+    "widgets": {
+      "": 2536,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 2
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/009ad417ce4fd4e85af2fff022d5387bba2b8ef2938265e907d01c6b3449ea8d": {
+    "boards": {
+      "corigin": 248.258,
+      "f1": 245.043,
+      "f2": 247.11,
+      "nitefury": 248.005,
+      "u200": 245.817,
+      "u250": 247.464,
+      "u280": 248.378,
+      "v80": 244.522,
+      "vcu118": 250.397
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 4190,
+      "FirrtlEnableModelMultiThreadingAnnotation": 3
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 71,
+    "mem": 768,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_1",
+      "MainMemory_2"
+    ],
+    "target": "chipyard.TripleChipletConfig",
+    "widgets": {
+      "": 9547,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 3,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 3,
+      "TracerVBridgeModule": 3,
+      "UARTBridgeModule": 3
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0168a6f3844216d3995aa20311e545e63b057861f1d37cdf6a595afbcb23aaf8": {
+    "boards": {
+      "corigin": 139.143,
+      "f1": 115.473,
+      "f2": 120.824,
+      "nitefury": 137.545,
+      "u200": 147.474,
+      "u250": 147.09,
+      "u280": 129.926,
+      "v80": 128.405,
+      "vcu118": 124.659
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1771,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1,
+      "SynthPrintfAnnotation": 11
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 47,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.LeanGemminiPrintfRocketConfig",
+    "widgets": {
+      "": 5360,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0662988d10914816ca57ecea7bed97670ac56882a793aafcb7ea254a7de83ed7": {
+    "boards": {
+      "f2": 1000,
+      "u250": 1000
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1991,
+      "SynthPrintfAnnotation": 73
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 671,
+    "mem": 2048,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "chipyard.Radiance8B8WFP16ClusterConfig",
+    "widgets": {
+      "": 24992,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 9,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0abf05fee8397740c1482410a52d457ec107b2cad621d46c91425bf335044f45": {
+    "boards": {
+      "corigin": 61.032,
+      "f1": 67.97,
+      "f2": 74.215,
+      "nitefury": 67.313,
+      "u200": 73.615,
+      "u250": 74.787,
+      "u280": 74.839,
+      "v80": 59.989,
+      "vcu118": 72.579
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 852
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 28,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.Shuttle3WideConfig",
+    "widgets": {
+      "": 2537,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/0b26589eb56ff096ae79b11262053ddd1559ba2ccd30c1f80c8cbdfde6a2ffe5": {
+    "boards": {
+      "f2": 1000,
+      "u250": 1000
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1595,
+      "SynthPrintfAnnotation": 37
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 256,
+    "mem": 2048,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "chipyard.RadianceClusterSmem16KConfig",
+    "widgets": {
+      "": 11845,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 5,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/14cb50601fd51df3fb622d0e75bb30f6e7c8d3cab821a4e73c6d9bb91462a7b2": {
+    "boards": {
+      "corigin": 313.983,
+      "f1": 290.16,
+      "f2": 293.766,
+      "nitefury": 293.261,
+      "u200": 331.488,
+      "u250": 302.83,
+      "u280": 302.141,
+      "v80": 317.063,
+      "vcu118": 282.796
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 2966,
+      "FirrtlEnableModelMultiThreadingAnnotation": 3
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 108,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.DualLargeBoomAndSingleRocketConfig",
+    "widgets": {
+      "": 5659,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 3,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/168e60421e2492c4f6b95c34bd3f395292d75dee65b670b97bce371cbe231679": {
+    "boards": {
+      "corigin": 518.216,
+      "f1": 498.603,
+      "f2": 507.611,
+      "nitefury": 515.557,
+      "u200": 503.489,
+      "u250": 502.239,
+      "u280": 502.608,
+      "v80": 488.92,
+      "vcu118": 503.881
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 4591,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 173,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ReRoCCManyGemminiConfig",
+    "widgets": {
+      "": 15477,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 4,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/1c19a656eb472ef574a95e80ed0c7170860a5fa71d0bde89b673c57c6227bc71": {
+    "boards": {
+      "corigin": 40.63,
+      "f1": 35.943,
+      "f2": 37.717,
+      "nitefury": 42.988,
+      "u200": 35.475,
+      "u250": 35.72,
+      "u280": 35.39,
+      "v80": 37.314,
+      "vcu118": 33.871
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 41
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 8,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.NonBlockingTraceGenConfig",
+    "widgets": {
+      "": 602,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "GroundTestBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/1d2222778416bc006b9d5d6374ba506cb2329c6ba72d42b771c1f754b2fa19c0": {
+    "boards": {
+      "corigin": 183.161,
+      "f1": 177.301,
+      "f2": 181.137,
+      "nitefury": 183.763,
+      "u200": 184.883,
+      "u250": 183.781,
+      "u280": 189.33,
+      "v80": 197.003,
+      "vcu118": 188.546
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1511
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 63,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV256D256ShuttleConfig",
+    "widgets": {
+      "": 3868,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/24a4ee9a2acc192113996d276371754f754329fde8a36ae6a2986f8cfb3d3799": {
+    "boards": {
+      "corigin": 363.004,
+      "f1": 369.666,
+      "f2": 371.712,
+      "nitefury": 372.073,
+      "u200": 361.356,
+      "u250": 343.636,
+      "u280": 366.11,
+      "v80": 348.748,
+      "vcu118": 358.449
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 8799,
+      "FirrtlEnableModelMultiThreadingAnnotation": 8
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 144,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SbusRingNoCConfig",
+    "widgets": {
+      "": 13345,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 8,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/2565ecdf6e90380e458b2d07564acb7f56d4f1fdd8687adceb3fd8c29c23f2f0": {
+    "boards": {
+      "corigin": 144.8,
+      "f1": 137.058,
+      "f2": 142.677,
+      "nitefury": 143.799,
+      "u200": 148.406,
+      "u250": 157.45,
+      "u280": 158.465,
+      "v80": 142.433,
+      "vcu118": 143.371
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1081
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 58,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV512D256M128ShuttleConfig",
+    "widgets": {
+      "": 3428,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/2833dd0c1d6820d0f6e94a79bbe2ff6dc47ff07e5864c69ec898271967c3b384": {
+    "boards": {
+      "corigin": 55.081,
+      "f1": 50.015,
+      "f2": 52.374,
+      "nitefury": 50.676,
+      "u200": 52.564,
+      "u250": 53.646,
+      "u280": 53.837,
+      "v80": 54.832,
+      "vcu118": 51.563
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 852
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 25,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ShuttleConfig",
+    "widgets": {
+      "": 2504,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/29d4ae242a2f06072315b7569662df21a2daca14f5174af1581493b89575a51f": {
+    "boards": {
+      "corigin": 89.43,
+      "f1": 85.455,
+      "f2": 87.345,
+      "nitefury": 88.692,
+      "u200": 90.061,
+      "u250": 90.173,
+      "u280": 88.459,
+      "v80": 88.162,
+      "vcu118": 86.664
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1170
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 37,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SmallBoomV4Config",
+    "widgets": {
+      "": 2891,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/2c9f50081be906abe148497307488024a1f93690f2dbd3e2bf614a103002e017": {
+    "boards": {
+      "corigin": 203.5,
+      "f1": 213.411,
+      "f2": 228.803,
+      "nitefury": 211.478,
+      "u200": 219.309,
+      "u250": 201.198,
+      "u280": 199.24,
+      "v80": 204.777,
+      "vcu118": 225.779
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 2790,
+      "FirrtlEnableModelMultiThreadingAnnotation": 2
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 52,
+    "mem": 512,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_1"
+    ],
+    "target": "chipyard.MultiSimSymmetricChipletRocketConfig",
+    "widgets": {
+      "": 7600,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 2,
+      "TracerVBridgeModule": 2,
+      "UARTBridgeModule": 2
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/2d85d75cf6b83fecca85e805f1022eaa6662bace52b0e339684648646f0748fd": {
+    "boards": {
+      "corigin": 139.195,
+      "f1": 137.713,
+      "f2": 139.687,
+      "nitefury": 139.339,
+      "u200": 141.721,
+      "u250": 141.568,
+      "u280": 136.549,
+      "v80": 137.501,
+      "vcu118": 135.945
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1381,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 52,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.LargeBoomV3Config",
+    "widgets": {
+      "": 3255,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/33cb0a4b4e1cbc77d833efcb3ef9d0988a635f36842559d4e6aa5000609b84f4": {
+    "boards": {
+      "corigin": 47.092,
+      "f1": 50.331,
+      "f2": 53.247,
+      "nitefury": 47.694,
+      "u200": 53.438,
+      "u250": 52.696,
+      "u280": 50.814,
+      "v80": 50.826,
+      "vcu118": 50.954
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 23,
+    "mem": 1024,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimRocketMMIOOnly1GiBDRAMConfig",
+    "widgets": {
+      "": 2938,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/38dffbc783818321fe9e66e8ad4abe6574155560e57cb135ea94978ec5240663": {
+    "boards": {
+      "corigin": 67.835,
+      "f1": 65.503,
+      "f2": 67.916,
+      "nitefury": 68.822,
+      "u200": 71.64,
+      "u250": 67.519,
+      "u280": 65.914,
+      "v80": 65.88,
+      "vcu118": 64.86
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1170,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 30,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SmallBoomV3Config",
+    "widgets": {
+      "": 2868,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/3e800cc3aed54cd22d2a08de7b17a308a2e47718b83f72132d988156ffa16829": {
+    "boards": {
+      "f2": 200,
+      "u250": 200
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1391,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 53,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimLargeBoomSV39CospikeConfig",
+    "widgets": {
+      "": 3247,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "CospikeBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/3ecc6f3ea589742be17697186b75d8454914e36facff16407191ea9383c035ca": {
+    "boards": {
+      "corigin": 72.021,
+      "f1": 68.412,
+      "f2": 72.619,
+      "nitefury": 70.269,
+      "u200": 75.875,
+      "u250": 71.905,
+      "u280": 70.324,
+      "v80": 71.274,
+      "vcu118": 69.376
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1448,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MultiUART2RocketConfig",
+    "widgets": {
+      "": 3028,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 2
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/414a23418762e237ac743799f6eefb114459f5e510c5315c1dc13aac293e005c": {
+    "boards": {
+      "corigin": 11.461,
+      "f1": 11.816,
+      "f2": 11.65,
+      "nitefury": 11.522,
+      "u200": 13.713,
+      "u250": 13.74,
+      "u280": 13.022,
+      "v80": 11.716,
+      "vcu118": 12.993
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 509
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 8,
+    "mem": 0,
+    "regions": [],
+    "target": "chipyard.Sodor3StageConfig",
+    "widgets": {
+      "": 1750,
+      "ClockBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/419926469ca3527fe05fbbc99ef1ee5831b2e54ae06a085dee216efe8daf66a2": {
+    "boards": {
+      "corigin": 330.036,
+      "f1": 325.924,
+      "f2": 333.44,
+      "nitefury": 333.447,
+      "u200": 306.405,
+      "u250": 305.774,
+      "u280": 332.82,
+      "v80": 360.694,
+      "vcu118": 328.847
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 3870,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 122,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.DualLargeBoomAndDualRocketConfig",
+    "widgets": {
+      "": 6823,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 4,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/4a66a80860de6c2f2443f3466af99e8f3b7eb52f940d651bd50862b5ae71c961": {
+    "boards": {
+      "corigin": 49.777,
+      "f1": 49.434,
+      "f2": 54.208,
+      "nitefury": 49.106,
+      "u200": 60.288,
+      "u250": 55.845,
+      "u280": 57.638,
+      "v80": 46.333,
+      "vcu118": 57.918
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 23,
+    "mem": 1024,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimRocket1GiBDRAMConfig",
+    "widgets": {
+      "": 2941,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/4c8712bd5e7fb7af3152050c2a2e5fb9944fe15f1788aa1ac55775728cbb180d": {
+    "boards": {
+      "corigin": 162.486,
+      "f1": 164.577,
+      "f2": 169.588,
+      "nitefury": 160.004,
+      "u200": 156.346,
+      "u250": 159.066,
+      "u280": 164.959,
+      "v80": 173.176,
+      "vcu118": 166.922
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 2049,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 60,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV512D256RocketConfig",
+    "widgets": {
+      "": 4306,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/4cd42468b4b2cfae0d541d89e28396ac4297d9ef5159ec166afb523a75fb57dc": {
+    "boards": {
+      "corigin": 196.969,
+      "f1": 196.874,
+      "f2": 193.954,
+      "nitefury": 197.57,
+      "u200": 196.129,
+      "u250": 197.198,
+      "u280": 198.798,
+      "v80": 225.758
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1390,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 24,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "chipyard.QuadChannelRocketConfig",
+    "widgets": {
+      "": 3154,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 4,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/4d0cad42818a798ef305881c065c6a5487799e38e5575e62c1c5e04fbda9cb63": {
+    "boards": {
+      "f1": 133.637,
+      "f2": 128.011,
+      "u200": 145.88,
+      "u250": 140.155,
+      "u280": 133.283,
+      "v80": 138.203
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 5193,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 87,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimQuadRocketSbusRingNoCConfig",
+    "widgets": {
+      "": 8136,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/4daffe7a5d5ac4fa2bbd77d65f450fb3366ac198fe70cfa60b501d9c8a04a794": {
+    "boards": {
+      "corigin": 253.134,
+      "f1": 256.469,
+      "f2": 253.496,
+      "nitefury": 253.987,
+      "u200": 240.209,
+      "u250": 237.743,
+      "u280": 237.671,
+      "v80": 249.311,
+      "vcu118": 263.172
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1527,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 70,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SimBlockDeviceMegaBoomV3Config",
+    "widgets": {
+      "": 3606,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/4f86f452a26a93cdd1609f3f8b05a51e5bda58dbbed828a267fa3847a09d7a81": {
+    "boards": {
+      "corigin": 371.306,
+      "f1": 375.076,
+      "f2": 383.619,
+      "nitefury": 370.305,
+      "u200": 412.392,
+      "u250": 405.106,
+      "u280": 380.356,
+      "v80": 371.292
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 5772,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 74,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MempressRocketConfig",
+    "widgets": {
+      "": 8862,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 4,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/52d97185ab1868fb6440997dad1194c697a9cb0d682f654ace3bc02cd807c612": {
+    "boards": {
+      "corigin": 282.841,
+      "f1": 282.721,
+      "f2": 318.864,
+      "nitefury": 286.272,
+      "u200": 274.689,
+      "u250": 274.629,
+      "u280": 259.724,
+      "v80": 306.176,
+      "vcu118": 284.587
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1178
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 52,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MediumBoomV4Config",
+    "widgets": {
+      "": 2954,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/56e61aabf7b93fc4cbcfc507a22e79b8bd21b322b968f7434fd8e38c85371116": {
+    "boards": {
+      "f1": 97.782,
+      "f2": 98.13,
+      "u200": 93.681,
+      "u250": 99.196,
+      "u280": 99.201,
+      "v80": 97.175
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1629,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 44,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimREFV256D128RocketConfig",
+    "widgets": {
+      "": 3654,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/5bf1293c8b545d30d067127d6e7c1b2e388ca0c52c1b0b14fbf2f5053d4712b9": {
+    "boards": {
+      "f1": 61.88,
+      "f2": 62.832,
+      "u200": 66.473,
+      "u250": 64.68,
+      "u280": 67.136,
+      "v80": 62.807
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1403,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1,
+      "SynthPrintfAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 23,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimCIRCTInstrumentedRocketConfig",
+    "widgets": {
+      "": 2946,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/7142855f2c71727c3e739b2c41279a2a59c30fbf9cb06a6b9aca4da5543da7af": {
+    "boards": {
+      "corigin": 35.257,
+      "f1": 34.745,
+      "f2": 35.6,
+      "nitefury": 35.267,
+      "u200": 35.428,
+      "u250": 35.233,
+      "u280": 35.959,
+      "v80": 35.296,
+      "vcu118": 35.33
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 368
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 18,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.BoomV3TraceGenConfig",
+    "widgets": {
+      "": 1029,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "GroundTestBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/756e2e85499be377f8b92848881127ff4b53c55c4e13ae8731fed749ca221bbf": {
+    "boards": {
+      "corigin": 45.808,
+      "f1": 47.544,
+      "f2": 50.333,
+      "nitefury": 46.922,
+      "u200": 49.874,
+      "u250": 54.203,
+      "u280": 54.672,
+      "v80": 48.167,
+      "vcu118": 52.816
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 402
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 10,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.NonBlockingTraceGenL2RingConfig",
+    "widgets": {
+      "": 1053,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "GroundTestBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/8d5111123d20ae8b0d03cd3e957f9510a2fa869ed2e58fa72f8daeae60d8d066": {
+    "boards": {
+      "f1": 114.715,
+      "f2": 122.192,
+      "u200": 126.128,
+      "u250": 122.392,
+      "u280": 124.67,
+      "v80": 108.986
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1781,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1,
+      "SynthPrintfAnnotation": 11
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 47,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimLeanGemminiPrintfRocketConfig",
+    "widgets": {
+      "": 5354,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/8f8d398553a84d553a1500da9ffb804cdf36e2079e6ec2a2d22891f61d437eb5": {
+    "boards": {
+      "corigin": 84.579,
+      "f1": 80.326,
+      "f2": 82.283,
+      "nitefury": 84.481,
+      "u200": 73.546,
+      "u250": 73.729,
+      "u280": 89.357,
+      "v80": 84.81,
+      "vcu118": 88.343
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1081
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 46,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GENV512D128ShuttleConfig",
+    "widgets": {
+      "": 3226,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/9025625ca199da908d5707a49361b68e4912e6e40c4ac7ed55df453ce959886a": {
+    "boards": {
+      "corigin": 299.999,
+      "f1": 298.871,
+      "f2": 309.034,
+      "nitefury": 301.151,
+      "u200": 301.02,
+      "u250": 309.11,
+      "u280": 311.556,
+      "v80": 289.872,
+      "vcu118": 309.547
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1511
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 98,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV512D512ShuttleConfig",
+    "widgets": {
+      "": 4277,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/94640a8fa79e86d3010639075307b56543333f578527fb3e05a745dbc70bff1d": {
+    "boards": {
+      "f2": 1000,
+      "u250": 1000
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1595,
+      "SynthPrintfAnnotation": 69
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 462,
+    "mem": 2048,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "chipyard.RadianceClusterSynConfig",
+    "widgets": {
+      "": 12485,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 5,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/9751c345e04dde9ff8fb2d95aa8387e05e043aa1ae8b99597688eecadad7649f": {
+    "boards": {
+      "corigin": 16.747,
+      "f1": 18.241,
+      "f2": 18.582,
+      "nitefury": 18.07,
+      "u200": 20.067,
+      "u250": 20.063,
+      "u280": 19.177,
+      "v80": 18.175,
+      "vcu118": 18.489
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 111
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 10,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.TraceGenConfig",
+    "widgets": {
+      "": 674,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "GroundTestBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/9f200536dfeaa029bab51780c1863dd36f916e035c60141d13cacf792fc566f6": {
+    "boards": {
+      "corigin": 41.335,
+      "f1": 41.362,
+      "f2": 42.497,
+      "nitefury": 41.126,
+      "u200": 41.677,
+      "u250": 42.425,
+      "u280": 41.612,
+      "v80": 40.943,
+      "vcu118": 41.408
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 368
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 19,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.BoomV4TraceGenConfig",
+    "widgets": {
+      "": 1051,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "GroundTestBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/ae32cf5306ec0d2cec58b948d4e9691fd8d28c29551b7c160fe38227e3a99e44": {
+    "boards": {
+      "corigin": 12.627,
+      "f1": 12.477,
+      "f2": 12.275,
+      "nitefury": 12.587,
+      "u200": 13.226,
+      "u250": 13.466,
+      "u280": 13.054,
+      "v80": 13.729,
+      "vcu118": 13.179
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 509
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 8,
+    "mem": 0,
+    "regions": [],
+    "target": "chipyard.Sodor2StageConfig",
+    "widgets": {
+      "": 1747,
+      "ClockBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/b338070bb6f0db9036d41c46249703b01dfd4b8a3c80e0433548b47f09274b74": {
+    "boards": {
+      "f1": 143.927,
+      "f2": 139.21,
+      "u200": 150.924,
+      "u250": 136.414,
+      "u280": 139.248,
+      "v80": 142.816
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 4116,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4,
+      "SynthPrintfAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 65,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig",
+    "widgets": {
+      "": 6436,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 4,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/b598740a73deceba37c8599843842db022cab7622fad2efa1a3cd9504fca5295": {
+    "boards": {
+      "corigin": 36.605,
+      "f1": 37.17,
+      "f2": 39.452,
+      "nitefury": 36.646,
+      "u200": 39.128,
+      "u250": 39.544,
+      "u280": 39.987,
+      "v80": 35.375,
+      "vcu118": 38.984
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ComputeChiplet2Config",
+    "widgets": {
+      "": 3130,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/b6186018131cffabddad5ff944d43b8a12d898fa72b75ee89c29c5a4bd2084fd": {
+    "boards": {
+      "corigin": 79.15,
+      "f1": 74.579,
+      "f2": 80.215,
+      "nitefury": 72.435,
+      "u200": 77.159,
+      "u250": 77.657,
+      "u280": 76.876,
+      "v80": 78.675,
+      "vcu118": 76.866
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1081
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 46,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GENV128D128ShuttleConfig",
+    "widgets": {
+      "": 3226,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/b7840579b75f15e607e2b9cb0ea41efc35e40d6fd9a547ed08d7d53c912bf5aa": {
+    "boards": {
+      "corigin": 36.363,
+      "f1": 33.694,
+      "f2": 34.843,
+      "nitefury": 35.27,
+      "u200": 37.783,
+      "u250": 38.044,
+      "u280": 37.032,
+      "v80": 39.523,
+      "vcu118": 34.636
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ComputeChiplet1Config",
+    "widgets": {
+      "": 3130,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/bfa85efedd4ef5a03118fa635a09d4091795d4b1d89e0694e66c9e707cbb069e": {
+    "boards": {
+      "corigin": 132.261,
+      "f1": 134.469,
+      "f2": 135.896,
+      "nitefury": 127.81,
+      "u200": 132.357,
+      "u250": 133.225,
+      "u280": 127.47,
+      "v80": 123.857,
+      "vcu118": 126.863
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1619,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 43,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV128D128RocketConfig",
+    "widgets": {
+      "": 3660,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/c188b48a281d4cd336519cd6ef91dc8f012f76b7eb4efd1be512b9977e241167": {
+    "boards": {
+      "corigin": 43.874,
+      "f1": 43.262,
+      "f2": 43.768,
+      "nitefury": 44.035,
+      "u200": 44.468,
+      "u250": 44.429,
+      "u280": 47.225,
+      "v80": 47.093,
+      "vcu118": 46.226
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1390,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.UARTTSIRocketConfig",
+    "widgets": {
+      "": 2978,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/c83f00b2f87a7507f46bcab90b9cff95c5d96c2b56666f2e1c0c678637d8ba94": {
+    "boards": {
+      "corigin": 13.032,
+      "f1": 13.409,
+      "f2": 13.545,
+      "nitefury": 12.927,
+      "u200": 13.274,
+      "u250": 13.165,
+      "u280": 12.638,
+      "v80": 13.178,
+      "vcu118": 12.353
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 509
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 8,
+    "mem": 0,
+    "regions": [],
+    "target": "chipyard.Sodor1StageConfig",
+    "widgets": {
+      "": 1747,
+      "ClockBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/cbe5ab51cdad547fbe3967a02af02a993f349dc739dce7c67f80f70ca5a3a0f2": {
+    "boards": {
+      "corigin": 47.298,
+      "f1": 43.976,
+      "f2": 44.433,
+      "nitefury": 46.641,
+      "u200": 43.765,
+      "u250": 42.867,
+      "u280": 38.699,
+      "v80": 44.888,
+      "vcu118": 35.722
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 412
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 10,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.NonBlockingTraceGenL2Config",
+    "widgets": {
+      "": 1007,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "GroundTestBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/cbf654ee29f54fc77afa0aa09fe863ffeef763819ae812e5968880e477c6d3ec": {
+    "boards": {
+      "corigin": 63.028,
+      "f1": 60.929,
+      "f2": 64.465,
+      "nitefury": 62.858,
+      "u200": 69.139,
+      "u250": 68.694,
+      "u280": 68.671,
+      "v80": 61.325,
+      "vcu118": 70.385
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1404,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 32,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MINV128D64RocketConfig",
+    "widgets": {
+      "": 3243,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/cc04314780d04480d4e0a5f614edbc7c97d7a7d7188fd9b83765fc2cf881b179": {
+    "boards": {
+      "corigin": 45.941,
+      "f1": 47.085,
+      "f2": 48.114,
+      "nitefury": 45.834,
+      "u200": 45.868,
+      "u250": 45.631,
+      "u280": 45.984,
+      "v80": 46.661,
+      "vcu118": 45.573
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 24,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.IOChipletConfig",
+    "widgets": {
+      "": 3307,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/cd873c4a63d89cf10235529bec53c42a4d297231820ea61852f3e04069781d12": {
+    "boards": {
+      "corigin": 938.942,
+      "f1": 950.823,
+      "f2": 947.108,
+      "nitefury": 937.511,
+      "u200": 919.29,
+      "u250": 929.172,
+      "u280": 942.269,
+      "v80": 803.087,
+      "vcu118": 939.817
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 8799,
+      "FirrtlEnableModelMultiThreadingAnnotation": 8
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 278,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SharedNoCConfig",
+    "widgets": {
+      "": 15035,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 8,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/cf34fc47233bc651aedb50a58a8e09df7c4caef6b11b4f09660e96a9a4e723cf": {
+    "boards": {
+      "corigin": 225.633,
+      "f1": 229.437,
+      "f2": 228.963,
+      "nitefury": 223.284,
+      "u200": 219.001,
+      "u250": 223.257,
+      "u280": 218.444,
+      "v80": 252.509,
+      "vcu118": 218.696
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 2790,
+      "FirrtlEnableModelMultiThreadingAnnotation": 2
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 56,
+    "mem": 512,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_1"
+    ],
+    "target": "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig",
+    "widgets": {
+      "": 9392,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 2,
+      "TracerVBridgeModule": 2,
+      "UARTBridgeModule": 2
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/d2f9e2213b20c32f154856458e749df3a8d01d9f40e0e4c6c5cb41cb395b1cc0": {
+    "boards": {
+      "corigin": 40.653,
+      "f1": 42.301,
+      "f2": 43.727,
+      "nitefury": 41.097,
+      "u200": 43.528,
+      "u250": 43.914,
+      "u280": 41.762,
+      "v80": 38.941,
+      "vcu118": 41.315
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1390,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GCDTLRocketConfig",
+    "widgets": {
+      "": 2956,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/e0026a56be5d238ff0c5129ded9a646e0b9a6a9b7a5cd27569bc55c52d5a62d7": {
+    "boards": {
+      "corigin": 42.605,
+      "f1": 38.162,
+      "f2": 39.789,
+      "nitefury": 41.5,
+      "u200": 41.124,
+      "u250": 40.769,
+      "u280": 41.767,
+      "v80": 42.878,
+      "vcu118": 41.374
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.StreamingPassthroughRocketConfig",
+    "widgets": {
+      "": 2967,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/e2a22661efd961dd3515c36d66d38e25feb8141c9ace20de8a8e37ebef9a0f18": {
+    "boards": {
+      "corigin": 728.574,
+      "f1": 726.184,
+      "f2": 738.523,
+      "nitefury": 730.584,
+      "u200": 791.36,
+      "u250": 783.016,
+      "u280": 716.915,
+      "v80": 672.626,
+      "vcu118": 711.006
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 13275,
+      "FirrtlEnableModelMultiThreadingAnnotation": 12
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 230,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SbusMeshNoCConfig",
+    "widgets": {
+      "": 19591,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 12,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/eb2ac4b0571fa6e64193cc5ed12ea57545f6e502fcd65551f395c267dc3767cb": {
+    "boards": {
+      "f2": 1000,
+      "u250": 1000
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1991,
+      "SynthPrintfAnnotation": 73
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 673,
+    "mem": 2048,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "chipyard.RadianceFP16ClusterSynConfig",
+    "widgets": {
+      "": 24700,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 9,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/f7543d947cad9021843b25e78d1bd29185210e43fbc5ad66b62ae5115ff1374d": {
+    "boards": {
+      "corigin": 116.064,
+      "f1": 115.251,
+      "f2": 118.489,
+      "nitefury": 114.786,
+      "u200": 106.652,
+      "u250": 112.672,
+      "u280": 119.012,
+      "v80": 112.135,
+      "vcu118": 117.653
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1511
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 63,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GENV512D256ShuttleConfig",
+    "widgets": {
+      "": 3870,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/f96116e9c27c0a96fc9d256b6952f24feeb636338b128a5815364b01d1ef63f3": {
+    "boards": {
+      "corigin": 48.77,
+      "f1": 53.024,
+      "f2": 54.501,
+      "u200": 50.74,
+      "u250": 51.077,
+      "u280": 50.638,
+      "v80": 48.041,
+      "vcu118": 50.931
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 23,
+    "mem": 4096,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimRocket4GiBDRAMConfig",
+    "widgets": {
+      "": 2941,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/fdec0eb3139bc3abf1e31e621a7e92ba65c29199d32265419c2233e16fcd457c": {
+    "boards": {
+      "corigin": 70.41,
+      "f1": 60.369,
+      "f2": 61.837,
+      "nitefury": 69.663,
+      "u200": 55.435,
+      "u250": 55.585,
+      "u280": 56.992,
+      "v80": 74.841,
+      "vcu118": 56.641
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 24,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MMIORocketConfig",
+    "widgets": {
+      "": 3121,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-baseline-20261120/inputs/ff15e493a265113c4f8cab737f52f0b9c1b4237332fbe5918ec50eccc900b71e": {
+    "boards": {
+      "corigin": 57.763,
+      "f1": 65.162,
+      "f2": 67.504,
+      "nitefury": 60.962,
+      "u200": 62.376,
+      "u250": 70.243,
+      "u280": 75.951,
+      "v80": 55.397,
+      "vcu118": 71.562
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1404,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-baseline-20261120",
+    "mb": 32,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MINV64D64RocketConfig",
+    "widgets": {
+      "": 3243,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/009ad417ce4fd4e85af2fff022d5387bba2b8ef2938265e907d01c6b3449ea8d": {
+    "boards": {
+      "corigin": 268.56,
+      "f1": 244.071,
+      "f2": 278.062,
+      "nitefury": 255.942,
+      "u200": 226.902,
+      "u250": 243.466,
+      "u280": 216.346,
+      "v80": 219.207,
+      "vcu118": 227.85
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 4190,
+      "FirrtlEnableModelMultiThreadingAnnotation": 3
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 71,
+    "mem": 768,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_1",
+      "MainMemory_2"
+    ],
+    "target": "chipyard.TripleChipletConfig",
+    "widgets": {
+      "": 9547,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 3,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 3,
+      "TracerVBridgeModule": 3,
+      "UARTBridgeModule": 3
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/0168a6f3844216d3995aa20311e545e63b057861f1d37cdf6a595afbcb23aaf8": {
+    "boards": {
+      "corigin": 150.212,
+      "f1": 133.108,
+      "f2": 137.895,
+      "nitefury": 139.516,
+      "u200": 128.223,
+      "u250": 133.469,
+      "u280": 139.584,
+      "v80": 131.987,
+      "vcu118": 139.705
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1771,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1,
+      "SynthPrintfAnnotation": 11
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 47,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.LeanGemminiPrintfRocketConfig",
+    "widgets": {
+      "": 5360,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/0abf05fee8397740c1482410a52d457ec107b2cad621d46c91425bf335044f45": {
+    "boards": {
+      "corigin": 67.794,
+      "f1": 60.612,
+      "f2": 65.701,
+      "nitefury": 62.528,
+      "u200": 62.448,
+      "u250": 65.979,
+      "u280": 66.263,
+      "v80": 65.171,
+      "vcu118": 61.201
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 852
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 28,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.Shuttle3WideConfig",
+    "widgets": {
+      "": 2537,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/14cb50601fd51df3fb622d0e75bb30f6e7c8d3cab821a4e73c6d9bb91462a7b2": {
+    "boards": {
+      "corigin": 264.985,
+      "f1": 264.642,
+      "f2": 306.858,
+      "nitefury": 271.696,
+      "u200": 312.415,
+      "u250": 306.68,
+      "u280": 293.186,
+      "v80": 284.749,
+      "vcu118": 291.311
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 2966,
+      "FirrtlEnableModelMultiThreadingAnnotation": 3
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 108,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.DualLargeBoomAndSingleRocketConfig",
+    "widgets": {
+      "": 5659,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 3,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/168e60421e2492c4f6b95c34bd3f395292d75dee65b670b97bce371cbe231679": {
+    "boards": {
+      "corigin": 497.289,
+      "f1": 510.043,
+      "f2": 513.648,
+      "nitefury": 494.687,
+      "u200": 423.667,
+      "u250": 516.487,
+      "u280": 516.606,
+      "v80": 502.357,
+      "vcu118": 491.031
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 4591,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 173,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ReRoCCManyGemminiConfig",
+    "widgets": {
+      "": 15477,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 4,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/1c19a656eb472ef574a95e80ed0c7170860a5fa71d0bde89b673c57c6227bc71": {
+    "boards": {
+      "corigin": 17.052,
+      "f1": 16.934,
+      "f2": 17.516,
+      "nitefury": 16.712,
+      "u200": 17.574,
+      "u250": 17.663,
+      "u280": 16.83,
+      "v80": 17.841,
+      "vcu118": 16.302
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 41
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 8,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.NonBlockingTraceGenConfig",
+    "widgets": {
+      "": 602,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "GroundTestBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/1d2222778416bc006b9d5d6374ba506cb2329c6ba72d42b771c1f754b2fa19c0": {
+    "boards": {
+      "corigin": 108.576,
+      "f1": 103.268,
+      "f2": 106.784,
+      "nitefury": 111.404,
+      "u200": 110.204,
+      "u250": 119.956,
+      "u280": 109.715,
+      "v80": 107.884,
+      "vcu118": 110.133
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1511
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 63,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV256D256ShuttleConfig",
+    "widgets": {
+      "": 3868,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/24a4ee9a2acc192113996d276371754f754329fde8a36ae6a2986f8cfb3d3799": {
+    "boards": {
+      "corigin": 340.42,
+      "f1": 346.524,
+      "f2": 332.281,
+      "nitefury": 343.681,
+      "u200": 347.58,
+      "u250": 318.185,
+      "u280": 336.182,
+      "v80": 343.015,
+      "vcu118": 331.577
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 8799,
+      "FirrtlEnableModelMultiThreadingAnnotation": 8
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 144,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SbusRingNoCConfig",
+    "widgets": {
+      "": 13345,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 8,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/2565ecdf6e90380e458b2d07564acb7f56d4f1fdd8687adceb3fd8c29c23f2f0": {
+    "boards": {
+      "corigin": 105.925,
+      "f1": 100.965,
+      "f2": 98.015,
+      "nitefury": 97.704,
+      "u200": 98.743,
+      "u250": 99.516,
+      "u280": 97.576,
+      "v80": 142.934,
+      "vcu118": 94.006
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1081
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 58,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV512D256M128ShuttleConfig",
+    "widgets": {
+      "": 3428,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/2833dd0c1d6820d0f6e94a79bbe2ff6dc47ff07e5864c69ec898271967c3b384": {
+    "boards": {
+      "corigin": 53.959,
+      "f1": 51.706,
+      "f2": 55.353,
+      "nitefury": 55.114,
+      "u200": 56.416,
+      "u250": 55.191,
+      "u280": 54.549,
+      "v80": 56.586,
+      "vcu118": 55.079
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 852
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 25,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ShuttleConfig",
+    "widgets": {
+      "": 2504,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/29d4ae242a2f06072315b7569662df21a2daca14f5174af1581493b89575a51f": {
+    "boards": {
+      "corigin": 85.334,
+      "f1": 83.112,
+      "f2": 83.146,
+      "nitefury": 83.415,
+      "u200": 82.205,
+      "u250": 82.173,
+      "u280": 82.503,
+      "v80": 81.168,
+      "vcu118": 80.717
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1170
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 37,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SmallBoomV4Config",
+    "widgets": {
+      "": 2891,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/2c9f50081be906abe148497307488024a1f93690f2dbd3e2bf614a103002e017": {
+    "boards": {
+      "corigin": 139.363,
+      "f1": 141.507,
+      "f2": 138.187,
+      "nitefury": 136.766,
+      "u200": 138.683,
+      "u250": 141.774,
+      "u280": 141.285,
+      "v80": 139.515,
+      "vcu118": 141.582
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 2790,
+      "FirrtlEnableModelMultiThreadingAnnotation": 2
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 52,
+    "mem": 512,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_1"
+    ],
+    "target": "chipyard.MultiSimSymmetricChipletRocketConfig",
+    "widgets": {
+      "": 7600,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 2,
+      "TracerVBridgeModule": 2,
+      "UARTBridgeModule": 2
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/2d85d75cf6b83fecca85e805f1022eaa6662bace52b0e339684648646f0748fd": {
+    "boards": {
+      "corigin": 204.471,
+      "f1": 172.625,
+      "f2": 153.864,
+      "nitefury": 207.252,
+      "u200": 153.74,
+      "u250": 165.779,
+      "u280": 187.654,
+      "v80": 191.597,
+      "vcu118": 178.659
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1381,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 52,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.LargeBoomV3Config",
+    "widgets": {
+      "": 3255,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/33cb0a4b4e1cbc77d833efcb3ef9d0988a635f36842559d4e6aa5000609b84f4": {
+    "boards": {
+      "corigin": 50.061,
+      "f1": 49.379,
+      "f2": 52.437,
+      "nitefury": 51.433,
+      "u200": 56.172,
+      "u250": 71.594,
+      "u280": 47.587,
+      "v80": 64.929,
+      "vcu118": 49.707
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 23,
+    "mem": 1024,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimRocketMMIOOnly1GiBDRAMConfig",
+    "widgets": {
+      "": 2938,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/38dffbc783818321fe9e66e8ad4abe6574155560e57cb135ea94978ec5240663": {
+    "boards": {
+      "corigin": 70.278,
+      "f1": 62.309,
+      "f2": 65.736,
+      "nitefury": 69.599,
+      "u200": 61.138,
+      "u250": 65.516,
+      "u280": 71.008,
+      "v80": 66.978,
+      "vcu118": 66.097
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1170,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 30,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SmallBoomV3Config",
+    "widgets": {
+      "": 2868,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/3ecc6f3ea589742be17697186b75d8454914e36facff16407191ea9383c035ca": {
+    "boards": {
+      "corigin": 43.691,
+      "f1": 46.311,
+      "f2": 44.446,
+      "nitefury": 45.179,
+      "u200": 46.13,
+      "u250": 46.089,
+      "u280": 45.909,
+      "v80": 45.138,
+      "vcu118": 44.341
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1448,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MultiUART2RocketConfig",
+    "widgets": {
+      "": 3028,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 2
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/414a23418762e237ac743799f6eefb114459f5e510c5315c1dc13aac293e005c": {
+    "boards": {
+      "corigin": 14.945,
+      "f1": 15.632,
+      "f2": 15.208,
+      "nitefury": 15.099,
+      "u200": 13.756,
+      "u250": 12.212,
+      "u280": 12.326,
+      "v80": 15.26,
+      "vcu118": 14.471
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 509
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 8,
+    "mem": 0,
+    "regions": [],
+    "target": "chipyard.Sodor3StageConfig",
+    "widgets": {
+      "": 1750,
+      "ClockBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/419926469ca3527fe05fbbc99ef1ee5831b2e54ae06a085dee216efe8daf66a2": {
+    "boards": {
+      "corigin": 325.419,
+      "f1": 313.425,
+      "f2": 296.373,
+      "nitefury": 328.734,
+      "u200": 294.26,
+      "u250": 299.036,
+      "u280": 297.321,
+      "v80": 350.53,
+      "vcu118": 310.776
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 3870,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 122,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.DualLargeBoomAndDualRocketConfig",
+    "widgets": {
+      "": 6823,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 4,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/4a66a80860de6c2f2443f3466af99e8f3b7eb52f940d651bd50862b5ae71c961": {
+    "boards": {
+      "corigin": 100.669,
+      "f1": 64.92,
+      "f2": 76.57,
+      "nitefury": 74.657,
+      "u200": 78.016,
+      "u250": 77.215,
+      "u280": 80.309,
+      "v80": 89.909,
+      "vcu118": 94.574
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 23,
+    "mem": 1024,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimRocket1GiBDRAMConfig",
+    "widgets": {
+      "": 2941,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/4c8712bd5e7fb7af3152050c2a2e5fb9944fe15f1788aa1ac55775728cbb180d": {
+    "boards": {
+      "corigin": 132.151,
+      "f1": 130.957,
+      "f2": 139.154,
+      "nitefury": 133.158,
+      "u200": 128.86,
+      "u250": 140.58,
+      "u280": 136.24,
+      "v80": 148.876,
+      "vcu118": 131.064
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 2049,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 60,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV512D256RocketConfig",
+    "widgets": {
+      "": 4306,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/4cd42468b4b2cfae0d541d89e28396ac4297d9ef5159ec166afb523a75fb57dc": {
+    "boards": {
+      "corigin": 110.392,
+      "f1": 106.987,
+      "f2": 106.237,
+      "nitefury": 106.095,
+      "u200": 101.9,
+      "u250": 101.072,
+      "u280": 104.631,
+      "v80": 106.038
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1390,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 24,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "chipyard.QuadChannelRocketConfig",
+    "widgets": {
+      "": 3154,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 4,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/4d0cad42818a798ef305881c065c6a5487799e38e5575e62c1c5e04fbda9cb63": {
+    "boards": {
+      "f1": 221.649,
+      "f2": 202.882,
+      "u200": 182.074,
+      "u250": 213.869,
+      "u280": 203.105,
+      "v80": 187.821
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 5193,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 87,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimQuadRocketSbusRingNoCConfig",
+    "widgets": {
+      "": 8136,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/4daffe7a5d5ac4fa2bbd77d65f450fb3366ac198fe70cfa60b501d9c8a04a794": {
+    "boards": {
+      "corigin": 251.981,
+      "f1": 239.349,
+      "f2": 248.963,
+      "nitefury": 249.932,
+      "u200": 258.719,
+      "u250": 248.781,
+      "u280": 246.648,
+      "v80": 247.202,
+      "vcu118": 240.649
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1527,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 70,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SimBlockDeviceMegaBoomV3Config",
+    "widgets": {
+      "": 3606,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/4f86f452a26a93cdd1609f3f8b05a51e5bda58dbbed828a267fa3847a09d7a81": {
+    "boards": {
+      "corigin": 281.123,
+      "f1": 285.649,
+      "f2": 288.013,
+      "nitefury": 284.365,
+      "u200": 294.852,
+      "u250": 291.084,
+      "u280": 290.505,
+      "v80": 285.963
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 5772,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 74,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MempressRocketConfig",
+    "widgets": {
+      "": 8862,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 4,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/52d97185ab1868fb6440997dad1194c697a9cb0d682f654ace3bc02cd807c612": {
+    "boards": {
+      "corigin": 376.124,
+      "f1": 440.216,
+      "f2": 408.343,
+      "nitefury": 368.054,
+      "u200": 417.431,
+      "u250": 386.308,
+      "u280": 435.484,
+      "v80": 329.133,
+      "vcu118": 461.639
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1178
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 52,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MediumBoomV4Config",
+    "widgets": {
+      "": 2954,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/56e61aabf7b93fc4cbcfc507a22e79b8bd21b322b968f7434fd8e38c85371116": {
+    "boards": {
+      "f1": 184.015,
+      "f2": 126.975,
+      "u200": 113.253,
+      "u250": 112.989,
+      "u280": 114.831,
+      "v80": 112.705
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1629,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 44,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimREFV256D128RocketConfig",
+    "widgets": {
+      "": 3654,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/5bf1293c8b545d30d067127d6e7c1b2e388ca0c52c1b0b14fbf2f5053d4712b9": {
+    "boards": {
+      "f1": 66.847,
+      "f2": 66.057,
+      "u200": 93.401,
+      "u250": 73.052,
+      "u280": 64.573,
+      "v80": 75.48
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1403,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1,
+      "SynthPrintfAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 23,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimCIRCTInstrumentedRocketConfig",
+    "widgets": {
+      "": 2946,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/756e2e85499be377f8b92848881127ff4b53c55c4e13ae8731fed749ca221bbf": {
+    "boards": {
+      "corigin": 21.801,
+      "f1": 19.12,
+      "f2": 20.435,
+      "nitefury": 23.442,
+      "u200": 20.527,
+      "u250": 20.56,
+      "u280": 23.338,
+      "v80": 20.487,
+      "vcu118": 20.294
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 402
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 10,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.NonBlockingTraceGenL2RingConfig",
+    "widgets": {
+      "": 1053,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "GroundTestBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/8d5111123d20ae8b0d03cd3e957f9510a2fa869ed2e58fa72f8daeae60d8d066": {
+    "boards": {
+      "f1": 157.616,
+      "f2": 201.999,
+      "u200": 202.041,
+      "u250": 158.202,
+      "u280": 151.619,
+      "v80": 235.811
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1781,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1,
+      "SynthPrintfAnnotation": 11
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 47,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimLeanGemminiPrintfRocketConfig",
+    "widgets": {
+      "": 5354,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/8f8d398553a84d553a1500da9ffb804cdf36e2079e6ec2a2d22891f61d437eb5": {
+    "boards": {
+      "corigin": 106.59,
+      "f1": 85.485,
+      "f2": 82.422,
+      "nitefury": 93.74,
+      "u200": 90.59,
+      "u250": 83.055,
+      "u280": 85.479,
+      "v80": 114.389,
+      "vcu118": 80.226
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1081
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 46,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GENV512D128ShuttleConfig",
+    "widgets": {
+      "": 3226,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/9025625ca199da908d5707a49361b68e4912e6e40c4ac7ed55df453ce959886a": {
+    "boards": {
+      "corigin": 245.101,
+      "f1": 233.911,
+      "f2": 236.175,
+      "nitefury": 245.714,
+      "u200": 238.225,
+      "u250": 236.617,
+      "u280": 238.143,
+      "v80": 243.632,
+      "vcu118": 236.591
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1511
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 98,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV512D512ShuttleConfig",
+    "widgets": {
+      "": 4277,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/9751c345e04dde9ff8fb2d95aa8387e05e043aa1ae8b99597688eecadad7649f": {
+    "boards": {
+      "corigin": 16.248,
+      "f1": 14.102,
+      "f2": 14.65,
+      "nitefury": 15.11,
+      "u200": 14.845,
+      "u250": 14.793,
+      "u280": 14.482,
+      "v80": 16.535,
+      "vcu118": 14.811
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 111
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 10,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.TraceGenConfig",
+    "widgets": {
+      "": 674,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "GroundTestBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/ae32cf5306ec0d2cec58b948d4e9691fd8d28c29551b7c160fe38227e3a99e44": {
+    "boards": {
+      "corigin": 11.914,
+      "f1": 13.655,
+      "f2": 12.255,
+      "nitefury": 14.095,
+      "u200": 11.134,
+      "u250": 12.678,
+      "u280": 12.681,
+      "v80": 11.738,
+      "vcu118": 13.147
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 509
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 8,
+    "mem": 0,
+    "regions": [],
+    "target": "chipyard.Sodor2StageConfig",
+    "widgets": {
+      "": 1747,
+      "ClockBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/b338070bb6f0db9036d41c46249703b01dfd4b8a3c80e0433548b47f09274b74": {
+    "boards": {
+      "f1": 211.735,
+      "f2": 152.749,
+      "u200": 163.465,
+      "u250": 172.354,
+      "u280": 162.715,
+      "v80": 188.34
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 4116,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4,
+      "SynthPrintfAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 65,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig",
+    "widgets": {
+      "": 6436,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 4,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/b598740a73deceba37c8599843842db022cab7622fad2efa1a3cd9504fca5295": {
+    "boards": {
+      "corigin": 30.658,
+      "f1": 30.221,
+      "f2": 31.116,
+      "nitefury": 31.034,
+      "u200": 30.701,
+      "u250": 30.979,
+      "u280": 34.664,
+      "v80": 30.935,
+      "vcu118": 34.272
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ComputeChiplet2Config",
+    "widgets": {
+      "": 3130,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/b6186018131cffabddad5ff944d43b8a12d898fa72b75ee89c29c5a4bd2084fd": {
+    "boards": {
+      "corigin": 84.942,
+      "f1": 85.493,
+      "f2": 87.706,
+      "nitefury": 86.317,
+      "u200": 84.888,
+      "u250": 91.776,
+      "u280": 84.632,
+      "v80": 80.887,
+      "vcu118": 85.087
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1081
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 46,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GENV128D128ShuttleConfig",
+    "widgets": {
+      "": 3226,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/b7840579b75f15e607e2b9cb0ea41efc35e40d6fd9a547ed08d7d53c912bf5aa": {
+    "boards": {
+      "corigin": 30.944,
+      "f1": 30.908,
+      "f2": 30.433,
+      "nitefury": 32.982,
+      "u200": 30.56,
+      "u250": 30.784,
+      "u280": 30.441,
+      "v80": 34.458,
+      "vcu118": 32.527
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ComputeChiplet1Config",
+    "widgets": {
+      "": 3130,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/bfa85efedd4ef5a03118fa635a09d4091795d4b1d89e0694e66c9e707cbb069e": {
+    "boards": {
+      "corigin": 69.117,
+      "f1": 65.196,
+      "f2": 65.549,
+      "nitefury": 68.514,
+      "u200": 70.967,
+      "u250": 70.8,
+      "u280": 67.863,
+      "v80": 68.432,
+      "vcu118": 57.302
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1619,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 43,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV128D128RocketConfig",
+    "widgets": {
+      "": 3660,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/c188b48a281d4cd336519cd6ef91dc8f012f76b7eb4efd1be512b9977e241167": {
+    "boards": {
+      "corigin": 48.66,
+      "f1": 45.867,
+      "f2": 42.06,
+      "nitefury": 47.687,
+      "u200": 43.6,
+      "u250": 43.608,
+      "u280": 42.138,
+      "v80": 48.129,
+      "vcu118": 38.535
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1390,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.UARTTSIRocketConfig",
+    "widgets": {
+      "": 2978,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/c83f00b2f87a7507f46bcab90b9cff95c5d96c2b56666f2e1c0c678637d8ba94": {
+    "boards": {
+      "corigin": 12.763,
+      "f1": 11.551,
+      "f2": 12.416,
+      "nitefury": 12.36,
+      "u200": 11.001,
+      "u250": 12.254,
+      "u280": 13.445,
+      "v80": 11.183,
+      "vcu118": 12.141
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 509
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 8,
+    "mem": 0,
+    "regions": [],
+    "target": "chipyard.Sodor1StageConfig",
+    "widgets": {
+      "": 1747,
+      "ClockBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/cbe5ab51cdad547fbe3967a02af02a993f349dc739dce7c67f80f70ca5a3a0f2": {
+    "boards": {
+      "corigin": 23.381,
+      "f1": 18.71,
+      "f2": 20.986,
+      "nitefury": 17.915,
+      "u200": 19.619,
+      "u250": 18.868,
+      "u280": 19.628,
+      "v80": 21.146,
+      "vcu118": 21.734
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 412
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 10,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.NonBlockingTraceGenL2Config",
+    "widgets": {
+      "": 1007,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "GroundTestBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/cbf654ee29f54fc77afa0aa09fe863ffeef763819ae812e5968880e477c6d3ec": {
+    "boards": {
+      "corigin": 88.43,
+      "f1": 90.841,
+      "f2": 78.342,
+      "nitefury": 96.386,
+      "u200": 83.601,
+      "u250": 97.579,
+      "u280": 94.381,
+      "v80": 96.34,
+      "vcu118": 87.854
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1404,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 32,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MINV128D64RocketConfig",
+    "widgets": {
+      "": 3243,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/cc04314780d04480d4e0a5f614edbc7c97d7a7d7188fd9b83765fc2cf881b179": {
+    "boards": {
+      "corigin": 56.02,
+      "f1": 49.63,
+      "f2": 50.182,
+      "nitefury": 50.465,
+      "u200": 60.166,
+      "u250": 52.092,
+      "u280": 54.476,
+      "v80": 53.672,
+      "vcu118": 47.92
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 24,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.IOChipletConfig",
+    "widgets": {
+      "": 3307,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/cd873c4a63d89cf10235529bec53c42a4d297231820ea61852f3e04069781d12": {
+    "boards": {
+      "corigin": 827.219,
+      "f1": 816.208,
+      "f2": 820.196,
+      "nitefury": 813.778,
+      "u200": 842.483,
+      "u250": 846.711,
+      "u280": 875.794,
+      "v80": 839.214,
+      "vcu118": 829.996
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 8799,
+      "FirrtlEnableModelMultiThreadingAnnotation": 8
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 278,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SharedNoCConfig",
+    "widgets": {
+      "": 15035,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 8,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/cf34fc47233bc651aedb50a58a8e09df7c4caef6b11b4f09660e96a9a4e723cf": {
+    "boards": {
+      "corigin": 168.094,
+      "f1": 168.653,
+      "f2": 169.004,
+      "nitefury": 169.525,
+      "u200": 169.136,
+      "u250": 168.55,
+      "u280": 170.098,
+      "v80": 167.968,
+      "vcu118": 166.899
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 2790,
+      "FirrtlEnableModelMultiThreadingAnnotation": 2
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 56,
+    "mem": 512,
+    "regions": [
+      "MainMemory_0",
+      "MainMemory_1"
+    ],
+    "target": "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig",
+    "widgets": {
+      "": 9392,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 2,
+      "TracerVBridgeModule": 2,
+      "UARTBridgeModule": 2
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/d2f9e2213b20c32f154856458e749df3a8d01d9f40e0e4c6c5cb41cb395b1cc0": {
+    "boards": {
+      "corigin": 44.007,
+      "f1": 55.311,
+      "f2": 50.413,
+      "nitefury": 50.111,
+      "u200": 36.405,
+      "u250": 46.841,
+      "u280": 48.771,
+      "v80": 44.945,
+      "vcu118": 45.455
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1390,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GCDTLRocketConfig",
+    "widgets": {
+      "": 2956,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/e0026a56be5d238ff0c5129ded9a646e0b9a6a9b7a5cd27569bc55c52d5a62d7": {
+    "boards": {
+      "corigin": 37.985,
+      "f1": 40.449,
+      "f2": 42.574,
+      "nitefury": 38.168,
+      "u200": 46.691,
+      "u250": 45.527,
+      "u280": 46.264,
+      "v80": 37.316,
+      "vcu118": 42.75
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.StreamingPassthroughRocketConfig",
+    "widgets": {
+      "": 2967,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/e2a22661efd961dd3515c36d66d38e25feb8141c9ace20de8a8e37ebef9a0f18": {
+    "boards": {
+      "corigin": 700.306,
+      "f1": 814.871,
+      "f2": 826.65,
+      "nitefury": 746.849,
+      "u200": 784.886,
+      "u250": 805.052,
+      "u280": 824.133,
+      "v80": 685.051,
+      "vcu118": 823.489
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 13275,
+      "FirrtlEnableModelMultiThreadingAnnotation": 12
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 230,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SbusMeshNoCConfig",
+    "widgets": {
+      "": 19591,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 12,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/f7543d947cad9021843b25e78d1bd29185210e43fbc5ad66b62ae5115ff1374d": {
+    "boards": {
+      "corigin": 126.892,
+      "f1": 134.498,
+      "f2": 136.112,
+      "nitefury": 125.799,
+      "u200": 142.264,
+      "u250": 135.12,
+      "u280": 166.128,
+      "v80": 142.366,
+      "vcu118": 166.799
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1511
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 63,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GENV512D256ShuttleConfig",
+    "widgets": {
+      "": 3870,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/f96116e9c27c0a96fc9d256b6952f24feeb636338b128a5815364b01d1ef63f3": {
+    "boards": {
+      "corigin": 74.025,
+      "f1": 80.878,
+      "f2": 88.255,
+      "u200": 73.11,
+      "u250": 98.096,
+      "u280": 65.818,
+      "v80": 77.606,
+      "vcu118": 83.162
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 23,
+    "mem": 4096,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimRocket4GiBDRAMConfig",
+    "widgets": {
+      "": 2941,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/fdec0eb3139bc3abf1e31e621a7e92ba65c29199d32265419c2233e16fcd457c": {
+    "boards": {
+      "corigin": 98.272,
+      "f1": 87.127,
+      "f2": 91.689,
+      "nitefury": 85.253,
+      "u200": 96.981,
+      "u250": 90.015,
+      "u280": 92.95,
+      "v80": 102.787,
+      "vcu118": 98.814
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 24,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MMIORocketConfig",
+    "widgets": {
+      "": 3121,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/current-source-remaining-baseline-20261120/inputs/ff15e493a265113c4f8cab737f52f0b9c1b4237332fbe5918ec50eccc900b71e": {
+    "boards": {
+      "corigin": 88.46,
+      "f1": 85.303,
+      "f2": 86.171,
+      "nitefury": 87.52,
+      "u200": 97.953,
+      "u250": 105.795,
+      "u280": 95.613,
+      "v80": 93.077,
+      "vcu118": 82.22
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1404,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "current-source-remaining-baseline-20261120",
+    "mb": 32,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MINV64D64RocketConfig",
+    "widgets": {
+      "": 3243,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/library-cluster-platforms-20261120/inputs/7e57833574f617123c4756f58015ec3013e93862c3d61de0318da9e2173b7cd8": {
+    "boards": {
+      "corigin": 311.137,
+      "f1": 300.047,
+      "nitefury": 295.516,
+      "u200": 298.409,
+      "u250": 317.201,
+      "u280": 352.219,
+      "v80": 351.641,
+      "vcu118": 317.112
+    },
+    "flags": {},
+    "folder": "library-cluster-platforms-20261120",
+    "mb": 124,
+    "mem": 768,
+    "regions": [
+      "ExternalMMIO_0",
+      "MainMemory_0"
+    ],
+    "target": "freechips.rocketchip.system.ClusterConfig",
+    "widgets": {
+      "": 3001,
+      "ClockBridgeModule": 1,
+      "DMIBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/library-rocket-expanded-baseline-20261120/inputs/312d97ece193cfd698490ab1850f82f0a31d2238be887a7194960c25abe89f6f": {
+    "boards": {
+      "corigin": 259.941,
+      "f1": 232.819,
+      "f2": 232.523,
+      "nitefury": 225.476,
+      "u200": 244.341,
+      "u250": 254.47,
+      "u280": 249.954,
+      "v80": 270.722,
+      "vitis": 154.184
+    },
+    "flags": {},
+    "folder": "library-rocket-expanded-baseline-20261120",
+    "mb": 41,
+    "mem": 768,
+    "regions": [
+      "ExternalMMIO_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "freechips.rocketchip.system.QuadChannelBenchmarkConfig",
+    "widgets": {
+      "": 1203,
+      "ClockBridgeModule": 1,
+      "DMIBridgeModule": 1,
+      "FASEDMemoryTimingModel": 5,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/library-rocket-expanded-baseline-20261120/inputs/3f9b43b5d1b9aa41c9151b4ae5092cdd03ba90309e1aec53146a511c76d3d913": {
+    "boards": {
+      "corigin": 118.198,
+      "f1": 121.228,
+      "f2": 134.807,
+      "nitefury": 124.377,
+      "u200": 125.137,
+      "u250": 139.008,
+      "u280": 140.289,
+      "v80": 122.606,
+      "vcu118": 139.793,
+      "vitis": 87.576
+    },
+    "flags": {},
+    "folder": "library-rocket-expanded-baseline-20261120",
+    "mb": 35,
+    "mem": 768,
+    "regions": [
+      "ExternalMMIO_0",
+      "MainMemory_0"
+    ],
+    "target": "freechips.rocketchip.system.DefaultBConfig",
+    "widgets": {
+      "": 929,
+      "ClockBridgeModule": 1,
+      "DMIBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/library-rocket-expanded-baseline-20261120/inputs/43ce6c6632934ce26ae1543784d83e0af09815ee70c7129fd187c5e650bed106": {
+    "boards": {
+      "corigin": 142.17,
+      "f1": 132.972,
+      "f2": 123.951,
+      "nitefury": 146.686,
+      "u200": 138.89,
+      "u250": 142.005,
+      "u280": 134.321,
+      "v80": 157.142,
+      "vcu118": 132.66,
+      "vitis": 103.836
+    },
+    "flags": {},
+    "folder": "library-rocket-expanded-baseline-20261120",
+    "mb": 45,
+    "mem": 768,
+    "regions": [
+      "ExternalMMIO_0",
+      "MainMemory_0"
+    ],
+    "target": "freechips.rocketchip.system.DualCoreConfig",
+    "widgets": {
+      "": 1190,
+      "ClockBridgeModule": 1,
+      "DMIBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/library-rocket-expanded-baseline-20261120/inputs/4bf7434c151dc1096c8b0af52177704d3c8a8081379ce25db47b84f64e74678c": {
+    "boards": {
+      "corigin": 122.964,
+      "f1": 139.621,
+      "f2": 139.28,
+      "nitefury": 125.86,
+      "u200": 115.81,
+      "u250": 122.663,
+      "u280": 112.328,
+      "v80": 125.721,
+      "vcu118": 134.001,
+      "vitis": 99.889
+    },
+    "flags": {},
+    "folder": "library-rocket-expanded-baseline-20261120",
+    "mb": 34,
+    "mem": 768,
+    "regions": [
+      "ExternalMMIO_0",
+      "MainMemory_0"
+    ],
+    "target": "freechips.rocketchip.system.DefaultRV32BConfig",
+    "widgets": {
+      "": 911,
+      "ClockBridgeModule": 1,
+      "DMIBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/library-rocket-expanded-baseline-20261120/inputs/819cf2a75e3b3c8915042e193b64f12d34c3655481ee3f62425c70bda175caf8": {
+    "boards": {
+      "corigin": 682.952,
+      "f1": 646.969,
+      "f2": 641.375,
+      "nitefury": 631.106,
+      "u200": 670.483,
+      "u250": 667.441,
+      "u280": 667.434,
+      "v80": 648.757,
+      "vitis": 349.294
+    },
+    "flags": {},
+    "folder": "library-rocket-expanded-baseline-20261120",
+    "mb": 48,
+    "mem": 768,
+    "regions": [
+      "ExternalMMIO_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0",
+      "MainMemory_0"
+    ],
+    "target": "freechips.rocketchip.system.OctoChannelBenchmarkConfig",
+    "widgets": {
+      "": 1563,
+      "ClockBridgeModule": 1,
+      "DMIBridgeModule": 1,
+      "FASEDMemoryTimingModel": 9,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/library-rocket-expanded-baseline-20261120/inputs/8c8150b70e3349dfe3b5eda1b9327d5590b616773ea8bab8555550590602d232": {
+    "boards": {
+      "corigin": 64.459,
+      "f1": 88.469,
+      "f2": 88.223,
+      "nitefury": 79.411,
+      "u200": 70.223,
+      "u250": 90.508,
+      "u280": 90.573,
+      "v80": 62.365,
+      "vcu118": 91.723,
+      "vitis": 56.658
+    },
+    "flags": {},
+    "folder": "library-rocket-expanded-baseline-20261120",
+    "mb": 28,
+    "mem": 768,
+    "regions": [
+      "ExternalMMIO_0",
+      "MainMemory_0"
+    ],
+    "target": "freechips.rocketchip.system.DefaultFPGAConfig",
+    "widgets": {
+      "": 865,
+      "ClockBridgeModule": 1,
+      "DMIBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/library-rocket-expanded-baseline-20261120/inputs/c94a1857b3833a832f793aa02808760dd7c35e6469dfc602d0ea3c22bddbde41": {
+    "boards": {
+      "corigin": 101.427,
+      "f1": 87.72,
+      "f2": 97.442,
+      "nitefury": 99.384,
+      "u200": 91.716,
+      "u250": 90.552,
+      "u280": 88.789,
+      "v80": 94.863,
+      "vcu118": 95.442,
+      "vitis": 76.531
+    },
+    "flags": {},
+    "folder": "library-rocket-expanded-baseline-20261120",
+    "mb": 35,
+    "mem": 768,
+    "regions": [
+      "ExternalMMIO_0",
+      "MainMemory_0"
+    ],
+    "target": "freechips.rocketchip.system.SingleChannelBenchmarkConfig",
+    "widgets": {
+      "": 929,
+      "ClockBridgeModule": 1,
+      "DMIBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/library-rocket-expanded-baseline-20261120/inputs/d6cab891897185a79b48b24c89d8917d109200256ba9fc46a5387fa50992e5c9": {
+    "boards": {
+      "corigin": 88.73,
+      "f1": 101.577,
+      "f2": 101.58,
+      "nitefury": 100.287,
+      "u200": 111.643,
+      "u250": 108.263,
+      "u280": 102.595,
+      "v80": 87.961,
+      "vcu118": 106.816,
+      "vitis": 73.376
+    },
+    "flags": {},
+    "folder": "library-rocket-expanded-baseline-20261120",
+    "mb": 36,
+    "mem": 768,
+    "regions": [
+      "ExternalMMIO_0",
+      "MainMemory_0"
+    ],
+    "target": "freechips.rocketchip.system.RoccExampleConfig",
+    "widgets": {
+      "": 970,
+      "ClockBridgeModule": 1,
+      "DMIBridgeModule": 1,
+      "FASEDMemoryTimingModel": 2,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/0168a6f3844216d3995aa20311e545e63b057861f1d37cdf6a595afbcb23aaf8": {
+    "boards": {
+      "vitis": 93.977
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1771,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1,
+      "SynthPrintfAnnotation": 11
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 47,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.LeanGemminiPrintfRocketConfig",
+    "widgets": {
+      "": 5360,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/0abf05fee8397740c1482410a52d457ec107b2cad621d46c91425bf335044f45": {
+    "boards": {
+      "vitis": 68.658
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 852
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 28,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.Shuttle3WideConfig",
+    "widgets": {
+      "": 2537,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/14cb50601fd51df3fb622d0e75bb30f6e7c8d3cab821a4e73c6d9bb91462a7b2": {
+    "boards": {
+      "vitis": 252.812
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 2966,
+      "FirrtlEnableModelMultiThreadingAnnotation": 3
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 108,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.DualLargeBoomAndSingleRocketConfig",
+    "widgets": {
+      "": 5659,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 3,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/168e60421e2492c4f6b95c34bd3f395292d75dee65b670b97bce371cbe231679": {
+    "boards": {
+      "vitis": 514.148
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 4591,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 173,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ReRoCCManyGemminiConfig",
+    "widgets": {
+      "": 15477,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 4,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/1d2222778416bc006b9d5d6374ba506cb2329c6ba72d42b771c1f754b2fa19c0": {
+    "boards": {
+      "vitis": 98.78
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1511
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 63,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV256D256ShuttleConfig",
+    "widgets": {
+      "": 3868,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/24a4ee9a2acc192113996d276371754f754329fde8a36ae6a2986f8cfb3d3799": {
+    "boards": {
+      "vitis": 354.949
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 8799,
+      "FirrtlEnableModelMultiThreadingAnnotation": 8
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 144,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SbusRingNoCConfig",
+    "widgets": {
+      "": 13345,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 8,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/2565ecdf6e90380e458b2d07564acb7f56d4f1fdd8687adceb3fd8c29c23f2f0": {
+    "boards": {
+      "vitis": 123.505
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1081
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 58,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV512D256M128ShuttleConfig",
+    "widgets": {
+      "": 3428,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/2833dd0c1d6820d0f6e94a79bbe2ff6dc47ff07e5864c69ec898271967c3b384": {
+    "boards": {
+      "vitis": 78.019
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 852
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 25,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ShuttleConfig",
+    "widgets": {
+      "": 2504,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/29d4ae242a2f06072315b7569662df21a2daca14f5174af1581493b89575a51f": {
+    "boards": {
+      "vitis": 93.817
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1170
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 37,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SmallBoomV4Config",
+    "widgets": {
+      "": 2891,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/2d85d75cf6b83fecca85e805f1022eaa6662bace52b0e339684648646f0748fd": {
+    "boards": {
+      "vitis": 123.666
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1381,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 52,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.LargeBoomV3Config",
+    "widgets": {
+      "": 3255,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/33cb0a4b4e1cbc77d833efcb3ef9d0988a635f36842559d4e6aa5000609b84f4": {
+    "boards": {
+      "vitis": 55.629
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 23,
+    "mem": 1024,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimRocketMMIOOnly1GiBDRAMConfig",
+    "widgets": {
+      "": 2938,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/38dffbc783818321fe9e66e8ad4abe6574155560e57cb135ea94978ec5240663": {
+    "boards": {
+      "vitis": 73.987
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1170,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 30,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SmallBoomV3Config",
+    "widgets": {
+      "": 2868,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/414a23418762e237ac743799f6eefb114459f5e510c5315c1dc13aac293e005c": {
+    "boards": {
+      "vitis": 18.803
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 509
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 8,
+    "mem": 0,
+    "regions": [],
+    "target": "chipyard.Sodor3StageConfig",
+    "widgets": {
+      "": 1750,
+      "ClockBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/419926469ca3527fe05fbbc99ef1ee5831b2e54ae06a085dee216efe8daf66a2": {
+    "boards": {
+      "vitis": 299.138
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 3870,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 122,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.DualLargeBoomAndDualRocketConfig",
+    "widgets": {
+      "": 6823,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 4,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/4a66a80860de6c2f2443f3466af99e8f3b7eb52f940d651bd50862b5ae71c961": {
+    "boards": {
+      "vitis": 68.093
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 23,
+    "mem": 1024,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimRocket1GiBDRAMConfig",
+    "widgets": {
+      "": 2941,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/4c8712bd5e7fb7af3152050c2a2e5fb9944fe15f1788aa1ac55775728cbb180d": {
+    "boards": {
+      "vitis": 114.397
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 2049,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 60,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV512D256RocketConfig",
+    "widgets": {
+      "": 4306,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/4d0cad42818a798ef305881c065c6a5487799e38e5575e62c1c5e04fbda9cb63": {
+    "boards": {
+      "vitis": 154.682
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 5193,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 87,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimQuadRocketSbusRingNoCConfig",
+    "widgets": {
+      "": 8136,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/4daffe7a5d5ac4fa2bbd77d65f450fb3366ac198fe70cfa60b501d9c8a04a794": {
+    "boards": {
+      "vitis": 282.708
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1527,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 70,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SimBlockDeviceMegaBoomV3Config",
+    "widgets": {
+      "": 3606,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/52d97185ab1868fb6440997dad1194c697a9cb0d682f654ace3bc02cd807c612": {
+    "boards": {
+      "vitis": 187.435
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1178
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 52,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MediumBoomV4Config",
+    "widgets": {
+      "": 2954,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/56e61aabf7b93fc4cbcfc507a22e79b8bd21b322b968f7434fd8e38c85371116": {
+    "boards": {
+      "vitis": 103.001
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1629,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 44,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimREFV256D128RocketConfig",
+    "widgets": {
+      "": 3654,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/5bf1293c8b545d30d067127d6e7c1b2e388ca0c52c1b0b14fbf2f5053d4712b9": {
+    "boards": {
+      "vitis": 67.479
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1403,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1,
+      "SynthPrintfAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 23,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimCIRCTInstrumentedRocketConfig",
+    "widgets": {
+      "": 2946,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/8d5111123d20ae8b0d03cd3e957f9510a2fa869ed2e58fa72f8daeae60d8d066": {
+    "boards": {
+      "vitis": 136.269
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1781,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1,
+      "SynthPrintfAnnotation": 11
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 47,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimLeanGemminiPrintfRocketConfig",
+    "widgets": {
+      "": 5354,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/8f8d398553a84d553a1500da9ffb804cdf36e2079e6ec2a2d22891f61d437eb5": {
+    "boards": {
+      "vitis": 72.043
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1081
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 46,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GENV512D128ShuttleConfig",
+    "widgets": {
+      "": 3226,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/9025625ca199da908d5707a49361b68e4912e6e40c4ac7ed55df453ce959886a": {
+    "boards": {
+      "vitis": 248.929
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1511
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 98,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV512D512ShuttleConfig",
+    "widgets": {
+      "": 4277,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/ae32cf5306ec0d2cec58b948d4e9691fd8d28c29551b7c160fe38227e3a99e44": {
+    "boards": {
+      "vitis": 18.035
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 509
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 8,
+    "mem": 0,
+    "regions": [],
+    "target": "chipyard.Sodor2StageConfig",
+    "widgets": {
+      "": 1747,
+      "ClockBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/b338070bb6f0db9036d41c46249703b01dfd4b8a3c80e0433548b47f09274b74": {
+    "boards": {
+      "vitis": 188.448
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 4116,
+      "FirrtlEnableModelMultiThreadingAnnotation": 4,
+      "SynthPrintfAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 65,
+    "mem": 16384,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig",
+    "widgets": {
+      "": 6436,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 4,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/b598740a73deceba37c8599843842db022cab7622fad2efa1a3cd9504fca5295": {
+    "boards": {
+      "vitis": 39.496
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ComputeChiplet2Config",
+    "widgets": {
+      "": 3130,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/b6186018131cffabddad5ff944d43b8a12d898fa72b75ee89c29c5a4bd2084fd": {
+    "boards": {
+      "vitis": 74.809
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1081
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 46,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GENV128D128ShuttleConfig",
+    "widgets": {
+      "": 3226,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/b7840579b75f15e607e2b9cb0ea41efc35e40d6fd9a547ed08d7d53c912bf5aa": {
+    "boards": {
+      "vitis": 40.762
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.ComputeChiplet1Config",
+    "widgets": {
+      "": 3130,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/bfa85efedd4ef5a03118fa635a09d4091795d4b1d89e0694e66c9e707cbb069e": {
+    "boards": {
+      "vitis": 73.026
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1619,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 43,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.REFV128D128RocketConfig",
+    "widgets": {
+      "": 3660,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/c188b48a281d4cd336519cd6ef91dc8f012f76b7eb4efd1be512b9977e241167": {
+    "boards": {
+      "vitis": 49.596
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1390,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.UARTTSIRocketConfig",
+    "widgets": {
+      "": 2978,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/c83f00b2f87a7507f46bcab90b9cff95c5d96c2b56666f2e1c0c678637d8ba94": {
+    "boards": {
+      "vitis": 19.445
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 509
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 8,
+    "mem": 0,
+    "regions": [],
+    "target": "chipyard.Sodor1StageConfig",
+    "widgets": {
+      "": 1747,
+      "ClockBridgeModule": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/cbf654ee29f54fc77afa0aa09fe863ffeef763819ae812e5968880e477c6d3ec": {
+    "boards": {
+      "vitis": 53.311
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1404,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 32,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MINV128D64RocketConfig",
+    "widgets": {
+      "": 3243,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/cc04314780d04480d4e0a5f614edbc7c97d7a7d7188fd9b83765fc2cf881b179": {
+    "boards": {
+      "vitis": 45.152
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 24,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.IOChipletConfig",
+    "widgets": {
+      "": 3307,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/d2f9e2213b20c32f154856458e749df3a8d01d9f40e0e4c6c5cb41cb395b1cc0": {
+    "boards": {
+      "vitis": 41.1
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1390,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GCDTLRocketConfig",
+    "widgets": {
+      "": 2956,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/e0026a56be5d238ff0c5129ded9a646e0b9a6a9b7a5cd27569bc55c52d5a62d7": {
+    "boards": {
+      "vitis": 54.557
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 23,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.StreamingPassthroughRocketConfig",
+    "widgets": {
+      "": 2967,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/e2a22661efd961dd3515c36d66d38e25feb8141c9ace20de8a8e37ebef9a0f18": {
+    "boards": {
+      "vitis": 707.42
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 13275,
+      "FirrtlEnableModelMultiThreadingAnnotation": 12
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 230,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.SbusMeshNoCConfig",
+    "widgets": {
+      "": 19591,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 12,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/f7543d947cad9021843b25e78d1bd29185210e43fbc5ad66b62ae5115ff1374d": {
+    "boards": {
+      "vitis": 93.19
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1511
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 63,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.GENV512D256ShuttleConfig",
+    "widgets": {
+      "": 3870,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/f96116e9c27c0a96fc9d256b6952f24feeb636338b128a5815364b01d1ef63f3": {
+    "boards": {
+      "vitis": 70.89
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1400,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 23,
+    "mem": 4096,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "firechip.chip.FireSimRocket4GiBDRAMConfig",
+    "widgets": {
+      "": 2941,
+      "BlockDevBridgeModule": 1,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/fdec0eb3139bc3abf1e31e621a7e92ba65c29199d32265419c2233e16fcd457c": {
+    "boards": {
+      "vitis": 45.678
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1395,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 24,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MMIORocketConfig",
+    "widgets": {
+      "": 3121,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  },
+  "/scratch/jfx/fsim-circt/.local/config-matrix/vitis-current-baseline-20261120/inputs/ff15e493a265113c4f8cab737f52f0b9c1b4237332fbe5918ec50eccc900b71e": {
+    "boards": {
+      "vitis": 55.361
+    },
+    "flags": {
+      "AutoCounterFirrtlAnnotation": 1404,
+      "FirrtlEnableModelMultiThreadingAnnotation": 1
+    },
+    "folder": "vitis-current-baseline-20261120",
+    "mb": 32,
+    "mem": 256,
+    "regions": [
+      "MainMemory_0"
+    ],
+    "target": "chipyard.MINV64D64RocketConfig",
+    "widgets": {
+      "": 3243,
+      "ClockBridgeModule": 1,
+      "FASEDMemoryTimingModel": 1,
+      "PeekPokeBridgeModule": 1,
+      "ResetPulseBridgeModule": 1,
+      "TSIBridgeModule": 1,
+      "TracerVBridgeModule": 1,
+      "UARTBridgeModule": 1
+    }
+  }
+}

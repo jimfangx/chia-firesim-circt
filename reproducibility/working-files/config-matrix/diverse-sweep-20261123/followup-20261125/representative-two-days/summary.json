@@ -1,0 +1,266 @@
+{
+  "already_tested_exclusions": {
+    "audit": "already-tested-exclusions.json",
+    "listed_designs": [
+      "FireSimCIRCTFeatureStressCompileLoopbackConfig",
+      "FireSimCIRCTFeatureStressConfig",
+      "FireSimGENV256D128ShuttleConfig",
+      "FireSimGemminiRocketConfig",
+      "FireSimMegaBoomChiaBigCacheConfig",
+      "FireSimQuadRocketConfig",
+      "FireSimRocketConfig"
+    ],
+    "matching_backfill_rows": 0,
+    "matching_main_rows": 0,
+    "observed_interface_group_members": [
+      "firechip.chip.FireSimGENV256D128ShuttleConfig",
+      "firechip.chip.FireSimGemminiRocketConfig",
+      "firechip.chip.FireSimLeanGemminiRocketConfig",
+      "firechip.chip.FireSimQuadRocketConfig",
+      "firechip.chip.FireSimRocketConfig"
+    ]
+  },
+  "artifact_retention": "After successful product audit retain case, timing, input/compiler and product hashes in a ledger and remove generated intermediates. For failed runs keep the latest diagnostic workspace and preserve older failure receipts.",
+  "cached_elaboration_targets": 12,
+  "case_count": 1911,
+  "compiler": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/bridge-verification/goldengate-circt-6355bf8ad13618cb7ded79f448d377846dbefd64f1d52964a9595941c2eedc35",
+  "compiler_sha256": "6355bf8ad13618cb7ded79f448d377846dbefd64f1d52964a9595941c2eedc35",
+  "deliberate_omissions": [
+    "Vitis",
+    "FPGA launch and Vivado",
+    "all four-or-more-option interactions",
+    "blanket sweeps of known memory-capacity rejects",
+    "canonical active NIC on Corigine, Nitefury, and VCU118, where original 16 GiB NIC targets exceed available memory",
+    "cross-platform repeats for newly diagnosed source failures until the relevant gate passes"
+  ],
+  "estimated_serial_seconds": 151176,
+  "execution": "CIRCT compile and applicable generated-product audits, before Vivado. Use serial invocations, verify pinned input digests, and ledger terminal results before cleanup.",
+  "history": {
+    "historical_input_groups_sampled": 9,
+    "no_pass_slots_targeted_by_seed": 24,
+    "old_no_pass_interface_groups_sampled": 17,
+    "original_cartesian_cases": 19699200,
+    "original_group_platform_slots": 1269,
+    "previously_no_passing_receipt": 211,
+    "prior_exact_success_replays": 3,
+    "stale_input_slots_scheduled": 69,
+    "theoretical_cases_excluding_vitis": 17729280
+  },
+  "input_cache_plan": "input-cache.json",
+  "option_scope": {
+    "combination_count": 56,
+    "interpretation": "Effective compiler profile, live FASED checks where applicable, counter label emission on observed inputs, and other emitted collateral as applicable. The independent chart measures source-family witnesses. Actual NIC bridges are separately covered by active NIC cases.",
+    "memory_ram_threading_triples_per_platform": 60,
+    "priority_triples_per_platform": 1104,
+    "triples_per_platform": 2840
+  },
+  "phases": {
+    "active_nic_options": {
+      "cases": 24,
+      "conditional_cases": 0,
+      "serial_seconds": 5480
+    },
+    "complete_platform_option_triples": {
+      "cases": 1605,
+      "conditional_cases": 0,
+      "serial_seconds": 61703
+    },
+    "cospike_event_activation": {
+      "cases": 3,
+      "conditional_cases": 0,
+      "serial_seconds": 303
+    },
+    "fixed_bridge_cross_platform": {
+      "cases": 7,
+      "conditional_cases": 0,
+      "serial_seconds": 1786
+    },
+    "fixed_bridge_option_interactions": {
+      "cases": 9,
+      "conditional_cases": 7,
+      "serial_seconds": 2836
+    },
+    "historical_input_cross_platform_if_gate_passes": {
+      "cases": 60,
+      "conditional_cases": 60,
+      "serial_seconds": 18754
+    },
+    "historical_input_gate": {
+      "cases": 9,
+      "conditional_cases": 0,
+      "serial_seconds": 3677
+    },
+    "independent_option_triples": {
+      "cases": 151,
+      "conditional_cases": 0,
+      "serial_seconds": 5588
+    },
+    "prior_failure_gate": {
+      "cases": 17,
+      "conditional_cases": 0,
+      "serial_seconds": 47071
+    },
+    "radiance_cross_platform": {
+      "cases": 2,
+      "conditional_cases": 0,
+      "serial_seconds": 1256
+    },
+    "unseen_composition_baseline": {
+      "cases": 15,
+      "conditional_cases": 0,
+      "serial_seconds": 2257
+    },
+    "unseen_memory_ram_threading": {
+      "cases": 9,
+      "conditional_cases": 0,
+      "serial_seconds": 465
+    }
+  },
+  "planning_budget_seconds": 151200,
+  "platforms": {
+    "corigin": {
+      "audited_by_family_before_expansion": {
+        "SPI/BOOM": 1910,
+        "Tacit": 1920
+      },
+      "audited_in_any_family_before_expansion": 1920,
+      "cases": 205,
+      "target_memory_ram_threading_triples_in_both_families_after_planned_passes": 57,
+      "target_priority_triples_in_both_families_after_planned_passes": 806,
+      "target_triples_in_both_families_after_planned_passes": 2249,
+      "target_triples_union_after_planned_passes": 2840
+    },
+    "f1": {
+      "audited_by_family_before_expansion": {
+        "SPI/BOOM": 1910,
+        "Tacit": 1920
+      },
+      "audited_in_any_family_before_expansion": 1920,
+      "cases": 217,
+      "target_memory_ram_threading_triples_in_both_families_after_planned_passes": 57,
+      "target_priority_triples_in_both_families_after_planned_passes": 792,
+      "target_triples_in_both_families_after_planned_passes": 2235,
+      "target_triples_union_after_planned_passes": 2840
+    },
+    "f2": {
+      "audited_by_family_before_expansion": {
+        "SPI/BOOM": 1910,
+        "Tacit": 1920
+      },
+      "audited_in_any_family_before_expansion": 1920,
+      "cases": 204,
+      "target_memory_ram_threading_triples_in_both_families_after_planned_passes": 57,
+      "target_priority_triples_in_both_families_after_planned_passes": 781,
+      "target_triples_in_both_families_after_planned_passes": 2210,
+      "target_triples_union_after_planned_passes": 2840
+    },
+    "nitefury": {
+      "audited_by_family_before_expansion": {
+        "SPI/BOOM": 1910,
+        "Tacit": 1920
+      },
+      "audited_in_any_family_before_expansion": 1920,
+      "cases": 206,
+      "target_memory_ram_threading_triples_in_both_families_after_planned_passes": 56,
+      "target_priority_triples_in_both_families_after_planned_passes": 791,
+      "target_triples_in_both_families_after_planned_passes": 2230,
+      "target_triples_union_after_planned_passes": 2840
+    },
+    "u200": {
+      "audited_by_family_before_expansion": {
+        "SPI/BOOM": 1910,
+        "Tacit": 1920
+      },
+      "audited_in_any_family_before_expansion": 1920,
+      "cases": 214,
+      "target_memory_ram_threading_triples_in_both_families_after_planned_passes": 58,
+      "target_priority_triples_in_both_families_after_planned_passes": 782,
+      "target_triples_in_both_families_after_planned_passes": 2209,
+      "target_triples_union_after_planned_passes": 2840
+    },
+    "u250": {
+      "audited_by_family_before_expansion": {
+        "SPI/BOOM": 1910,
+        "Tacit": 1920
+      },
+      "audited_in_any_family_before_expansion": 1920,
+      "cases": 219,
+      "target_memory_ram_threading_triples_in_both_families_after_planned_passes": 59,
+      "target_priority_triples_in_both_families_after_planned_passes": 810,
+      "target_triples_in_both_families_after_planned_passes": 2253,
+      "target_triples_union_after_planned_passes": 2840
+    },
+    "u280": {
+      "audited_by_family_before_expansion": {
+        "SPI/BOOM": 1910,
+        "Tacit": 1920
+      },
+      "audited_in_any_family_before_expansion": 1920,
+      "cases": 216,
+      "target_memory_ram_threading_triples_in_both_families_after_planned_passes": 58,
+      "target_priority_triples_in_both_families_after_planned_passes": 784,
+      "target_triples_in_both_families_after_planned_passes": 2219,
+      "target_triples_union_after_planned_passes": 2840
+    },
+    "v80": {
+      "audited_by_family_before_expansion": {
+        "SPI/BOOM": 1910,
+        "Tacit": 1920
+      },
+      "audited_in_any_family_before_expansion": 1920,
+      "cases": 222,
+      "target_memory_ram_threading_triples_in_both_families_after_planned_passes": 59,
+      "target_priority_triples_in_both_families_after_planned_passes": 809,
+      "target_triples_in_both_families_after_planned_passes": 2248,
+      "target_triples_union_after_planned_passes": 2840
+    },
+    "vcu118": {
+      "audited_by_family_before_expansion": {
+        "SPI/BOOM": 1910,
+        "Tacit": 1920
+      },
+      "audited_in_any_family_before_expansion": 1920,
+      "cases": 208,
+      "target_memory_ram_threading_triples_in_both_families_after_planned_passes": 59,
+      "target_priority_triples_in_both_families_after_planned_passes": 799,
+      "target_triples_in_both_families_after_planned_passes": 2235,
+      "target_triples_union_after_planned_passes": 2840
+    }
+  },
+  "reserve_seconds": 21624,
+  "schema": 1,
+  "selected_source_family_counts": {
+    "SPI/BOOM": 870,
+    "Tacit": 886
+  },
+  "selected_source_target_counts": {
+    "chipyard.SmallBoomV4Config": 54,
+    "chipyard.SmallSPIFlashRocketConfig": 816,
+    "chipyard.TacitRocketConfig": 456,
+    "chipyard.TacitShuttleConfig": 430
+  },
+  "source_manifest": ".local/config-matrix/diverse-sweep-20261123/followup-20261125/representative-next/cases.jsonl",
+  "status": "proposed",
+  "supplemental_phases": {
+    "independent_option_triples": {
+      "cases": 2392,
+      "conditional_cases": 0,
+      "serial_seconds": 96434
+    },
+    "prior_failure_cross_platform_if_gate_passes": {
+      "cases": 93,
+      "conditional_cases": 93,
+      "serial_seconds": 294892
+    }
+  },
+  "timing": {
+    "diagnostic_timing": "1.5\u00d7 the slower recent or archived p95, using conservative fallback times on large Radiance and cloned-core configs, plus an allowance for audits and source bring-up. Archived failed attempts are weaker than successful timings.",
+    "high_order_timing": "Per target and platform p95 of original passing wall-time sample, multiplied by 1.5.",
+    "sample_check": "Update estimates after the eight selected-event pilots and early cases. Abort a lane on a shared missing input or compiler provenance mismatch and record the remaining cases as skipped.",
+    "stop_rule": "At 48 hours elapsed stop the compile-only batch. Respect the remaining wall budget in each case timeout. Admit supplemental cases if their estimate fits the remaining work budget and prerequisites pass.",
+    "timing_source": "1.5\u00d7 recent measured per-target p95 or relevant completed replay timing, with added allowance for new source or platform combinations. Serial estimate; cold elaboration and unsupported targets can take longer.",
+    "worker_count": 1
+  },
+  "two_day_wall_limit_seconds": 172800,
+  "uncached_elaboration_targets": 2
+}

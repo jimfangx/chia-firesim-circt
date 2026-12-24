@@ -1,0 +1,8 @@
+from pathlib import Path
+import hashlib,json,subprocess
+r=Path.cwd();w=r/'.local/config-matrix/fpga-managed-routing';base=r/'.local/config-matrix/fpga-managed-control';b=r/'.local/goldengate-circt-tests';original=base/'control-probe.cpp';text=original.read_text().split('  // Failure must preserve')[0];assert text.endswith('regionRows);\n');source=w/'production-probe.cpp';source.write_text('#include "goldengate/FPGAManagedControlRouting.h"\n'+text+(w/'production-body.inc').read_text())
+old=json.loads((base/'native-build.json').read_text());compile=[x.replace(str(base/'control-probe.cpp'),str(source)).replace(str(base/'probe.o'),str(w/'production.o')) for x in old['commands'][1]];link=[x.replace(str(base/'probe.o'),str(w/'production.o')) if x!=str(base/'control-probe') else str(w/'production-probe') for x in old['commands'][-1]];link=[str(w/'engine.o') if x.endswith('CMakeFiles/goldengate-print-binding-test.dir/lib/Transforms/FPGAManagedStreamEngine.cpp.o') else x for x in link];index=link.index(str(w/'production.o'));link[index:index]=[str(r/'.local/config-matrix/fpga-managed-router/router.o'),str(w/'routing.o')]
+for stage,cmd in [('production-compile',compile),('production-link',link)]:
+ with (w/(stage+'.log')).open('w') as log:p=subprocess.run(cmd,cwd=b,stdout=log,stderr=subprocess.STDOUT)
+ print(stage,p.returncode,flush=True);assert p.returncode==0
+(w/'production-build.json').write_text(json.dumps(dict(commands=[compile,link],base_source_sha256=hashlib.sha256(original.read_bytes()).hexdigest(),body_sha256=hashlib.sha256((w/'production-body.inc').read_bytes()).hexdigest(),source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),binary_sha256=hashlib.sha256((w/'production-probe').read_bytes()).hexdigest()),indent=2)+'\n')

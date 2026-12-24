@@ -1,0 +1,27 @@
+{
+  "all_six": 224,
+  "by_platform": {
+    "corigin": 224,
+    "f2": 224,
+    "u200": 224,
+    "u250": 224,
+    "u280": 224,
+    "vcu118": 224
+  },
+  "latest": {
+    "audited": 129
+  },
+  "manifest_sha256": "1d67a937969d710d5cf7d299af8b2cdc5fe0a2c0aa2938d72f74e638771ce6ad",
+  "original": {
+    "audited": 118,
+    "blocked": 8,
+    "failed": 3
+  },
+  "pairs": 1344,
+  "possible": 1344,
+  "retries": {
+    "audited": 11
+  },
+  "scope": "Historical transform audits plus adapted targets, including smoke tests. One qualifying profile per target and board suffices. No FPGA fit or runtime claim.",
+  "targets": 224
+}

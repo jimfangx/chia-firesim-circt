@@ -1,0 +1,102 @@
+{
+  "empty_files": [
+    "fpga-managed-shell/remaining-baseline-terminal.json",
+    "large64-3c7-Vitis13-continuation-20261123/verification.json",
+    "vitis-multi-fased-crossbar/current-baseline-terminal.json"
+  ],
+  "executed_records_by_format": {
+    ".csv": 25,
+    ".json": 4634,
+    ".jsonl": 4403
+  },
+  "executed_records_by_target": {
+    "chipyard.AES256ECBRocketConfig": 393,
+    "chipyard.AsyncResetRocketConfig": 278,
+    "chipyard.BlockDeviceModelRocketConfig": 346,
+    "chipyard.BoomV4TraceGenConfig": 298,
+    "chipyard.CVA6Config": 289,
+    "chipyard.ChipLikeClockingRocketConfig": 1249,
+    "chipyard.CustomIOChipTopRocketConfig": 42,
+    "chipyard.DMAV256D256RocketConfig": 175,
+    "chipyard.DSPV256D128ShuttleConfig": 169,
+    "chipyard.DualSmallBoomV3Config": 175,
+    "chipyard.GCDExternallyClockedRocketConfig": 175,
+    "chipyard.GPIORocketConfig": 340,
+    "chipyard.LargeBoomAndRocketWithControlCoreConfig": 539,
+    "chipyard.LargeNVDLARocketConfig": 189,
+    "chipyard.LeanGemminiPrintfRocketConfig": 175,
+    "chipyard.LoopbackNICLargeBoomV3Config": 173,
+    "chipyard.LoopbackNICRocketConfig": 174,
+    "chipyard.MMIOScratchpadOnlyRocketConfig": 489,
+    "chipyard.ManyMMIOAcceleratorRocketConfig": 169,
+    "chipyard.MultiSimLLCChipletRocketConfig": 410,
+    "chipyard.MultiSimMultiLinkSymmetricChipletRocketConfig": 230,
+    "chipyard.MultiSimSymmetricChipletRocketConfig": 229,
+    "chipyard.MulticlockRocketConfig": 267,
+    "chipyard.NonBlockingTraceGenL2RingConfig": 189,
+    "chipyard.RV32RocketConfig": 172,
+    "chipyard.ReRoCCTestConfig": 146,
+    "chipyard.SV48RocketConfig": 144,
+    "chipyard.ScratchpadOnlyRocketConfig": 144,
+    "chipyard.ZstdCompressorRocketConfig": 142,
+    "firechip.chip.FireSimCIRCTInstrumentedRocketConfig": 448,
+    "firechip.chip.FireSimCIRCTThreadedQuadRocketConfig": 128,
+    "firechip.chip.FireSimLeanGemminiPrintfRocketConfig": 106,
+    "firechip.chip.FireSimNoMemPortConfig": 149,
+    "freechips.rocketchip.system.CloneTileConfig": 30,
+    "freechips.rocketchip.system.DefaultBufferlessConfig": 30,
+    "freechips.rocketchip.system.DualBankConfig": 30,
+    "freechips.rocketchip.system.DualChannelDualBankConfig": 30,
+    "freechips.rocketchip.system.HeterogeneousTileExampleConfig": 30,
+    "freechips.rocketchip.system.QuadChannelBenchmarkConfig": 42,
+    "freechips.rocketchip.unittest.AMBAUnitTestConfig": 47,
+    "freechips.rocketchip.unittest.TLWidthUnitTestConfig": 32,
+    "freechips.rocketchip.unittest.TLXbarUnitTestConfig": 50
+  },
+  "files_scanned": {
+    ".csv": 1,
+    ".json": 37070,
+    ".jsonl": 81
+  },
+  "input_aliases": [
+    [
+      "chipyard.DefaultClockingRocketConfig",
+      "chipyard.ChipLikeClockingRocketConfig"
+    ],
+    [
+      "chipyard.FastRTLSimRocketConfig",
+      "chipyard.ChipLikeClockingRocketConfig"
+    ],
+    [
+      "chipyard.RocketConfig",
+      "chipyard.ChipLikeClockingRocketConfig"
+    ],
+    [
+      "chipyard.SimAXIRocketConfig",
+      "chipyard.ChipLikeClockingRocketConfig"
+    ],
+    [
+      "chipyard.SimBlockDeviceRocketConfig",
+      "chipyard.BlockDeviceModelRocketConfig"
+    ],
+    [
+      "chipyard.SingleClockBroadcastRocketConfig",
+      "chipyard.ChipLikeClockingRocketConfig"
+    ],
+    [
+      "chipyard.TutorialMMIOConfig",
+      "chipyard.ChipLikeClockingRocketConfig"
+    ],
+    [
+      "chipyard.dmiRocketConfig",
+      "chipyard.ChipLikeClockingRocketConfig"
+    ]
+  ],
+  "key_counts": {
+    "executed_effective": 732,
+    "executed_raw": 841,
+    "planned_effective": 0
+  },
+  "parse_errors": [],
+  "unparsed_platform_profiles": {}
+}

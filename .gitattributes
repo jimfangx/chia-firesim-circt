@@ -3,3 +3,7 @@ conda-reqs/conda-lock-reqs/conda-requirements-riscv-tools-linux-64.conda-lock.ym
 
 # Diff context whitespace is part of the versioned source overlay.
 patches/icenet/*.patch -whitespace
+/*.patch -whitespace
+
+# Keep the original bytes in the archived working files and run receipts.
+reproducibility/working-files/** -text -whitespace linguist-generated=true

@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,subprocess,sys
+r=Path('/scratch/jfx/fsim-circt');w=Path(__file__).resolve().parent;sys.path.insert(0,str(r/'automation/config_matrix'));import matrix
+control=w/'small-bounded-control/verification.json';baseline=json.loads(control.read_text());assert baseline['passed'];compiler=baseline['compiler'];assert matrix.digest(compiler['path'])==compiler['sha256'];assert all(matrix.digest(p)==v for p,v in baseline['input_sha256'].items());cmd=baseline['commands'][-1];input_dir=Path(cmd[1]).parent;inputs={str(input_dir/name):v for name,v in baseline['frontend_products'].items()};assert all(matrix.digest(p)==v for p,v in inputs.items());cases=[]
+for platform,config in matrix.PLATFORMS.items():
+ command=cmd.copy();command[command.index('--platform-config')+1]=config;out=w/('platform-'+platform);command[command.index('--output-dir')+1]=str(out)
+ with(w/('platform-'+platform+'.log')).open('w')as log:run=subprocess.run(command,stdout=log,stderr=subprocess.STDOUT)
+ products,error=matrix.complete_files(out,platform)if run.returncode==0 else({},'native compile failed');text=(w/('platform-'+platform+'.log')).read_text();row={'platform':platform,'command':command,'returncode':run.returncode,'products':products,'error':error,'loopbacks_channelized':1 if'Channelized 1 direct CIRCT bridge loopback paths'in text else 0};cases.append(row);matrix.write_json(w/'platform-smoke.json',{'compiler':compiler,'source_receipt':str(control),'source_receipt_sha256':matrix.digest(control),'input_sha256':inputs,'cases':cases,'planned_cases':10,'all_invocations_finished':len(cases)==10,'scope':'Complete codegen for a stateful 256-MiB synthetic control with direct reset bridge path; does not establish whole Chipyard/library target coverage.'});print('Bridge loopback platform smoke',platform,run.returncode,error,flush=True)
+ if run.returncode:print(text[-1500:],flush=True)
