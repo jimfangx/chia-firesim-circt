@@ -1,2 +1,5 @@
 conda-reqs/conda-lock-reqs/conda-requirements-riscv-tools-linux-64-lean.conda-lock.yml linguist-generated=true
 conda-reqs/conda-lock-reqs/conda-requirements-riscv-tools-linux-64.conda-lock.yml linguist-generated=true
+
+# Preserve unified diff context lines.
+patches/firesim-circt/*.patch -whitespace

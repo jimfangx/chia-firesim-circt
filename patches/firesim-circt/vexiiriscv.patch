@@ -1,0 +1,52 @@
+diff --git a/README.md b/README.md
+index bac4f24..5463deb 100644
+--- a/README.md
++++ b/README.md
+@@ -1,2 +1,17 @@
+ Chipyard/Rocket-chip Tile Wrapper for the VexiiRiscv core
+-=========================================================
+\ No newline at end of file
++=========================================================
++
++Precompiled generator
++---------------------
++
++By default the wrapper runs `sbt "Test/runMain vexiiriscv.GenerateTilelink ..."`
++in the VexiiRiscv checkout. For offline elaboration, set
++`VEXIIRISCV_GENERATOR_CLASSPATH` to the full Java classpath of a compiled
++generator and its matching SpinalHDL and Scala dependencies. Use absolute
++paths, for example the classpath from `sbt "export Test/fullClasspath"`
++in that checkout after compilation. Refresh it when the generator changes.
++
++The wrapper invokes the generator with the tile's options and address map
++in a fresh temporary directory. Keep the generated Verilog there until the
++blackbox resources are copied or consumed. Unset the variable to resume
++using sbt.
+diff --git a/src/main/scala/vexiiriscv/VexiiRiscvBlackbox.scala b/src/main/scala/vexiiriscv/VexiiRiscvBlackbox.scala
+index aea725f..50d1ad9 100644
+--- a/src/main/scala/vexiiriscv/VexiiRiscvBlackbox.scala
++++ b/src/main/scala/vexiiriscv/VexiiRiscvBlackbox.scala
+@@ -153,7 +153,20 @@ class VexiiRiscvTilelink(regions: Seq[VexiiRiscvAddressParams]) extends BlackBox
+     "--debug-triggers=1"
+   ) ++ regions.map(_.str)).mkString(" ")
+   println(s"Running VexiiRiscv generator with args: $args")
+-  val proc = Process(s"sbt \"$args\"", new File(vexiiRiscvDir)).!!
+-
+-  addPath(s"$vexiiRiscvDir/VexiiRiscvTilelink.v")
++  // An already compiled generator can run without resolving sbt plugins.
++  // Always generate RTL for this tile's exact parameters and memory map.
++  private val generatorDir = sys.env.get("VEXIIRISCV_GENERATOR_CLASSPATH") match {
++    case Some(cp) if cp.nonEmpty =>
++      val dir = java.nio.file.Files.createTempDirectory("vexiiriscv-").toFile
++      val javaBin = new File(sys.props("java.home"), "bin/java")
++      val command = Seq(javaBin.getAbsolutePath, "-cp", cp) ++
++        args.stripPrefix("Test/runMain ").split(" ")
++      Process(command, dir).!!
++      dir
++    case _ =>
++      val dir = new File(vexiiRiscvDir)
++      Process(Seq("sbt", args), dir).!!
++      dir
++  }
++  addPath(new File(generatorDir, "VexiiRiscvTilelink.v").getAbsolutePath)
+ }
