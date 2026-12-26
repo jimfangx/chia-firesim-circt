@@ -2,8 +2,10 @@
 
 As of 23 December 2026, **224 targets had at least one successful Golden Gate
 transform on each of six platforms** (1,344 of 1,344 target and platform
-pairs). **Nine targets had a recorded Linux boot on F2**, including four
-retested on 23 December.
+pairs). **Nine of the 224 targets ran on physical AWS F2 hardware**.
+The [hardware ledger](fpga-runs.csv) records 93 observed executions, including
+81 successful Linux boots and five successful bare-metal runs. One of the 81
+boots failed a separate counter check.
 
 This is cumulative evidence from the [port milestone][snapshot] across compiler
 revisions. The tests used adapted harnesses, reduced memory sizes and smoke
@@ -17,8 +19,9 @@ or that a bitstream meets timing. The entire matrix has not been rerun on the
 
 1. Find the fully qualified target in [targets.csv](targets.csv). Each board
    column identifies a passing transform. `prior` means the [17 December
-   inventory][prior] already had a pass. The last three columns describe F2
-   Linux runs separately. `untested` refers only to the 23 December batch.
+   inventory][prior] already had a pass. Filter `fpga_execution` to `f2` for
+   hardware-tested targets. `no_record` means no execution evidence was found.
+   The `f2_dec23_linux` column refers only to the 23 December batch.
 2. For a value such as `remaining-32`, filter [cases.csv](cases.csv) to
    `batch=remaining` and `index=32`. This row shows the VCU118 profile for
    `chipyard.MultiNoCConfig`, the initial failure and the host ID reuse setting
@@ -116,10 +119,52 @@ initial status and [retry details][repairs].
 
 ## F2 execution
 
-All four [23 December runs][runs] booted Linux and powered off. Each target
-cycle count matched its earlier reference. The [F2 history][f2] records 77
-earlier passes and these four runs, for 81 passes across nine distinct targets.
-The other 215 targets have no recorded F2 Linux pass in this dataset.
+The 26 December audit identified **93 runs on 88 distinct AWS FPGA images**
+between 22 October and 23 December. All nine targets below have at least one
+passing Linux run. The other 215 targets have no verified FPGA execution
+in the records reviewed. No hardware execution was found for U200, U250,
+U280, VCU118 or Corigine. None of the 401 follow-up cases in
+[cases.csv](cases.csv) matches an observed hardware run on both target and
+platform. The board columns track compiler coverage only.
+
+| Target | Observed runs | Linux passes | Bare-metal passes | Run failures | Feature checks passed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `chipyard.MegaBoomV3Config` | 17 | 16 | 1 | 0 | — |
+| `chipyard.RocketConfig` | 19 | 16 | 2 | 1 | — |
+| `chipyard.ShuttleConfig` | 17 | 16 | 1 | 0 | — |
+| `firechip.chip.FireSimCIRCTInstrumentedRocketConfig` | 3 | 2 | 0 | 1 | 2 |
+| `firechip.chip.FireSimCIRCTMulticlockRocketConfig` | 4 | 3 | 0 | 1 | 2 |
+| `firechip.chip.FireSimCIRCTNICRocketConfig` | 8 | 6 | 0 | 2 | 6 |
+| `firechip.chip.FireSimCIRCTThreadedQuadRocketConfig` | 3 | 2 | 0 | 1 | 2 |
+| `firechip.chip.FireSimCIRCTTwoNICRocketConfig` | 5 | 4 | 0 | 1 | 4 |
+| `firechip.chip.FireSimGENV256D128ShuttleConfig` | 17 | 16 | 1 | 0 | — |
+| **Total** | 93 | 81 | 5 | 7 | 16 |
+
+The Linux, bare-metal and failure columns partition the observed runs.
+Feature checks overlap Linux runs. A dash means no separate feature checker
+was used. **85 runs passed all recorded runtime checks**. The 5 November
+multiclock run at 04:18 UTC booted Linux and powered off cleanly, but its
+counter accumulation/reset check failed. Two later multiclock runs passed
+the feature check.
+
+### Workloads and outcomes
+
+* **Bare metal.** Five runs on 22 October executed the [checksum program][bare].
+  It exercises stores, loads, arithmetic, UART and exit. All five produced
+  `0x4d81038d93425513`. The shared program prints `CIRCT_METASIM_BARE` even
+  when run on F2. The manager configuration and F2 driver identify the hardware.
+* **Linux.** The [earlier history][f2] contains 77 passes before 23 December.
+  The four [23 December retests][runs] booted Linux, powered off and matched
+  earlier target cycle counts. See `f2_dec23_cycles` in [targets.csv](targets.csv).
+* **Feature workloads.** The [runtime checkers][checks] verified AutoCounter
+  samples and ordered printf output for single and multiple clock domains,
+  four pinned software threads, and NIC traffic. The NIC cases checked 128
+  packets per widget in normal, compile-time loopback, dual normal and mixed
+  normal/runtime-loopback modes. All seven feature cases passed at least once.
+* **Seven unsuccessful runs.** One Rocket boot timed out. Three runs failed
+  while flushing printf data after poweroff. Two single-NIC runs stopped
+  during boot with a token write mismatch or simulator error. One two-NIC
+  guest reported a packet join failure despite a successful simulator exit.
 
 | Target retested on 23 December | Target cycles |
 | --- | ---: |
@@ -128,9 +173,39 @@ The other 215 targets have no recorded F2 Linux pass in this dataset.
 | `chipyard.ShuttleConfig` | 7,541,925,932 |
 | `firechip.chip.FireSimGENV256D128ShuttleConfig` | 4,101,749,192 |
 
-The earlier-only passes were the instrumented, multiclock, single-NIC,
-threaded quad-core and two-NIC FireSim CIRCT Rocket configurations.
-The records do not establish hardware execution on the other five boards.
+### Evidence and counting rules
+
+[fpga-runs.csv](fpga-runs.csv) lists 104 FireSim manager invocations. Filter
+`execution` to `observed` to select the 93 hardware runs. Seven `launch_only`
+entries have a launch command without matching guest output. Four
+`no_launch` entries stopped before launch. For those 11 entries the target
+identifies the intended job and there is no execution credit.
+
+| Evidence source | Manager invocations | Observed runs | Launch only | No launch |
+| --- | ---: | ---: | ---: | ---: |
+| `workspace` — main checkout and its background jobs | 78 | 77 | 0 | 1 |
+| `integration_archive` — separate checkout referenced by the earlier F2 audit | 26 | 16 | 7 | 3 |
+
+The `runtime_result` column combines the guest and feature results. A failed
+feature check makes the overall run fail even if Linux powered off cleanly.
+
+Each observed run has a manager log with metasimulation disabled, an FPGA
+slot launch, a matching job and AGFI, a hardware summary with an F2 deployment
+configuration, and a FireSim F2 UART transcript showing guest activity.
+Duplicate transcripts from copies of the same job count once. A build receipt,
+ready image, local simulation or standalone checker fixture is insufficient.
+
+A Linux pass requires guest boot and poweroff markers, kernel power-down,
+a simulator pass, positive target cycles and a clean driver exit. An explicit
+guest failure overrides simulator success. The separate `feature_check`
+column records the runtime checker outcome. `incomplete` means that the
+run failed before the checker completed. A blank cycle count means that
+the driver did not report a total.
+
+The ledger includes the UTC manager start time, workload, hardware recipe,
+deployed configuration, image ID and SHA-256 digests of the retained evidence.
+For a failed checker, the checker digest identifies its error log. Raw manager
+logs and UART transcripts remain in the run archives.
 
 [snapshot]: https://github.com/jimfangx/chia-firesim-circt/tree/c62bb25b0fface4bad81522e233b4595719395aa
 [compiler]: https://github.com/jimfangx/chia-firesim-submodule-circt/commit/26de82ecc833300c23b373f49e76a975d2ea1717
@@ -154,3 +229,5 @@ The records do not establish hardware execution on the other five boards.
 [dec12]: https://github.com/jimfangx/chia-firesim-circt/blob/c62bb25b0fface4bad81522e233b4595719395aa/reproducibility/working-files/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261212/run/ledger.jsonl
 [dec13]: https://github.com/jimfangx/chia-firesim-circt/blob/c62bb25b0fface4bad81522e233b4595719395aa/reproducibility/working-files/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261213/run/ledger.jsonl
 [dec16]: https://github.com/jimfangx/chia-firesim-circt/blob/c62bb25b0fface4bad81522e233b4595719395aa/reproducibility/working-files/config-matrix/diverse-sweep-20261123/followup-20261125/representative-two-days/next-batch-20261216/run/ledger.jsonl
+[bare]: https://github.com/jimfangx/chia-firesim-circt/blob/c62bb25b0fface4bad81522e233b4595719395aa/automation/chia_firesim_circt/workloads/circt-metasim-bare/circt-metasim-bare.c
+[checks]: https://github.com/jimfangx/chia-firesim-circt/blob/c62bb25b0fface4bad81522e233b4595719395aa/automation/chia_firesim_circt/feature_workloads/runtime_coverage.md
