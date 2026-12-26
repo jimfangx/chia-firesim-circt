@@ -24,6 +24,7 @@ Chipyard is actively developed in the [Berkeley Architecture Research Group][ucb
 
 * Chipyard Documentation: https://chipyard.readthedocs.io/
 * Chipyard (x FireSim) Tutorial: https://fires.im/tutorial-recent/
+* [FireSim CIRCT test cases and coverage](firesim-circt-coverage/README.md)
 * Chipyard Basics slides: https://fires.im/asplos23-slides-pdf/02_chipyard_basics.pdf
 
 ## Need help?
